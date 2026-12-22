@@ -48,8 +48,8 @@
       --glass-rim-bot: rgba(255, 255, 255, 0.09);
       --glass-sheen: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 60%, rgba(125,211,252,0.09) 100%);
       --glass-shadow: 0 26px 56px -16px rgba(0, 0, 0, 0.66), 0 8px 20px -6px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255,255,255,0.06), inset 0 1.5px 1px var(--glass-rim-top), inset 0 -2px 2px rgba(0,0,0,0.22), inset 0 -1px 0 var(--glass-rim-bot);
-      --glass-blur: blur(14px) saturate(185%) brightness(1.06);
-      --glass-blur-dock: blur(20px) saturate(210%) brightness(1.10);
+      --glass-blur: blur(10px) saturate(155%);
+      --glass-blur-dock: blur(16px) saturate(185%);
 
       --lens-bg: linear-gradient(180deg, rgba(15,23,42,0.50) 0%, rgba(15,23,42,0.24) 100%);
       --lens-shadow: 0 10px 26px rgba(0,0,0,0.46), 0 2px 6px rgba(0,0,0,0.28), inset 0 1.5px 1px rgba(255,255,255,0.68), inset 0 -2px 2px rgba(56,189,248,0.22), 0 0 0 0.5px rgba(255,255,255,0.34);
@@ -142,21 +142,21 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(56px);
-      opacity: 0.54;
+      opacity: 0.62;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
       will-change: transform;
-      animation: orbFloat 22s ease-in-out infinite alternate;
+      animation: orbFloat 32s ease-in-out infinite alternate;
     }
-    html[data-theme="light"] .orb { opacity: 0.50; filter: blur(62px); }
-    .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, #38bdf8, transparent 68%); top: -140px; right: -100px; }
-    .orb-2 { width: 490px; height: 490px; background: radial-gradient(circle, #8b5cf6, transparent 68%); bottom: 2%; left: -120px; animation-delay: -6s; }
-    .orb-3 { width: 420px; height: 420px; background: radial-gradient(circle, #10b981, transparent 68%); top: 38%; right: 24%; opacity: 0.36; animation-delay: -11s; }
-    .orb-4 { width: 320px; height: 320px; background: radial-gradient(circle, #f59e0b, transparent 70%); bottom: 28%; right: 62%; opacity: 0.22; animation-delay: -3s; animation-duration: 28s; }
+    html[data-theme="light"] .orb { opacity: 0.56; }
+    .orb-1 { width: 640px; height: 640px; background: radial-gradient(circle, rgba(56,189,248,0.52) 0%, rgba(56,189,248,0.18) 38%, transparent 70%); top: -200px; right: -160px; }
+    .orb-2 { width: 620px; height: 620px; background: radial-gradient(circle, rgba(139,92,246,0.50) 0%, rgba(139,92,246,0.16) 40%, transparent 70%); bottom: -80px; left: -180px; animation-delay: -8s; }
+    .orb-3 { width: 540px; height: 540px; background: radial-gradient(circle, rgba(16,185,129,0.34) 0%, rgba(16,185,129,0.10) 42%, transparent 70%); top: 32%; right: 16%; opacity: 0.52; animation-delay: -16s; }
+    .orb-4 { width: 420px; height: 420px; background: radial-gradient(circle, rgba(245,158,11,0.22) 0%, rgba(245,158,11,0.06) 45%, transparent 70%); bottom: 24%; right: 56%; opacity: 0.44; animation-delay: -4s; animation-duration: 38s; }
 
     @keyframes orbFloat {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(-34px, 26px, 0) scale(1.07); }
-      100% { transform: translate3d(24px, -28px, 0) scale(0.95); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-24px, 18px, 0); }
     }
 
     /* Ultra-Transparent Specular Liquid Glass Surfaces (tuned for 60fps scrolling) */
@@ -171,9 +171,9 @@
     }
     .glass-soft {
       background-color: var(--glass-bg-soft);
-      backdrop-filter: blur(12px) saturate(175%);
-      -webkit-backdrop-filter: blur(12px) saturate(175%);
-      box-shadow: 0 8px 26px -10px rgba(0,0,0,0.28), inset 0 1px 0 var(--glass-rim-top), inset 0 -1px 0 var(--glass-rim-bot);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: 0 6px 20px -10px rgba(0,0,0,0.26), inset 0 1px 0 var(--glass-rim-top), inset 0 -1px 0 var(--glass-rim-bot);
     }
     html[data-theme="light"] .glass-soft {
       box-shadow: 0 8px 24px -10px rgba(15,23,42,0.10), inset 0 1px 0 var(--glass-rim-top), inset 0 -1px 0 var(--glass-rim-bot);
@@ -351,18 +351,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      will-change: transform;
+      will-change: transform, opacity;
       transform: translate3d(0, 0, 0) scale(1);
       transform-origin: top center;
-      transition: transform 0.36s var(--spring), background-color 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.3s var(--spring), opacity 0.22s ease, background-color 0.22s ease;
     }
     .topbar.scrolled {
       background-color: var(--glass-bg-strong);
-      backdrop-filter: var(--glass-blur-dock);
-      -webkit-backdrop-filter: var(--glass-blur-dock);
     }
     .topbar.is-hidden {
-      transform: translate3d(0, calc(-100% - 28px), 0) scale(0.95);
+      transform: translate3d(0, calc(-100% - 28px), 0) scale(0.96);
       opacity: 0;
       pointer-events: none;
     }
@@ -494,8 +492,6 @@
       background: rgba(6,78,59,0.58);
       color: #6ee7b7;
       border: 1px solid rgba(52,211,153,0.52);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 4px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.22);
       margin-bottom: 14px;
     }
@@ -631,7 +627,8 @@
       overflow: hidden;
       border-radius: 24px;
       padding: 18px;
-      transition: transform 0.28s var(--spring), background-color 0.25s ease;
+      contain: layout style;
+      transition: transform 0.26s var(--spring);
     }
     .stat-card::after {
       content: '';
@@ -714,8 +711,9 @@
       padding: 20px;
       border-right-width: 5px;
       border-right-style: solid;
-      transition: transform 0.28s var(--spring), background-color 0.25s ease;
-      animation: viewEnter 0.35s var(--spring) both;
+      contain: layout style;
+      transition: transform 0.26s var(--spring);
+      animation: viewEnter 0.3s var(--spring) both;
     }
     .signal-card:hover { transform: translateY(-3px); }
     .sig-buy { border-right-color: var(--green); }
@@ -740,8 +738,6 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
     }
     .badge-green { background: rgba(6,78,59,0.68); color: #86efac; border: 1px solid rgba(52,211,153,0.58); box-shadow: 0 4px 12px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.18); }
     .badge-red { background: rgba(127,29,29,0.72); color: #fecaca; border: 1px solid rgba(248,113,113,0.62); box-shadow: 0 4px 12px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.18); }
@@ -834,7 +830,7 @@
     }
 
     /* Legend & Custom Form */
-    .panel { border-radius: 26px; padding: 20px; }
+    .panel { border-radius: 26px; padding: 20px; contain: layout style; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field label { font-size: 12px; font-weight: 700; color: var(--text-2); }
@@ -850,9 +846,7 @@
       font-size: 13.5px;
       font-weight: 600;
       outline: none;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: border-color 0.25s, box-shadow 0.25s;
+      transition: border-color 0.22s, box-shadow 0.22s;
     }
     .input:focus, .select:focus {
       border-color: var(--blue);
@@ -939,7 +933,8 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: transform 0.25s var(--spring);
+      contain: layout style;
+      transition: transform 0.24s var(--spring);
     }
     .news-card:hover { transform: translateY(-2px); }
     .news-pos { border-right-color: var(--green); }
@@ -994,11 +989,14 @@
     .bottom-glass-bar {
       position: fixed;
       bottom: max(12px, env(safe-area-inset-bottom));
-      left: 50%;
-      will-change: transform;
-      transform: translate3d(calc(-50% - var(--sidebar-w) / 2), 0, 0) scale(1);
+      right: calc(var(--sidebar-w) + 28px);
+      left: 196px;
+      margin: 0 auto;
+      width: auto;
+      max-width: 720px;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
       transform-origin: bottom center;
-      width: min(720px, calc(100% - var(--sidebar-w) - 220px));
       z-index: 55;
       border-radius: 999px;
       padding: 9px 18px;
@@ -1012,7 +1010,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transition: transform 0.36s var(--spring), background-color 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.3s var(--spring), opacity 0.22s ease, background-color 0.22s ease;
     }
     html[data-theme="light"] .bottom-glass-bar {
       box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.18), inset 0 1.5px 0.5px var(--glass-rim-top), inset 0 -1px 0.5px var(--glass-rim-bot);
@@ -1021,7 +1019,7 @@
       background-color: var(--glass-bg-strong);
     }
     .bottom-glass-bar.is-hidden {
-      transform: translate3d(calc(-50% - var(--sidebar-w) / 2), calc(100% + 36px), 0) scale(0.90);
+      transform: translate3d(0, calc(100% + 48px), 0) scale(0.95);
       opacity: 0;
       pointer-events: none;
     }
@@ -1039,38 +1037,38 @@
       display: none;
       position: relative;
       width: 100%;
+      direction: rtl;
       align-items: stretch;
       justify-content: space-between;
-      gap: 1px;
+      gap: 2px;
       padding: 2px;
-      touch-action: none;
+      touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
       cursor: grab;
     }
-    .bottom-mobile-dock.dragging { cursor: grabbing; }
+    .bottom-mobile-dock.dragging { cursor: grabbing; touch-action: none; }
 
     .dock-lens {
       position: absolute;
-      top: 0;
+      top: 2px;
       left: 0;
-      height: 100%;
+      height: calc(100% - 4px);
       border-radius: 999px;
       background: var(--lens-bg);
       box-shadow: var(--lens-shadow);
-      backdrop-filter: blur(8px) saturate(210%) brightness(1.14);
-      -webkit-backdrop-filter: blur(8px) saturate(210%) brightness(1.14);
       pointer-events: none;
       z-index: 0;
       opacity: 0;
-      transform-origin: center center;
+      transform-origin: left center;
       will-change: transform, width;
-      transition: transform 0.34s var(--spring-bounce), width 0.28s var(--spring), opacity 0.18s ease, box-shadow 0.2s ease;
+      transition: transform 0.28s var(--spring-bounce), width 0.24s var(--spring), opacity 0.16s ease;
     }
     .dock-lens.ready { opacity: 1; }
     .dock-lens.dragging {
-      transition: opacity 0.12s ease, box-shadow 0.16s ease;
-      box-shadow: 0 12px 30px rgba(59,130,246,0.28), inset 0 2px 1px rgba(255,255,255,0.88), inset 0 -2px 1px rgba(56,189,248,0.34), 0 0 0 1px rgba(255,255,255,0.58);
+      transition: opacity 0.1s ease;
+      box-shadow: 0 12px 26px rgba(59,130,246,0.28), inset 0 2px 1px rgba(255,255,255,0.88), inset 0 -2px 1px rgba(56,189,248,0.34), 0 0 0 1px rgba(255,255,255,0.58);
     }
 
     .dock-btn {
@@ -1116,6 +1114,55 @@
       pointer-events: none;
     }
     .dock-dot.show { display: block; }
+    .dock-dot.alert { display: block; background: var(--red); box-shadow: 0 0 10px rgba(239,68,68,0.92); animation: pulseDot 1.4s infinite; }
+    .dock-dot.warn { display: block; background: var(--orange); box-shadow: 0 0 9px rgba(245,158,11,0.9); animation: pulseDot 1.6s infinite; }
+    .nav-badge.alert { background: rgba(239,68,68,0.24); color: #fecaca; border-color: rgba(248,113,113,0.65); }
+    html[data-theme="light"] .nav-badge.alert { background: rgba(254,226,226,0.95); color: #991b1b; border-color: rgba(220,38,38,0.5); }
+
+    /* Active Order Review / Re-analysis Alert Box */
+    .orders-alert-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(248,113,113,0.5);
+      background: rgba(127,29,29,0.26);
+      color: #fecaca;
+    }
+    html[data-theme="light"] .orders-alert-banner { background: rgba(254,226,226,0.88); color: #991b1b; border-color: rgba(220,38,38,0.42); }
+    .orders-alert-banner.is-warn { border-color: rgba(251,191,36,0.52); background: rgba(120,53,15,0.26); color: #fde68a; }
+    html[data-theme="light"] .orders-alert-banner.is-warn { background: rgba(254,243,199,0.9); color: #92400e; border-color: rgba(217,119,6,0.42); }
+
+    .order-review-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--surface-line);
+      background: var(--surface-chip);
+      box-shadow: var(--well-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .order-review-box.review-close { border-right: 4px solid var(--red); background: rgba(127,29,29,0.24); }
+    .order-review-box.review-tp { border-right: 4px solid var(--green); background: rgba(6,78,59,0.24); }
+    .order-review-box.review-update { border-right: 4px solid var(--orange); background: rgba(120,53,15,0.22); }
+    .order-review-box.review-hold { border-right: 4px solid rgba(16,185,129,0.65); }
+    html[data-theme="light"] .order-review-box.review-close { background: rgba(254,226,226,0.72); }
+    html[data-theme="light"] .order-review-box.review-tp { background: rgba(209,250,229,0.72); }
+    html[data-theme="light"] .order-review-box.review-update { background: rgba(254,243,199,0.78); }
+    .review-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .review-title { font-size: 13px; font-weight: 800; color: var(--text); }
+    .review-metrics { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-2); }
+    .review-diff { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
+    .review-diff-pill { padding: 4px 10px; border-radius: 10px; background: rgba(15,23,42,0.34); border: 1px solid rgba(255,255,255,0.14); color: var(--text); }
+    html[data-theme="light"] .review-diff-pill { background: rgba(255,255,255,0.82); border-color: rgba(15,23,42,0.12); color: #0f172a; }
 
     /* Floating Green Scan FAB (Bottom-Left) */
     .fab-scan {
@@ -1139,11 +1186,11 @@
       gap: 9px;
       cursor: pointer;
       box-shadow: 0 14px 34px rgba(16,185,129,0.42), inset 0 1.5px 0 rgba(255,255,255,0.5);
-      will-change: transform;
-      transition: transform 0.3s var(--spring), box-shadow 0.28s var(--spring);
+      will-change: transform, opacity;
+      transition: transform 0.28s var(--spring), opacity 0.22s ease;
     }
     .fab-scan.is-hidden {
-      transform: translate3d(0, calc(100% + 110px), 0) scale(0.78);
+      transform: translate3d(0, calc(100% + 120px), 0) scale(0.82);
       opacity: 0;
       pointer-events: none;
     }
@@ -1233,22 +1280,26 @@
     }
     @media (max-width: 900px) {
       .sidebar { display: none; }
-      .main-wrap { margin-right: 0; padding: 10px 12px 116px; }
+      .main-wrap { margin-right: 0; padding: 10px 12px calc(max(12px, env(safe-area-inset-bottom)) + 148px); }
       .mobile-theme-btn { display: grid; }
       .bottom-glass-bar {
-        transform: translate3d(-50%, 0, 0) scale(1);
-        width: calc(100% - 14px);
+        left: 10px;
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        width: auto;
         max-width: 560px;
+        margin: 0 auto;
+        transform: translate3d(0, 0, 0);
         padding: 4px;
       }
       .bottom-glass-bar.is-hidden {
-        transform: translate3d(-50%, calc(100% + 36px), 0) scale(0.90);
+        transform: translate3d(0, calc(100% + 48px), 0) scale(0.95);
         opacity: 0;
         pointer-events: none;
       }
       .bottom-desktop-info { display: none; }
       .bottom-mobile-dock { display: flex; }
-      .fab-scan { bottom: 82px; left: 12px; height: 46px; padding: 0 14px; }
+      .fab-scan { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 74px); left: 12px; height: 46px; padding: 0 14px; }
       .levels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -1262,11 +1313,11 @@
       .clock-pill { padding: 6px 10px; font-size: 12px; }
       .clock-pill span.clock-label { display: none; }
       .fab-scan span { display: none; }
-      .fab-scan { width: 44px; height: 44px; padding: 0; justify-content: center; bottom: 80px; left: 10px; }
+      .fab-scan { width: 46px; height: 46px; padding: 0; justify-content: center; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 74px); left: 12px; }
       .tabs { width: 100%; display: flex; }
       .tab-btn { flex: 1; padding: 8px 6px; font-size: 12px; text-align: center; min-height: 36px; }
       .tab-en { display: none; }
-      .dock-btn { font-size: 9px; min-height: 48px; }
+      .dock-btn { font-size: 9px; min-height: 48px; padding: 5px 1px; }
     }
   </style>
 </head>
@@ -1478,13 +1529,17 @@
         <section id="view-orders" class="view-section">
           <div class="sec-head">
             <h3 class="sec-title">مدیریت سفارش‌ها و معاملات</h3>
-            <div id="orderTabs" class="tabs glass-soft" role="tablist" aria-label="فیلتر وضعیت سفارش‌ها">
-              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-status="OPEN">باز<span class="tab-en"> (OPEN)</span></button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="PENDING">شرطی<span class="tab-en"> (PENDING)</span></button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="CLOSED">بسته<span class="tab-en"> (CLOSED)</span></button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="CANCELLED">لغو<span class="tab-en"> (CANCELLED)</span></button>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" id="reviewOpenBtn" class="btn btn-blue btn-sm" data-action="review-open-orders">بررسی مجدد سفارش‌های باز</button>
+              <div id="orderTabs" class="tabs glass-soft" role="tablist" aria-label="فیلتر وضعیت سفارش‌ها">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-status="OPEN">باز<span class="tab-en"> (OPEN)</span></button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="PENDING">شرطی<span class="tab-en"> (PENDING)</span></button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="CLOSED">بسته<span class="tab-en"> (CLOSED)</span></button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="CANCELLED">لغو<span class="tab-en"> (CANCELLED)</span></button>
+              </div>
             </div>
           </div>
+          <div id="ordersAlertBanner"></div>
           <div id="ordersList" style="display:flex;flex-direction:column;gap:12px;"></div>
         </section>
 
@@ -3014,8 +3069,16 @@
         state.sources.klines = klineOk ? 'ok' : 'err';
         state.lastScan = Date.now();
 
+        const reviewSummary = reviewOpenOrdersFromSignals(sigResults, true);
         renderAll();
-        toast('اسکن کامل با موفقیت به پایان رسید', 'ok');
+        if (reviewSummary.closeCount || reviewSummary.updateCount) {
+          const parts = [];
+          if (reviewSummary.closeCount) parts.push(`${reviewSummary.closeCount.toLocaleString('fa-IR')} معامله پیشنهاد بستن`);
+          if (reviewSummary.updateCount) parts.push(`${reviewSummary.updateCount.toLocaleString('fa-IR')} معامله پیشنهاد اصلاح SL/TP`);
+          toast(`بررسی سفارش‌های فعال: ${parts.join(' و ')} دارد`, reviewSummary.closeCount ? 'err' : 'warn');
+        } else {
+          toast('اسکن کامل با موفقیت به پایان رسید', 'ok');
+        }
       } catch {
         toast('خطایی در اسکن رخ داد؛ داده‌های کش‌شده حفظ شدند.', 'err');
       } finally {
@@ -3158,8 +3221,10 @@
         validityReason: sig.validityReason || '',
         expiryNote: sig.expiryNote || `اگر تا ${sig.validityHours || 6} ساعت آینده فعال نشد لغو شود.`,
         createdAt: Date.now(),
+        activatedAt: sig.plan.orderType.includes('NOW') ? Date.now() : null,
         closedAt: null,
         cancelReason: null,
+        review: null,
         pnl: 0,
         realizedR: 0
       };
@@ -3178,6 +3243,258 @@
       navigator.clipboard?.writeText(txt).then(() => toast('جزئیات سیگنال کپی شد', 'ok')).catch(() => toast('کپی ناموفق بود', 'warn'));
     }
 
+    // ==================== OPEN ORDER RE-ANALYSIS ENGINE ====================
+    function validateOrderAdjustment(order, newSl, newTp1, newTp2, newTp3, currentPrice) {
+      if (!order || !Number.isFinite(currentPrice) || currentPrice <= 0) {
+        return { ok: false, reason: 'قیمت فعلی نامعتبر است' };
+      }
+      const nums = [newSl, newTp1, newTp2, newTp3].filter(v => v !== null && v !== undefined);
+      if (!Number.isFinite(newSl) || !Number.isFinite(newTp1) || nums.some(v => !Number.isFinite(v) || v <= 0)) {
+        return { ok: false, reason: 'سطوح پیشنهادی نامعتبر هستند' };
+      }
+      if (order.direction === 'BUY') {
+        if (newSl < order.sl - 1e-9) return { ok: false, reason: 'حد ضرر نباید دورتر (ریسک بیشتر) شود' };
+        if (newSl >= currentPrice) return { ok: false, reason: 'حد ضرر خرید باید پایین‌تر از قیمت فعلی باشد' };
+        if (newTp1 <= currentPrice || newTp1 <= order.entry) return { ok: false, reason: 'حد سود خرید باید بالاتر از قیمت فعلی و ورود باشد' };
+        if (Number.isFinite(newTp2) && newTp2 <= newTp1) return { ok: false, reason: 'ترتیب TP2 در خرید نامعتبر است' };
+        if (Number.isFinite(newTp3) && Number.isFinite(newTp2) && newTp3 <= newTp2) return { ok: false, reason: 'ترتیب TP3 در خرید نامعتبر است' };
+      } else {
+        if (newSl > order.sl + 1e-9) return { ok: false, reason: 'حد ضرر فروش نباید بالاتر (ریسک بیشتر) شود' };
+        if (newSl <= currentPrice) return { ok: false, reason: 'حد ضرر فروش باید بالاتر از قیمت فعلی باشد' };
+        if (newTp1 >= currentPrice || newTp1 >= order.entry) return { ok: false, reason: 'حد سود فروش باید پایین‌تر از قیمت فعلی و ورود باشد' };
+        if (Number.isFinite(newTp2) && newTp2 >= newTp1) return { ok: false, reason: 'ترتیب TP2 در فروش نامعتبر است' };
+        if (Number.isFinite(newTp3) && Number.isFinite(newTp2) && newTp3 >= newTp2) return { ok: false, reason: 'ترتیب TP3 در فروش نامعتبر است' };
+      }
+      return { ok: true, reason: null };
+    }
+
+    function evaluateOpenOrderHealth(order, freshSignal, now = Date.now()) {
+      if (!order || order.status !== 'OPEN' || !freshSignal || !Number.isFinite(freshSignal.price) || freshSignal.price <= 0) {
+        return null;
+      }
+      const price = Number(freshSignal.price);
+      const isBuy = order.direction === 'BUY';
+      const dirSign = isBuy ? 1 : -1;
+      const entry = Number(order.entry);
+      const sl = Number(order.sl);
+      const tp1 = Number(order.tp1);
+      const tp2 = Number.isFinite(Number(order.tp2)) && Number(order.tp2) > 0 ? Number(order.tp2) : null;
+      const tp3 = Number.isFinite(Number(order.tp3)) && Number(order.tp3) > 0 ? Number(order.tp3) : null;
+      const initRiskDist = Math.max(Math.abs(entry - sl), 1e-9);
+      const tp1Dist = Math.max(Math.abs(tp1 - entry), 1e-9);
+      const priceMove = (price - entry) * dirSign;
+      const currentR = priceMove / initRiskDist;
+      const tp1Progress = priceMove / tp1Dist;
+      const unrealizedPnl = priceMove * (Number(order.size) || 0) - (Number(order.fees) || 0);
+      const hoursOpen = Math.max(0, (now - (order.activatedAt || order.createdAt || now)) / 3600000);
+      const atr = Math.max(Number(freshSignal.analysis?.atr) || price * 0.008, price * 0.002);
+      const freshStatus = freshSignal.status || 'WAIT';
+      const freshScore = Number(freshSignal.finalScore) || 0;
+      const base = {
+        checkedAt: now,
+        currentPrice: price,
+        currentR: Number(currentR.toFixed(2)),
+        unrealizedPnl: Number(unrealizedPnl.toFixed(2)),
+        hoursOpen: Number(hoursOpen.toFixed(1)),
+        freshStatus,
+        freshScore,
+        dismissed: false
+      };
+
+      // 1. Price already reached TP1
+      if (isBuy ? price >= tp1 : price <= tp1) {
+        return {
+          ...base,
+          action: 'CLOSE',
+          severity: 'tp',
+          title: 'قیمت به هدف سود (TP1) رسیده است',
+          reason: `قیمت فعلی ($${fmtPrice(price)}) از TP1 عبور کرده است. بستن معامله یا برداشت سود توصیه می‌شود.`
+        };
+      }
+
+      // 2. Price already breached SL
+      if (isBuy ? price <= sl : price >= sl) {
+        return {
+          ...base,
+          action: 'CLOSE',
+          severity: 'danger',
+          title: 'قیمت از حد ضرر (SL) عبور کرده است',
+          reason: `قیمت فعلی ($${fmtPrice(price)}) حد ضرر ($${fmtPrice(sl)}) را نقض کرده است. برای کنترل زیان، معامله را ببندید.`
+        };
+      }
+
+      // 3. Opposite direction reversal with clear confidence
+      const oppDir = isBuy ? 'SELL' : 'BUY';
+      if (freshStatus === oppDir && freshScore >= 58) {
+        return {
+          ...base,
+          action: 'CLOSE',
+          severity: 'danger',
+          title: 'تغییر جهت بازار — پیشنهاد بستن معامله',
+          reason: `تحلیل جدید جهت ${oppDir} را با امتیاز ${freshScore}/100 تأیید می‌کند که خلاف جهت معامله ${order.direction} شماست. بستن در قیمت فعلی ($${fmtPrice(price)}) توصیه می‌شود.`
+        };
+      }
+
+      // 4. Smart protective SL / TP adjustments (never widen SL risk)
+      let newSl = sl;
+      let newTp1 = tp1;
+      let newTp2 = tp2;
+      let newTp3 = tp3;
+      const reasons = [];
+
+      // 4a. Breakeven move when trade progressed well into profit
+      if (tp1Progress >= 0.55 || currentR >= 1.0) {
+        const beSl = isBuy ? entry * 1.001 : entry * 0.999;
+        const improves = isBuy ? beSl > newSl : beSl < newSl;
+        const safeSide = isBuy ? beSl < price - 0.1 * atr : beSl > price + 0.1 * atr;
+        if (improves && safeSide) {
+          newSl = beSl;
+          reasons.push('انتقال SL به محدوده سربه‌سر (پوشش کارمزد)');
+        }
+      }
+
+      // 4b. Trailing SL by ATR & fresh structure when in healthy profit or open for hours
+      if (currentR >= 1.35 || (freshStatus === order.direction && hoursOpen >= 2 && currentR >= 0.6) || (hoursOpen >= 4 && freshStatus === 'WAIT' && currentR >= 0.35)) {
+        const structLvl = isBuy ? (Number(freshSignal.analysis?.support) || 0) : (Number(freshSignal.analysis?.resistance) || Infinity);
+        const trailAtr = isBuy ? price - 1.3 * atr : price + 1.3 * atr;
+        const candSl = isBuy
+          ? Math.max(trailAtr, structLvl > entry && structLvl < price - 0.25 * atr ? structLvl : trailAtr)
+          : Math.min(trailAtr, structLvl < entry && structLvl > price + 0.25 * atr ? structLvl : trailAtr);
+        const improves = isBuy ? candSl > newSl : candSl < newSl;
+        const safeSide = isBuy ? candSl < price - 0.25 * atr : candSl > price + 0.25 * atr;
+        if (improves && safeSide) {
+          newSl = candSl;
+          reasons.push('بالا/پایین آوردن حد ضرر (Trailing) برای حفظ سود');
+        }
+      }
+
+      // Ignore tiny SL noise (< 0.15%)
+      if (Math.abs(newSl - sl) / Math.max(sl, 1e-9) < 0.0015) {
+        newSl = sl;
+      }
+
+      // 4c. Dynamic TP adjustment when weakened after hours OR fresh same-direction target shifted noticeably
+      if (freshStatus === 'WAIT' && hoursOpen >= 4 && tp1Progress >= 0.35 && currentR >= 0.5) {
+        const closerTp = isBuy
+          ? Math.min(tp1, Math.max(price + 0.6 * atr, Number(freshSignal.analysis?.resistance) || price + 0.6 * atr))
+          : Math.max(tp1, Math.min(price - 0.6 * atr, Number(freshSignal.analysis?.support) || price - 0.6 * atr));
+        const shiftedEnough = Math.abs(closerTp - tp1) / Math.max(tp1, 1e-9) >= 0.006;
+        const safeAhead = isBuy ? closerTp > price + 0.35 * atr && closerTp > entry : closerTp < price - 0.35 * atr && closerTp < entry;
+        if (shiftedEnough && safeAhead) {
+          newTp1 = closerTp;
+          reasons.push('نزدیک‌تر کردن TP1 به‌دلیل ضعف مومنتوم پس از چند ساعت');
+        }
+      } else if (freshStatus === order.direction && freshSignal.plan && Number.isFinite(freshSignal.plan.tp1)) {
+        const candTp1 = Number(freshSignal.plan.tp1);
+        const shiftedEnough = Math.abs(candTp1 - tp1) / Math.max(tp1, 1e-9) >= 0.012;
+        const safeAhead = isBuy ? candTp1 > price + 0.4 * atr && candTp1 > entry : candTp1 < price - 0.4 * atr && candTp1 < entry;
+        if (shiftedEnough && safeAhead) {
+          newTp1 = candTp1;
+          reasons.push('به‌روزرسانی TP1 مطابق ساختار و نوسان (ATR) جدید');
+        }
+      }
+
+      // Keep TP2 / TP3 monotonic if TP1 changed
+      const tpChanged = Math.abs(newTp1 - tp1) / Math.max(tp1, 1e-9) >= 0.006;
+      const slChanged = Math.abs(newSl - sl) / Math.max(sl, 1e-9) >= 0.0015;
+      if (tpChanged) {
+        const newGap = Math.max(Math.abs(newTp1 - entry), atr * 0.8);
+        if (newTp2 !== null && (isBuy ? newTp2 <= newTp1 : newTp2 >= newTp1)) {
+          newTp2 = newTp1 + dirSign * newGap * 0.5;
+        }
+        if (newTp3 !== null && newTp2 !== null && (isBuy ? newTp3 <= newTp2 : newTp3 >= newTp2)) {
+          newTp3 = newTp2 + dirSign * newGap * 0.6;
+        }
+      }
+
+      if (slChanged || tpChanged) {
+        const check = validateOrderAdjustment(order, newSl, newTp1, newTp2, newTp3, price);
+        if (check.ok) {
+          const newRr = Math.abs(newTp1 - entry) / Math.max(Math.abs(entry - newSl), 1e-9);
+          return {
+            ...base,
+            action: 'UPDATE_SLTP',
+            severity: 'warn',
+            title: slChanged && tpChanged ? 'پیشنهاد اصلاح حد ضرر و حد سود' : slChanged ? 'پیشنهاد اصلاح حد ضرر (SL)' : 'پیشنهاد اصلاح حد سود (TP1)',
+            reason: reasons.join(' · '),
+            suggested: {
+              sl: newSl,
+              tp1: newTp1,
+              tp2: newTp2,
+              tp3: newTp3,
+              slChanged,
+              tpChanged,
+              rr: Number(newRr.toFixed(2))
+            }
+          };
+        }
+      }
+
+      // 5. Hold
+      return {
+        ...base,
+        action: 'HOLD',
+        severity: 'ok',
+        title: freshStatus === 'WAIT' ? 'بازار خنثی · ادامه پایش معامله' : 'روند همچنان هم‌راستاست · نگهداری',
+        reason: freshStatus === 'WAIT'
+          ? 'نشانه قطعی برای تغییر جهت یا اصلاح سطوح دیده نشد؛ معامله را با SL فعلی حفظ کنید.'
+          : `تحلیل جدید همچنان جهت ${order.direction} را تأیید می‌کند (امتیاز ${freshScore}/100).`
+      };
+    }
+
+    function reviewOpenOrdersFromSignals(signals, respectDismiss = true) {
+      const openOrders = state.orders.filter(o => o.status === 'OPEN');
+      let closeCount = 0, updateCount = 0, holdCount = 0;
+      const now = Date.now();
+      for (const ord of openOrders) {
+        const sig = (signals || []).find(s => s.symbol === ord.symbol);
+        if (!sig || !Number.isFinite(sig.price) || sig.price <= 0) continue;
+        const review = evaluateOpenOrderHealth(ord, sig, now);
+        if (!review) continue;
+        if (respectDismiss && ord.review?.dismissed && ord.review.action === review.action && review.action === 'UPDATE_SLTP') {
+          review.dismissed = true;
+        }
+        ord.review = review;
+        if (review.action === 'CLOSE') closeCount++;
+        else if (review.action === 'UPDATE_SLTP' && !review.dismissed) updateCount++;
+        else holdCount++;
+      }
+      if (openOrders.length) saveLS(KEYS.orders, state.orders);
+      return { total: openOrders.length, closeCount, updateCount, holdCount };
+    }
+
+    async function reviewOpenOrdersNow() {
+      const openOrders = state.orders.filter(o => o.status === 'OPEN');
+      if (!openOrders.length) {
+        toast('سفارش باز فعالی برای بررسی وجود ندارد', 'info');
+        return;
+      }
+      const btn = document.getElementById('reviewOpenBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'در حال بررسی...'; }
+      toast(`در حال بررسی مجدد ${openOrders.length.toLocaleString('fa-IR')} معامله باز...`, 'info');
+      try {
+        const uniqueSyms = [...new Set(openOrders.map(o => o.symbol))];
+        const freshList = await Promise.all(uniqueSyms.map(analyzeSymbol));
+        for (const sig of freshList) {
+          const i = state.signals.findIndex(s => s.symbol === sig.symbol);
+          if (i >= 0) state.signals[i] = sig;
+          else state.signals.push(sig);
+        }
+        saveLS(KEYS.signals, state.signals);
+        const summary = reviewOpenOrdersFromSignals(freshList, false);
+        renderAll();
+        if (summary.closeCount || summary.updateCount) {
+          toast(`نتیجه بررسی: ${summary.closeCount} پیشنهاد بستن، ${summary.updateCount} پیشنهاد اصلاح SL/TP`, summary.closeCount ? 'err' : 'warn');
+        } else {
+          toast('همه سفارش‌های باز همچنان معتبر هستند و نیازی به تغییر ندارند', 'ok');
+        }
+      } catch {
+        toast('خطا در دریافت قیمت لحظه‌ای برای بررسی سفارش‌ها', 'err');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'بررسی مجدد سفارش‌های باز'; }
+      }
+    }
+
     function updateOrderStatus(id, action) {
       const ord = state.orders.find(o => o.id === id);
       if (!ord) return;
@@ -3190,6 +3507,57 @@
           return;
         }
         ord.status = 'OPEN';
+        ord.activatedAt = ord.activatedAt || Date.now();
+      } else if (action === 'APPLY_SLTP') {
+        const sug = ord.review?.suggested;
+        const curPrice = ord.review?.currentPrice;
+        if (!sug || !curPrice) { toast('پیشنهاد معتبری برای اعمال وجود ندارد', 'warn'); return; }
+        const check = validateOrderAdjustment(ord, sug.sl, sug.tp1, sug.tp2, sug.tp3, curPrice);
+        if (!check.ok) { toast(`اعمال مسدود شد: ${check.reason}`, 'err'); return; }
+        ord.sl = sug.sl;
+        ord.tp1 = sug.tp1;
+        if (Number.isFinite(sug.tp2)) ord.tp2 = sug.tp2;
+        if (Number.isFinite(sug.tp3)) ord.tp3 = sug.tp3;
+        ord.rr = sug.rr;
+        ord.lastAdjustedAt = Date.now();
+        ord.review = {
+          ...ord.review,
+          action: 'HOLD',
+          severity: 'ok',
+          dismissed: false,
+          suggested: null,
+          title: 'تغییرات SL/TP با موفقیت اعمال شد',
+          reason: `سطوح جدید در ساعت ${fmtTehranTime(Date.now())} روی معامله ثبت شدند.`
+        };
+        saveLS(KEYS.orders, state.orders);
+        renderAll();
+        toast(`سطوح SL/TP معامله ${ord.symbol} بروزرسانی شد`, 'ok');
+        return;
+      } else if (action === 'DISMISS_REVIEW') {
+        if (ord.review) ord.review.dismissed = true;
+        saveLS(KEYS.orders, state.orders);
+        renderAll();
+        return;
+      } else if (action === 'CLOSE_MARKET') {
+        const closePrice = Number(ord.review?.currentPrice) || Number(state.signals.find(s => s.symbol === ord.symbol)?.price) || Number(ord.entry);
+        const dirSign = ord.direction === 'BUY' ? 1 : -1;
+        const initRiskDist = Math.max(Math.abs(Number(ord.entry) - Number(ord.sl)), 1e-9);
+        const priceMove = (closePrice - Number(ord.entry)) * dirSign;
+        const fees = Number(ord.fees) || 0;
+        const pnl = Number((priceMove * (Number(ord.size) || 0) - fees).toFixed(2));
+        const realizedR = Number((priceMove / initRiskDist).toFixed(2));
+        ord.pnl = pnl;
+        ord.realizedR = realizedR;
+        ord.closePrice = closePrice;
+        ord.outcome = pnl > 0.01 ? 'WIN' : pnl < -0.01 ? 'LOSS' : 'BE';
+        ord.status = 'CLOSED';
+        ord.closedAt = Date.now();
+        state.account.balance = Math.max(0, Number((state.account.balance + ord.pnl).toFixed(2)));
+        saveLS(KEYS.account, state.account);
+        saveLS(KEYS.orders, state.orders);
+        renderAll();
+        toast(`معامله ${ord.symbol} در قیمت $${fmtPrice(closePrice)} بسته شد (PnL: $${fmtNum(pnl)})`, pnl >= 0 ? 'ok' : 'warn');
+        return;
       } else if (action === 'CANCEL') {
         ord.status = 'CANCELLED';
         ord.closedAt = Date.now();
@@ -3533,10 +3901,76 @@
       }).join('');
     }
 
+    function renderOrderReviewHtml(o) {
+      if (o.status !== 'OPEN' || !o.review) return '';
+      const r = o.review;
+      const cls = r.action === 'CLOSE' ? (r.severity === 'tp' ? 'review-tp' : 'review-close')
+        : (r.action === 'UPDATE_SLTP' && !r.dismissed) ? 'review-update'
+        : 'review-hold';
+      const pnlColor = r.unrealizedPnl >= 0 ? 'var(--tp-text)' : 'var(--sl-text)';
+      const sug = r.suggested;
+      return `
+        <div class="order-review-box ${cls}">
+          <div class="review-head">
+            <span class="review-title">${escapeHtml(r.title)}</span>
+            <span class="tabular" style="font-size:11px;color:var(--text-2);">آخرین بررسی: ${fmtTehranTime(r.checkedAt)}</span>
+          </div>
+          <div class="review-metrics tabular">
+            <span>قیمت فعلی: <span class="ltr" style="font-weight:800;color:var(--text);">$${fmtPrice(r.currentPrice)}</span></span>
+            <span>سود/زیان شناور: <span class="ltr" style="font-weight:800;color:${pnlColor};">${r.unrealizedPnl >= 0 ? '+' : '-'}$${fmtNum(Math.abs(r.unrealizedPnl))} (${r.currentR >= 0 ? '+' : ''}${r.currentR}R)</span></span>
+            <span>مدت باز: ${Number(r.hoursOpen || 0).toLocaleString('fa-IR')} ساعت</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-2);line-height:1.55;">${escapeHtml(r.reason)}</div>
+          ${r.action === 'UPDATE_SLTP' && !r.dismissed && sug ? `
+            <div class="review-diff tabular">
+              ${sug.slChanged ? `<span class="review-diff-pill">SL: <span class="ltr">$${fmtPrice(o.sl)} → $${fmtPrice(sug.sl)}</span></span>` : ''}
+              ${sug.tpChanged ? `<span class="review-diff-pill">TP1: <span class="ltr">$${fmtPrice(o.tp1)} → $${fmtPrice(sug.tp1)}</span></span>` : ''}
+              <span class="review-diff-pill">R:R جدید: <span class="ltr">1 : ${sug.rr.toFixed(2)}</span></span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
+              <button type="button" class="btn btn-green btn-sm" data-order-id="${escapeHtml(o.id)}" data-order-act="APPLY_SLTP">اعمال تغییرات SL/TP</button>
+              <button type="button" class="btn btn-sm" data-order-id="${escapeHtml(o.id)}" data-order-act="DISMISS_REVIEW">نادیده گرفتن</button>
+            </div>
+          ` : ''}
+          ${r.action === 'CLOSE' ? `
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
+              <button type="button" class="btn ${r.severity === 'tp' ? 'btn-green' : 'btn-red'} btn-sm" data-order-id="${escapeHtml(o.id)}" data-order-act="CLOSE_MARKET">بستن معامله در قیمت فعلی ($${fmtPrice(r.currentPrice)})</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
     function renderOrders() {
-      const openCount = state.orders.filter(o => o.status === 'OPEN').length;
-      document.getElementById('navOrderCount').textContent = openCount;
-      document.getElementById('dockOrderDot')?.classList.toggle('show', openCount > 0);
+      const openOrders = state.orders.filter(o => o.status === 'OPEN');
+      const openCount = openOrders.length;
+      const closeAlerts = openOrders.filter(o => o.review?.action === 'CLOSE').length;
+      const updateAlerts = openOrders.filter(o => o.review?.action === 'UPDATE_SLTP' && !o.review.dismissed).length;
+      const totalAlerts = closeAlerts + updateAlerts;
+
+      const navBadge = document.getElementById('navOrderCount');
+      if (navBadge) {
+        navBadge.textContent = totalAlerts > 0 ? `${openCount} (!)` : openCount;
+        navBadge.classList.toggle('alert', totalAlerts > 0);
+      }
+      const dockDot = document.getElementById('dockOrderDot');
+      if (dockDot) {
+        dockDot.classList.toggle('alert', closeAlerts > 0);
+        dockDot.classList.toggle('warn', closeAlerts === 0 && updateAlerts > 0);
+        dockDot.classList.toggle('show', totalAlerts === 0 && openCount > 0);
+      }
+
+      const banner = document.getElementById('ordersAlertBanner');
+      if (banner) {
+        if (totalAlerts > 0) {
+          const msgParts = [];
+          if (closeAlerts) msgParts.push(`${closeAlerts.toLocaleString('fa-IR')} معامله پیشنهاد بستن`);
+          if (updateAlerts) msgParts.push(`${updateAlerts.toLocaleString('fa-IR')} معامله پیشنهاد اصلاح SL/TP`);
+          banner.innerHTML = `<div class="orders-alert-banner ${closeAlerts ? '' : 'is-warn'}"><span>هشدار پایش سفارش‌های فعال: ${msgParts.join(' و ')} دارد.</span><span style="font-size:11.5px;opacity:0.9;">از داخل کارت هر معامله اقدام کنید</span></div>`;
+        } else {
+          banner.innerHTML = '';
+        }
+      }
 
       const filtered = state.orders.filter(o => o.status === state.orderTab);
       const box = document.getElementById('ordersList');
@@ -3552,27 +3986,30 @@
       }
 
       box.innerHTML = filtered.map(o => `
-        <div class="panel glass" style="border-right:4px solid ${o.status === 'CANCELLED' ? 'var(--text-3)' : (o.direction === 'BUY' ? 'var(--green)' : 'var(--red)')}">
+        <div class="panel glass" style="border-right:4px solid ${o.status === 'CANCELLED' ? 'var(--text-3)' : (o.review?.action === 'CLOSE' && o.status === 'OPEN' ? 'var(--red)' : (o.direction === 'BUY' ? 'var(--green)' : 'var(--red)'))}">
           <div class="sig-header" style="margin-bottom:10px;">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <strong style="font-size:16px;">${escapeHtml(o.symbol)}</strong>
               <span class="sig-badge ${o.direction === 'BUY' ? 'badge-green' : 'badge-red'}">${escapeHtml(o.orderType)}</span>
               <span class="sig-badge badge-purple">${escapeHtml(o.status)}</span>
+              ${o.status === 'OPEN' && o.review?.action === 'CLOSE' ? `<span class="sig-badge ${o.review.severity === 'tp' ? 'badge-green' : 'badge-red'}">${o.review.severity === 'tp' ? 'رسیده به TP1' : 'پیشنهاد بستن'}</span>` : ''}
+              ${o.status === 'OPEN' && o.review?.action === 'UPDATE_SLTP' && !o.review.dismissed ? `<span class="sig-badge badge-orange">پیشنهاد اصلاح SL/TP</span>` : ''}
             </div>
             <span class="tabular" style="font-size:12px;color:var(--text-2);">${new Date(o.createdAt).toLocaleString('fa-IR', { timeZone: 'Asia/Tehran' })}</span>
           </div>
           <div style="font-size:12.5px;color:var(--text-2);margin-bottom:10px;">${escapeHtml(o.scenario)}</div>
           <div class="levels-grid tabular">
-            <div class="level-box"><div class="level-k">ورود</div><div class="level-v">$${fmtPrice(o.entry)}</div></div>
-            <div class="level-box"><div class="level-k">SL</div><div class="level-v" style="color:var(--red);">$${fmtPrice(o.sl)}</div></div>
-            <div class="level-box"><div class="level-k">TP1</div><div class="level-v" style="color:var(--green);">$${fmtPrice(o.tp1)}</div></div>
-            <div class="level-box"><div class="level-k">حجم / ریسک</div><div class="level-v">${Number(o.size).toFixed(4)} ($${fmtNum(o.riskAmount)})</div></div>
+            <div class="level-box"><div class="level-k">ورود</div><div class="level-v"><span class="ltr">$${fmtPrice(o.entry)}</span></div></div>
+            <div class="level-box"><div class="level-k">SL</div><div class="level-v" style="color:var(--sl-text);"><span class="ltr">$${fmtPrice(o.sl)}</span></div></div>
+            <div class="level-box"><div class="level-k">TP1</div><div class="level-v" style="color:var(--tp-text);"><span class="ltr">$${fmtPrice(o.tp1)}</span></div></div>
+            <div class="level-box"><div class="level-k">حجم / ریسک</div><div class="level-v"><span class="ltr">${Number(o.size).toFixed(4)} ($${fmtNum(o.riskAmount)})</span></div></div>
           </div>
+          ${o.status === 'OPEN' ? renderOrderReviewHtml(o) : ''}
           ${o.status === 'PENDING' && Number.isFinite(o.expiresAt) ? renderValidityHtml(o.issuedAt || o.createdAt, o.expiresAt, o.validityHours, o.expiryNote, o.validityReason) : ''}
           ${o.status === 'CANCELLED' && o.cancelReason ? `<div style="font-size:12.5px;color:var(--orange);margin-bottom:10px;">دلیل لغو: ${escapeHtml(o.cancelReason)}</div>` : ''}
           ${o.status === 'CLOSED' ? `
-            <div class="tabular" style="font-size:13px;font-weight:800;margin:10px 0;color:${o.pnl >= 0 ? 'var(--green)' : 'var(--red)'};">
-              نتیجه: ${escapeHtml(o.outcome)} | سود/زیان خالص: $${fmtNum(o.pnl)} (${o.realizedR}R)
+            <div class="tabular" style="font-size:13px;font-weight:800;margin:10px 0;color:${o.pnl >= 0 ? 'var(--tp-text)' : 'var(--sl-text)'};">
+              نتیجه: ${escapeHtml(o.outcome)} | سود/زیان خالص: <span class="ltr">$${fmtNum(o.pnl)} (${o.realizedR}R)</span>
             </div>
           ` : ''}
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
@@ -3583,7 +4020,7 @@
               <button type="button" class="btn btn-red btn-sm" data-order-id="${escapeHtml(o.id)}" data-order-act="LOSS">باخت (SL)</button>
               <button type="button" class="btn btn-sm" data-order-id="${escapeHtml(o.id)}" data-order-act="BE">سربه‌سر</button>
             ` : ''}
-            <button type="button" class="btn btn-sm" style="margin-right:auto;color:var(--red);" data-order-id="${escapeHtml(o.id)}" data-order-act="DELETE">حذف</button>
+            <button type="button" class="btn btn-sm" style="margin-right:auto;color:var(--sl-text);" data-order-id="${escapeHtml(o.id)}" data-order-act="DELETE">حذف</button>
           </div>
         </div>
       `).join('');
@@ -3892,13 +4329,13 @@
       if (!dock || !lens) return;
       const activeBtn = dock.querySelector('.dock-btn.active');
       if (!activeBtn) { lens.classList.remove('ready'); return; }
-      const dockRect = dock.getBoundingClientRect();
-      const btnRect = activeBtn.getBoundingClientRect();
-      if (dockRect.width === 0 || btnRect.width === 0) return;
+      const dockW = dock.clientWidth;
+      const btnW = activeBtn.offsetWidth;
+      if (dockW === 0 || btnW === 0) return;
 
-      const x = btnRect.left - dockRect.left;
+      const x = activeBtn.offsetLeft;
       if (instant) lens.style.transition = 'none';
-      lens.style.width = `${btnRect.width}px`;
+      lens.style.width = `${btnW}px`;
       lens.style.transform = `translate3d(${x}px, 0, 0) scale(1)`;
       lens.classList.add('ready');
       if (instant) {
@@ -3929,11 +4366,12 @@
       const lens = document.getElementById('dockLens');
       if (!dock || !lens) return;
 
-      let dragging = false;
+      let pointerActive = false;
+      let pointerId = null;
       let startX = 0;
       let lastView = state.view;
       let currentTargetView = null;
-      let lensWidth = 64;
+      let lensWidth = 52;
       let didScrub = false;
 
       const findClosestBtn = clientX => {
@@ -3950,9 +4388,11 @@
 
       const moveLensToPointer = clientX => {
         const dockRect = dock.getBoundingClientRect();
-        const clampedX = Math.max(0, Math.min(dockRect.width - lensWidth, clientX - dockRect.left - lensWidth / 2));
+        const maxX = Math.max(0, dock.clientWidth - lensWidth);
+        const rawX = (clientX - dockRect.left) * (dock.clientWidth / Math.max(dockRect.width, 1)) - lensWidth / 2;
+        const clampedX = Math.max(0, Math.min(maxX, rawX));
         lens.style.width = `${lensWidth}px`;
-        lens.style.transform = `translate3d(${clampedX}px, 0, 0) scale(1.10, 1.14)`;
+        lens.style.transform = `translate3d(${clampedX}px, 0, 0) scale(1.06, 1.08)`;
         lens.classList.add('ready', 'dragging');
 
         const closest = findClosestBtn(clientX);
@@ -3969,47 +4409,61 @@
 
       dock.addEventListener('pointerdown', e => {
         if (e.button !== undefined && e.button !== 0) return;
-        const dockRect = dock.getBoundingClientRect();
-        if (dockRect.width === 0) return;
-        const hitBtn = findClosestBtn(e.clientX);
-        lensWidth = hitBtn ? hitBtn.getBoundingClientRect().width : dockRect.width / 5;
-        dragging = true;
+        const dockW = dock.clientWidth;
+        if (dockW === 0) return;
+        const directBtn = e.target.closest('.dock-btn') || findClosestBtn(e.clientX);
+        lensWidth = directBtn ? directBtn.offsetWidth : dockW / 7;
+        pointerActive = true;
+        pointerId = e.pointerId;
         didScrub = false;
         startX = e.clientX;
         lastView = state.view;
-        currentTargetView = hitBtn?.dataset.view || state.view;
-        dock.classList.add('dragging');
-        lens.classList.add('dragging');
-        try { dock.setPointerCapture(e.pointerId); } catch {}
+        currentTargetView = directBtn?.dataset.view || state.view;
       });
 
       dock.addEventListener('pointermove', e => {
-        if (!dragging) return;
-        if (!didScrub && Math.abs(e.clientX - startX) > 6) didScrub = true;
+        if (!pointerActive || e.pointerId !== pointerId) return;
+        if (!didScrub && Math.abs(e.clientX - startX) > 8) {
+          didScrub = true;
+          dock.classList.add('dragging');
+          lens.classList.add('dragging');
+          try { dock.setPointerCapture(e.pointerId); } catch {}
+        }
         if (didScrub) moveLensToPointer(e.clientX);
       });
 
       const endDrag = e => {
-        if (!dragging) return;
-        dragging = false;
+        if (!pointerActive || (e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+        pointerActive = false;
+        const wasScrub = didScrub;
+        didScrub = false;
         dock.classList.remove('dragging');
         lens.classList.remove('dragging');
         dock.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('hover-scrub'));
-        try { dock.releasePointerCapture(e.pointerId); } catch {}
-
-        if (didScrub && currentTargetView) {
-          navigateTo(currentTargetView, true, false);
-        } else {
-          const hitBtn = findClosestBtn(e.clientX);
-          if (hitBtn?.dataset.view) navigateTo(hitBtn.dataset.view, true, false);
+        if (wasScrub) {
+          try { dock.releasePointerCapture(e.pointerId); } catch {}
+        }
+        if (e.type === 'pointercancel') {
+          requestAnimationFrame(() => positionDockLens(false));
+          return;
+        }
+        const targetBtn = wasScrub
+          ? dock.querySelector(`.dock-btn[data-view="${currentTargetView}"]`)
+          : (e.target.closest('.dock-btn') || findClosestBtn(e.clientX));
+        if (targetBtn?.dataset.view) {
+          navigateTo(targetBtn.dataset.view, true, false);
         }
         requestAnimationFrame(() => positionDockLens(false));
       };
 
       dock.addEventListener('pointerup', endDrag);
       dock.addEventListener('pointercancel', endDrag);
-      window.addEventListener('resize', () => positionDockLens(true));
+      window.addEventListener('resize', () => positionDockLens(true), { passive: true });
       window.addEventListener('orientationchange', () => setTimeout(() => positionDockLens(true), 120));
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(() => positionDockLens(true)).observe(dock);
+      }
+      document.fonts?.ready?.then(() => positionDockLens(true));
     }
 
     function applyTheme(theme) {
@@ -4031,6 +4485,7 @@
     let scrollAnchorY = 0;
     let scrollDir = 0;
     let isBarsHidden = false;
+    let isBarsScrolled = false;
     function handleScroll() {
       if (scrollTicking) return;
       scrollTicking = true;
@@ -4043,7 +4498,7 @@
         if (delta > 0 && scrollDir !== 1) { scrollDir = 1; scrollAnchorY = prevY; }
         else if (delta < 0 && scrollDir !== -1) { scrollDir = -1; scrollAnchorY = prevY; }
 
-        const isScrolled = y > 18;
+        const nextScrolled = y > 18;
         let nextHidden = isBarsHidden;
         const isDraggingDock = document.getElementById('mobileDock')?.classList.contains('dragging');
         if (y < 24 || isDraggingDock) {
@@ -4055,18 +4510,21 @@
           nextHidden = false;
         }
 
-        const topbar = document.getElementById('topbar');
-        const bottomBar = document.getElementById('bottomGlassBar');
-        const fab = document.getElementById('fabScanBtn');
-
-        topbar?.classList.toggle('scrolled', isScrolled);
-        bottomBar?.classList.toggle('scrolled', isScrolled);
-
-        if (nextHidden !== isBarsHidden) {
-          isBarsHidden = nextHidden;
-          topbar?.classList.toggle('is-hidden', isBarsHidden);
-          bottomBar?.classList.toggle('is-hidden', isBarsHidden);
-          fab?.classList.toggle('is-hidden', isBarsHidden);
+        if (nextScrolled !== isBarsScrolled || nextHidden !== isBarsHidden) {
+          const topbar = document.getElementById('topbar');
+          const bottomBar = document.getElementById('bottomGlassBar');
+          const fab = document.getElementById('fabScanBtn');
+          if (nextScrolled !== isBarsScrolled) {
+            isBarsScrolled = nextScrolled;
+            topbar?.classList.toggle('scrolled', isBarsScrolled);
+            bottomBar?.classList.toggle('scrolled', isBarsScrolled);
+          }
+          if (nextHidden !== isBarsHidden) {
+            isBarsHidden = nextHidden;
+            topbar?.classList.toggle('is-hidden', isBarsHidden);
+            bottomBar?.classList.toggle('is-hidden', isBarsHidden);
+            fab?.classList.toggle('is-hidden', isBarsHidden);
+          }
         }
         scrollTicking = false;
       });
@@ -4166,6 +4624,7 @@
           else if (act === 'run-tests') runHealthTests();
           else if (act === 'copy-sig') copySignalByKey(actionEl.dataset.sigKey);
           else if (act === 'register-sig') registerOrderByKey(actionEl.dataset.sigKey);
+          else if (act === 'review-open-orders') reviewOpenOrdersNow();
           return;
         }
         const ordEl = e.target.closest('[data-order-id][data-order-act]');
