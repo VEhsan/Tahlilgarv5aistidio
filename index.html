@@ -1,13 +1,16 @@
-```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070b14" />
+  <meta name="theme-color" content="#050914" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AI Analyst v5" />
+  <meta name="description" content="دستیار هوشمند تحلیل و معامله کریپتو، فلزات، نفت و بازار آزاد ایران با طراحی Liquid Glass و اعتبار زمانی سیگنال" />
+  <meta property="og:title" content="AI Trading Analyst v5" />
+  <meta property="og:description" content="دستیار هوشمند تحلیل و معامله کریپتو، فلزات، نفت و بازار آزاد ایران با طراحی Liquid Glass و اعتبار زمانی سیگنال" />
+  <meta property="og:type" content="website" />
   <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22AI%20Trading%20Analyst%20v5%22%2C%22short_name%22%3A%22Analyst%20v5%22%2C%22display%22%3A%22standalone%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22fa%22%2C%22background_color%22%3A%22%23070b14%22%2C%22theme_color%22%3A%22%23070b14%22%7D" />
   <title>AI Trading Analyst v5 | دستیار هوشمند تحلیل و معامله</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,43 +23,81 @@
       --card-2: #1a2234;
       --card-3: #212b42;
       --border: #1f2a3f;
-      --text: #f1f5fb;
-      --text-2: #94a3b8;
-      --text-3: #64748b;
+      --text: #f5f9ff;
+      --text-2: rgba(226, 232, 240, 0.78);
+      --text-3: rgba(148, 163, 184, 0.85);
 
       --green: #10b981;
       --red: #ef4444;
       --orange: #f59e0b;
       --blue: #3b82f6;
       --purple: #8b5cf6;
+      --entry-text: #60a5fa;
+      --sl-text: #fca5a5;
+      --tp-text: #6ee7b7;
+      --rr-text: #c4b5fd;
 
-      --glass-bg: rgba(17, 24, 39, 0.54);
-      --glass-bg-strong: rgba(17, 24, 39, 0.76);
-      --glass-bg-soft: rgba(26, 34, 52, 0.45);
-      --glass-border: rgba(255, 255, 255, 0.13);
-      --glass-highlight: rgba(255, 255, 255, 0.22);
-      --glass-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      /* Ultra-Transparent iOS Liquid Glass Tokens (Dark) */
+      --glass-bg: rgba(255, 255, 255, 0.055);
+      --glass-bg-hover: rgba(255, 255, 255, 0.09);
+      --glass-bg-strong: rgba(12, 20, 36, 0.34);
+      --glass-bg-soft: rgba(255, 255, 255, 0.038);
+      --glass-dock-bg: rgba(18, 28, 48, 0.26);
+      --glass-border: rgba(255, 255, 255, 0.20);
+      --glass-rim-top: rgba(255, 255, 255, 0.46);
+      --glass-rim-bot: rgba(255, 255, 255, 0.09);
+      --glass-sheen: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 60%, rgba(125,211,252,0.09) 100%);
+      --glass-shadow: 0 26px 56px -16px rgba(0, 0, 0, 0.66), 0 8px 20px -6px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255,255,255,0.06), inset 0 1.5px 1px var(--glass-rim-top), inset 0 -2px 2px rgba(0,0,0,0.22), inset 0 -1px 0 var(--glass-rim-bot);
+      --glass-blur: blur(14px) saturate(185%) brightness(1.06);
+      --glass-blur-dock: blur(20px) saturate(210%) brightness(1.10);
+
+      --lens-bg: linear-gradient(180deg, rgba(15,23,42,0.50) 0%, rgba(15,23,42,0.24) 100%);
+      --lens-shadow: 0 10px 26px rgba(0,0,0,0.46), 0 2px 6px rgba(0,0,0,0.28), inset 0 1.5px 1px rgba(255,255,255,0.68), inset 0 -2px 2px rgba(56,189,248,0.22), 0 0 0 0.5px rgba(255,255,255,0.34);
+
+      --surface-chip: rgba(7, 13, 25, 0.34);
+      --surface-line: rgba(255, 255, 255, 0.14);
+      --well-shadow: inset 0 2px 6px rgba(0,0,0,0.38), inset 0 -1px 0 rgba(255,255,255,0.12), 0 1px 0 rgba(255,255,255,0.06);
+
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring-bounce: cubic-bezier(0.18, 1.35, 0.32, 1);
       --scroll-p: 0;
       --sidebar-w: 260px;
     }
 
     html[data-theme="light"] {
-      --bg: #f1f5f9;
+      --bg: #eef4fb;
       --card: #ffffff;
       --card-2: #f5f8fc;
       --card-3: #e8eef6;
       --border: #dde5ef;
-      --text: #0c1420;
-      --text-2: #475569;
-      --text-3: #64748b;
+      --text: #0b1322;
+      --text-2: rgba(30, 41, 59, 0.80);
+      --text-3: rgba(71, 85, 105, 0.84);
+      --entry-text: #1d4ed8;
+      --sl-text: #dc2626;
+      --tp-text: #047857;
+      --rr-text: #6d28d9;
 
-      --glass-bg: rgba(255, 255, 255, 0.64);
-      --glass-bg-strong: rgba(255, 255, 255, 0.85);
-      --glass-bg-soft: rgba(245, 248, 252, 0.58);
-      --glass-border: rgba(15, 23, 42, 0.09);
-      --glass-highlight: rgba(255, 255, 255, 0.9);
-      --glass-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      /* Ultra-Transparent iOS Liquid Glass Tokens (Light) */
+      --glass-bg: rgba(255, 255, 255, 0.28);
+      --glass-bg-hover: rgba(255, 255, 255, 0.44);
+      --glass-bg-strong: rgba(255, 255, 255, 0.46);
+      --glass-bg-soft: rgba(255, 255, 255, 0.20);
+      --glass-dock-bg: rgba(255, 255, 255, 0.30);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-rim-top: rgba(255, 255, 255, 0.96);
+      --glass-rim-bot: rgba(15, 23, 42, 0.09);
+      --glass-sheen: linear-gradient(135deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.12) 42%, rgba(255,255,255,0) 68%, rgba(59,130,246,0.09) 100%);
+      --glass-shadow: 0 22px 48px -14px rgba(15, 23, 42, 0.20), 0 6px 16px -4px rgba(15, 23, 42, 0.10), inset 0 2px 1px var(--glass-rim-top), inset 0 -2px 2px rgba(15,23,42,0.06);
+      --glass-blur: blur(14px) saturate(185%) brightness(1.05);
+      --glass-blur-dock: blur(20px) saturate(205%) brightness(1.08);
+
+      --lens-bg: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.42) 100%);
+      --lens-shadow: 0 10px 26px rgba(15,23,42,0.18), 0 2px 6px rgba(15,23,42,0.08), inset 0 2px 1px rgba(255,255,255,1), inset 0 -2px 2px rgba(59,130,246,0.20), 0 0 0 0.5px rgba(255,255,255,0.94);
+
+      --surface-chip: rgba(255, 255, 255, 0.42);
+      --surface-line: rgba(15, 23, 42, 0.11);
+      --well-shadow: inset 0 2px 5px rgba(15,23,42,0.10), inset 0 -1px 0 rgba(255,255,255,0.90), 0 1px 0 rgba(255,255,255,0.65);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -76,68 +117,84 @@
     .tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
     .ltr { direction: ltr; unicode-bidi: embed; display: inline-block; }
 
-    /* Ambient Liquid Mesh Background */
+    /* Vivid Ambient Liquid Mesh Background — GPU-optimized layer */
     .liquid-canvas {
       position: fixed;
       inset: 0;
       z-index: -1;
       overflow: hidden;
       pointer-events: none;
-      background: var(--bg);
+      contain: strict;
+      transform: translateZ(0);
+      background:
+        radial-gradient(1200px 700px at 88% 4%, rgba(56, 189, 248, 0.22), transparent 60%),
+        radial-gradient(1000px 700px at 8% 85%, rgba(139, 92, 246, 0.24), transparent 58%),
+        radial-gradient(900px 600px at 50% 48%, rgba(16, 185, 129, 0.14), transparent 62%),
+        var(--bg);
+    }
+    html[data-theme="light"] .liquid-canvas {
+      background:
+        radial-gradient(1100px 680px at 88% 4%, rgba(56, 189, 248, 0.34), transparent 58%),
+        radial-gradient(1000px 680px at 8% 88%, rgba(167, 139, 250, 0.34), transparent 56%),
+        radial-gradient(900px 620px at 45% 42%, rgba(52, 211, 153, 0.24), transparent 60%),
+        linear-gradient(160deg, #e7f0fb 0%, #f1f5f9 50%, #ebe9fb 100%);
     }
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.34;
+      filter: blur(56px);
+      opacity: 0.54;
       will-change: transform;
-      animation: orbFloat 18s ease-in-out infinite alternate;
+      animation: orbFloat 22s ease-in-out infinite alternate;
     }
-    html[data-theme="light"] .orb { opacity: 0.28; filter: blur(95px); }
-    .orb-1 { width: 460px; height: 460px; background: radial-gradient(circle, var(--blue), transparent 70%); top: -120px; right: -80px; }
-    .orb-2 { width: 420px; height: 420px; background: radial-gradient(circle, var(--purple), transparent 70%); bottom: 5%; left: -100px; animation-delay: -6s; }
-    .orb-3 { width: 340px; height: 340px; background: radial-gradient(circle, var(--green), transparent 70%); top: 42%; right: 28%; opacity: 0.2; animation-delay: -11s; }
+    html[data-theme="light"] .orb { opacity: 0.50; filter: blur(62px); }
+    .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, #38bdf8, transparent 68%); top: -140px; right: -100px; }
+    .orb-2 { width: 490px; height: 490px; background: radial-gradient(circle, #8b5cf6, transparent 68%); bottom: 2%; left: -120px; animation-delay: -6s; }
+    .orb-3 { width: 420px; height: 420px; background: radial-gradient(circle, #10b981, transparent 68%); top: 38%; right: 24%; opacity: 0.36; animation-delay: -11s; }
+    .orb-4 { width: 320px; height: 320px; background: radial-gradient(circle, #f59e0b, transparent 70%); bottom: 28%; right: 62%; opacity: 0.22; animation-delay: -3s; animation-duration: 28s; }
 
     @keyframes orbFloat {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(-35px, 28px, 0) scale(1.08); }
-      100% { transform: translate3d(25px, -30px, 0) scale(0.95); }
+      50% { transform: translate3d(-34px, 26px, 0) scale(1.07); }
+      100% { transform: translate3d(24px, -28px, 0) scale(0.95); }
     }
 
-    /* Liquid Glass Utility */
-    .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
+    /* Ultra-Transparent Specular Liquid Glass Surfaces (tuned for 60fps scrolling) */
+    .glass, .glass-soft {
+      position: relative;
+      background-color: var(--glass-bg);
+      background-image: var(--glass-sheen);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
     }
     .glass-soft {
-      background: var(--glass-bg-soft);
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      border: 1px solid var(--glass-border);
+      background-color: var(--glass-bg-soft);
+      backdrop-filter: blur(12px) saturate(175%);
+      -webkit-backdrop-filter: blur(12px) saturate(175%);
+      box-shadow: 0 8px 26px -10px rgba(0,0,0,0.28), inset 0 1px 0 var(--glass-rim-top), inset 0 -1px 0 var(--glass-rim-bot);
+    }
+    html[data-theme="light"] .glass-soft {
+      box-shadow: 0 8px 24px -10px rgba(15,23,42,0.10), inset 0 1px 0 var(--glass-rim-top), inset 0 -1px 0 var(--glass-rim-bot);
     }
 
-    /* App Layout */
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
+    /* App Shell */
+    .app-shell { display: flex; min-height: 100vh; }
 
-    /* Fixed Sidebar (Right in RTL) */
+    /* Fixed Translucent Glass Sidebar (Right in RTL) */
     .sidebar {
       position: fixed;
       top: 14px;
       right: 14px;
       bottom: 14px;
       width: calc(var(--sidebar-w) - 14px);
-      border-radius: 28px;
+      border-radius: 30px;
       padding: 20px 14px;
       display: flex;
       flex-direction: column;
       z-index: 60;
-      transition: transform 0.45s var(--spring), background 0.35s ease;
+      transition: transform 0.45s var(--spring), background-color 0.35s ease;
     }
 
     .brand {
@@ -145,24 +202,34 @@
       align-items: center;
       gap: 12px;
       padding: 8px 10px 18px;
-      border-bottom: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--surface-line);
       margin-bottom: 14px;
     }
     .brand-logo {
+      position: relative;
+      overflow: hidden;
       width: 44px;
       height: 44px;
       border-radius: 15px;
-      background: linear-gradient(135deg, var(--green), var(--blue) 60%, var(--purple));
+      background: linear-gradient(135deg, rgba(16,185,129,0.95), rgba(59,130,246,0.95) 60%, rgba(139,92,246,0.95));
       display: grid;
       place-items: center;
       color: #fff;
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35), inset 0 1px 1px rgba(255,255,255,0.45);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.42), 0 4px 10px rgba(0,0,0,0.32), inset 0 2px 2px rgba(255,255,255,0.65), inset 0 -2px 4px rgba(0,0,0,0.22);
       flex-shrink: 0;
+    }
+    .brand-logo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 28% 18%, rgba(255,255,255,0.52), transparent 55%);
+      pointer-events: none;
     }
     .brand-title { font-weight: 800; font-size: 15px; letter-spacing: -0.2px; }
     .brand-sub { font-size: 11px; color: var(--text-2); }
 
     .nav-list {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -175,7 +242,7 @@
       align-items: center;
       gap: 12px;
       padding: 11px 14px;
-      border-radius: 16px;
+      border-radius: 18px;
       color: var(--text-2);
       text-decoration: none;
       font-size: 13.5px;
@@ -186,36 +253,41 @@
       width: 100%;
       text-align: right;
       font-family: inherit;
-      transition: all 0.35s var(--spring);
+      white-space: nowrap;
+      transition: transform 0.28s var(--spring), color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
     }
-    .nav-item svg { width: 19px; height: 19px; flex-shrink: 0; transition: transform 0.35s var(--spring); }
+    .nav-item svg { width: 19px; height: 19px; flex-shrink: 0; transition: transform 0.32s var(--spring); }
     .nav-item:hover {
       color: var(--text);
-      background: rgba(255,255,255,0.06);
+      background: var(--glass-bg-hover);
       transform: translateX(-3px);
     }
-    html[data-theme="light"] .nav-item:hover { background: rgba(15,23,42,0.04); }
     .nav-item.active {
       color: var(--text);
-      background: linear-gradient(135deg, rgba(59,130,246,0.22), rgba(139,92,246,0.18));
-      border-color: rgba(255,255,255,0.2);
-      box-shadow: 0 8px 22px rgba(59,130,246,0.18), inset 0 1px 0 rgba(255,255,255,0.25);
+      background: var(--lens-bg);
+      border-color: var(--glass-border);
+      box-shadow: var(--lens-shadow);
     }
-    .nav-item.active svg { color: var(--blue); transform: scale(1.1); }
+    .nav-item.active svg { color: var(--blue); transform: scale(1.08); }
     .nav-badge {
       margin-right: auto;
       font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
+      font-weight: 800;
+      padding: 1px 8px;
       border-radius: 999px;
+      background: rgba(16,185,129,0.28);
+      color: #6ee7b7;
+      border: 1px solid rgba(52,211,153,0.48);
+    }
+    html[data-theme="light"] .nav-badge {
       background: rgba(16,185,129,0.18);
-      color: var(--green);
-      border: 1px solid rgba(16,185,129,0.3);
+      color: #047857;
+      border-color: rgba(5,150,105,0.35);
     }
 
     .sidebar-footer {
       padding-top: 12px;
-      border-top: 1px solid var(--glass-border);
+      border-top: 1px solid var(--surface-line);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -225,75 +297,82 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      border-radius: 16px;
+      border-radius: 18px;
       cursor: pointer;
       color: var(--text);
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
-      transition: transform 0.3s var(--spring), background 0.3s ease;
+      transition: transform 0.25s var(--spring), background-color 0.25s ease;
     }
     .theme-btn:hover { transform: scale(1.02); }
     .theme-pill {
-      width: 42px; height: 24px; border-radius: 999px;
-      background: rgba(148,163,184,0.28);
+      width: 44px; height: 24px; border-radius: 999px;
+      background: rgba(255,255,255,0.20);
+      border: 1px solid var(--glass-border);
       position: relative;
       transition: background 0.3s ease;
     }
     .theme-pill::after {
       content: '';
       position: absolute;
-      top: 3px; right: 3px;
+      top: 2px; right: 2px;
       width: 18px; height: 18px;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.28);
       transition: transform 0.35s var(--spring);
     }
-    html[data-theme="light"] .theme-pill { background: var(--blue); }
-    html[data-theme="light"] .theme-pill::after { transform: translateX(-18px); }
+    html[data-theme="light"] .theme-pill { background: var(--blue); border-color: rgba(255,255,255,0.6); }
+    html[data-theme="light"] .theme-pill::after { transform: translateX(-20px); }
 
     /* Main Wrapper */
     .main-wrap {
       flex: 1;
       margin-right: var(--sidebar-w);
-      padding: 14px 22px 115px;
+      padding: 14px 22px 124px;
       display: flex;
       flex-direction: column;
       align-items: center;
       min-width: 0;
     }
 
-    /* Scroll-Reactive Dynamic iOS Liquid Glass Topbar */
+    /* Scroll-Reactive Dynamic iOS Liquid Glass Topbar (100% GPU-composited) */
     .topbar {
       position: sticky;
       top: 12px;
       z-index: 50;
       width: 100%;
       max-width: 1320px;
-      border-radius: calc(28px - var(--scroll-p) * 8px);
-      padding: calc(18px - var(--scroll-p) * 9px) calc(22px - var(--scroll-p) * 4px);
-      margin-bottom: 20px;
+      border-radius: 26px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      transform: scale(calc(1 - var(--scroll-p) * 0.015));
+      gap: 12px;
+      will-change: transform;
+      transform: translate3d(0, 0, 0) scale(1);
       transform-origin: top center;
-      transition: box-shadow 0.35s var(--spring), background 0.35s ease, border-radius 0.25s ease;
+      transition: transform 0.36s var(--spring), background-color 0.28s ease, box-shadow 0.28s ease;
     }
     .topbar.scrolled {
-      background: var(--glass-bg-strong);
-      box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.52), inset 0 1px 0 var(--glass-highlight);
+      background-color: var(--glass-bg-strong);
+      backdrop-filter: var(--glass-blur-dock);
+      -webkit-backdrop-filter: var(--glass-blur-dock);
+    }
+    .topbar.is-hidden {
+      transform: translate3d(0, calc(-100% - 28px), 0) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
     }
     .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .topbar-title-group { display: flex; flex-direction: column; }
+    .topbar-title-group { display: flex; flex-direction: column; min-width: 0; }
     .topbar-title {
-      font-size: calc(25px - var(--scroll-p) * 8px);
+      font-size: 22px;
       font-weight: 800;
       line-height: 1.25;
       letter-spacing: -0.3px;
-      transition: font-size 0.12s linear;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -301,28 +380,29 @@
     .topbar-sub {
       font-size: 12px;
       color: var(--text-2);
-      max-height: calc(22px * (1 - var(--scroll-p)));
-      opacity: calc(1 - var(--scroll-p) * 1.4);
       overflow: hidden;
-      transition: opacity 0.15s linear, max-height 0.15s linear;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
-    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .clock-pill {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: calc(8px - var(--scroll-p) * 2px) 14px;
+      gap: 7px;
+      padding: 8px 13px;
       border-radius: 999px;
-      font-size: calc(13px - var(--scroll-p) * 1px);
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text);
+      white-space: nowrap;
     }
     .live-dot {
       width: 8px; height: 8px; border-radius: 50%;
       background: var(--green);
       box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
       animation: pulseRing 2s infinite;
+      flex-shrink: 0;
     }
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
@@ -336,12 +416,16 @@
       color: var(--text); cursor: pointer;
       border: 1px solid var(--glass-border);
       background: var(--glass-bg-soft);
-      transition: transform 0.3s var(--spring), background 0.25s;
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      box-shadow: inset 0 1px 0 var(--glass-rim-top);
+      transition: transform 0.25s var(--spring);
     }
     .icon-btn:hover { transform: scale(1.06); }
-    .mobile-menu-btn { display: none; }
+    .icon-btn:active { transform: scale(0.94); }
+    .mobile-theme-btn { display: none; }
 
-    /* Main Content Container */
+    /* Main Content */
     .main-content {
       width: 100%;
       max-width: 1320px;
@@ -354,49 +438,50 @@
       display: none;
       flex-direction: column;
       gap: 20px;
-      animation: viewEnter 0.48s var(--spring) both;
+      animation: viewEnter 0.36s var(--spring) both;
     }
     .view-section.active { display: flex; }
 
     @keyframes viewEnter {
-      from { opacity: 0; transform: translateY(16px) scale(0.985); filter: blur(6px); }
-      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Hero Card */
+    /* Translucent Crystal Hero Card */
     .hero-card {
       position: relative;
       overflow: hidden;
-      border-radius: 30px;
+      border-radius: 32px;
       padding: 28px;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(16,185,129,0.22), transparent 46%),
-        radial-gradient(circle at 88% 82%, rgba(59,130,246,0.22), transparent 50%),
-        linear-gradient(135deg, rgba(17,24,39,0.78), rgba(26,34,52,0.68));
-      border: 1px solid rgba(255,255,255,0.16);
-      box-shadow: 0 24px 54px -16px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.25);
+      background-color: var(--glass-bg);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(16,185,129,0.22), transparent 48%),
+        radial-gradient(circle at 88% 80%, rgba(56,189,248,0.24), transparent 52%),
+        var(--glass-sheen);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
       display: grid;
       grid-template-columns: 1.35fr 0.85fr;
       gap: 24px;
       align-items: center;
     }
-    html[data-theme="light"] .hero-card {
-      background:
-        radial-gradient(circle at 12% 18%, rgba(16,185,129,0.16), transparent 48%),
-        radial-gradient(circle at 88% 82%, rgba(59,130,246,0.16), transparent 52%),
-        linear-gradient(135deg, rgba(255,255,255,0.88), rgba(241,245,249,0.78));
-      border-color: rgba(15,23,42,0.09);
-      box-shadow: 0 20px 44px -12px rgba(15,23,42,0.12), inset 0 1px 0 rgba(255,255,255,0.95);
-    }
     .hero-grid-bg {
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(148,163,184,0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148,163,184,0.07) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
       background-size: 32px 32px;
-      mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+      mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
       pointer-events: none;
+    }
+    html[data-theme="light"] .hero-grid-bg {
+      background-image:
+        linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px);
     }
     .hero-badge {
       display: inline-flex;
@@ -406,26 +491,36 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      background: rgba(16,185,129,0.14);
-      color: var(--green);
-      border: 1px solid rgba(16,185,129,0.32);
+      background: rgba(6,78,59,0.58);
+      color: #6ee7b7;
+      border: 1px solid rgba(52,211,153,0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.22);
       margin-bottom: 14px;
+    }
+    html[data-theme="light"] .hero-badge {
+      background: rgba(255,255,255,0.80);
+      color: #047857;
+      border-color: rgba(5,150,105,0.35);
+      box-shadow: 0 4px 14px rgba(15,23,42,0.06), inset 0 1px 0 rgba(255,255,255,0.9);
     }
     .hero-title {
       font-size: clamp(22px, 3vw, 32px);
       font-weight: 900;
       line-height: 1.3;
       margin-bottom: 10px;
+      text-wrap: balance;
     }
     .hero-desc {
       color: var(--text-2);
       font-size: 14px;
-      max-width: 560px;
+      max-width: 580px;
       margin-bottom: 20px;
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
-    /* Shimmer Liquid Button */
+    /* Buttons */
     .btn {
       position: relative;
       overflow: hidden;
@@ -434,25 +529,34 @@
       justify-content: center;
       gap: 8px;
       padding: 11px 20px;
-      border-radius: 16px;
+      min-height: 42px;
+      border-radius: 18px;
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
       border: 1px solid var(--glass-border);
       background: var(--glass-bg-soft);
+      backdrop-filter: blur(16px) saturate(190%);
+      -webkit-backdrop-filter: blur(16px) saturate(190%);
+      box-shadow: inset 0 1px 0 var(--glass-rim-top);
       color: var(--text);
-      transition: transform 0.35s var(--spring), box-shadow 0.35s var(--spring), opacity 0.2s;
+      transition: transform 0.2s var(--spring), box-shadow 0.25s var(--spring), background-color 0.2s, opacity 0.2s;
     }
-    .btn:hover { transform: translateY(-2px) scale(1.015); }
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn:hover { transform: translateY(-2px); background-color: var(--glass-bg-hover); }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; transform: none; }
+    .btn:focus-visible, .nav-item:focus-visible, .dock-btn:focus-visible, .input:focus-visible, .select:focus-visible, .tab-btn:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
 
     .btn-primary {
-      background: linear-gradient(135deg, #10b981, #059669);
+      background: linear-gradient(135deg, rgba(16,185,129,0.92), rgba(5,150,105,0.92));
       color: #fff;
-      border-color: rgba(255,255,255,0.28);
-      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.38), inset 0 1px 0 rgba(255,255,255,0.35);
+      border-color: rgba(255,255,255,0.38);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.36), inset 0 1.5px 0 rgba(255,255,255,0.45);
       padding: 13px 26px;
       font-size: 14.5px;
     }
@@ -470,15 +574,15 @@
       55%, 100% { left: 160%; }
     }
     .btn-blue {
-      background: linear-gradient(135deg, var(--blue), #2563eb);
+      background: linear-gradient(135deg, rgba(59,130,246,0.90), rgba(37,99,235,0.90));
       color: #fff;
-      border-color: rgba(255,255,255,0.25);
-      box-shadow: 0 8px 22px rgba(59,130,246,0.32);
+      border-color: rgba(255,255,255,0.34);
+      box-shadow: 0 8px 22px rgba(59,130,246,0.30), inset 0 1px 0 rgba(255,255,255,0.4);
     }
-    .btn-red { background: rgba(239,68,68,0.16); color: var(--red); border-color: rgba(239,68,68,0.35); }
-    .btn-green-soft { background: rgba(16,185,129,0.16); color: var(--green); border-color: rgba(16,185,129,0.35); }
-    .btn-orange-soft { background: rgba(245,158,11,0.16); color: var(--orange); border-color: rgba(245,158,11,0.35); }
-    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 12px; }
+    .btn-red { background: rgba(239,68,68,0.18); color: var(--red); border-color: rgba(239,68,68,0.4); }
+    .btn-green-soft { background: rgba(16,185,129,0.18); color: var(--green); border-color: rgba(16,185,129,0.4); }
+    .btn-orange-soft { background: rgba(245,158,11,0.18); color: var(--orange); border-color: rgba(245,158,11,0.4); }
+    .btn-sm { padding: 7px 14px; min-height: 36px; font-size: 12px; border-radius: 13px; }
 
     .hero-visual {
       position: relative;
@@ -487,21 +591,21 @@
       justify-content: center;
       min-height: 170px;
     }
-    .hero-svg { width: 100%; max-width: 340px; height: auto; filter: drop-shadow(0 12px 24px rgba(16,185,129,0.22)); }
+    .hero-svg { width: 100%; max-width: 340px; height: auto; filter: drop-shadow(0 14px 26px rgba(16,185,129,0.28)); }
 
     /* Warning Banner */
     .alert-banner {
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 14px 18px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.38);
-      backdrop-filter: blur(20px);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      backdrop-filter: blur(22px) saturate(200%);
+      -webkit-backdrop-filter: blur(22px) saturate(200%);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      animation: viewEnter 0.4s var(--spring);
     }
     .alert-banner.hidden { display: none; }
 
@@ -525,9 +629,9 @@
     .stat-card {
       position: relative;
       overflow: hidden;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 18px;
-      transition: transform 0.38s var(--spring), box-shadow 0.38s var(--spring);
+      transition: transform 0.28s var(--spring), background-color 0.25s ease;
     }
     .stat-card::after {
       content: '';
@@ -537,35 +641,42 @@
       background: linear-gradient(90deg, var(--accent, var(--blue)), transparent);
       transform: scaleX(0.28);
       transform-origin: right;
-      transition: transform 0.45s var(--spring);
+      transition: transform 0.4s var(--spring);
     }
-    .stat-card:hover { transform: translateY(-4px); }
+    .stat-card:hover { transform: translateY(-4px); background-color: var(--glass-bg-hover); }
     .stat-card:hover::after { transform: scaleX(1); }
 
     .stat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .stat-label { font-size: 12.5px; color: var(--text-2); font-weight: 600; }
     .stat-icon {
-      width: 38px; height: 38px; border-radius: 13px;
+      position: relative;
+      overflow: hidden;
+      width: 40px; height: 40px; border-radius: 14px;
       display: grid; place-items: center; color: #fff;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.35);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.34), 0 3px 6px rgba(0,0,0,0.22), inset 0 2px 2px rgba(255,255,255,0.58), inset 0 -2px 4px rgba(0,0,0,0.22);
+    }
+    .stat-icon::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 16%, rgba(255,255,255,0.48), transparent 56%);
+      pointer-events: none;
     }
     .stat-value { font-size: 21px; font-weight: 800; line-height: 1.3; }
-    .stat-sub { font-size: 11.5px; color: var(--text-3); margin-top: 4px; }
+    .stat-sub { font-size: 11.5px; color: var(--text-2); margin-top: 4px; }
 
     /* Source Status */
     .source-card {
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      transition: transform 0.3s var(--spring);
+      transition: transform 0.25s var(--spring);
     }
     .source-card:hover { transform: translateY(-2px); }
-    .source-dot {
-      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
-    }
+    .source-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
     .dot-ok { background: var(--green); box-shadow: 0 0 0 0 rgba(16,185,129,0.7); animation: pulseRing 2.2s infinite; }
     .dot-warn { background: var(--orange); box-shadow: 0 0 10px rgba(245,158,11,0.55); }
     .dot-err { background: var(--red); box-shadow: 0 0 10px rgba(239,68,68,0.55); }
@@ -573,31 +684,44 @@
 
     /* Price Cards */
     .price-card {
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: transform 0.35s var(--spring);
+      transition: transform 0.28s var(--spring), background-color 0.25s ease;
     }
-    .price-card:hover { transform: translateY(-3px); }
-    .price-head { display: flex; align-items: center; justify-content: space-between; }
+    .price-card:hover { transform: translateY(-3px); background-color: var(--glass-bg-hover); }
+    .price-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .price-val { font-size: 20px; font-weight: 800; }
     .price-sub { font-size: 11.5px; color: var(--text-2); }
+    .price-compare {
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--surface-line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-2);
+    }
 
     /* Signal Cards */
     .signal-card {
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 20px;
       border-right-width: 5px;
       border-right-style: solid;
-      transition: transform 0.38s var(--spring), box-shadow 0.38s var(--spring);
-      animation: viewEnter 0.45s var(--spring) both;
+      transition: transform 0.28s var(--spring), background-color 0.25s ease;
+      animation: viewEnter 0.35s var(--spring) both;
     }
     .signal-card:hover { transform: translateY(-3px); }
     .sig-buy { border-right-color: var(--green); }
     .sig-sell { border-right-color: var(--red); }
     .sig-wait { border-right-color: var(--orange); }
+    .sig-expired { border-right-color: var(--text-3); opacity: 0.86; }
 
     .sig-header {
       display: flex;
@@ -608,19 +732,29 @@
       margin-bottom: 14px;
     }
     .sig-badge {
-      padding: 5px 13px;
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
-    .badge-green { background: rgba(16,185,129,0.16); color: var(--green); border: 1px solid rgba(16,185,129,0.34); }
-    .badge-red { background: rgba(239,68,68,0.16); color: var(--red); border: 1px solid rgba(239,68,68,0.34); }
-    .badge-orange { background: rgba(245,158,11,0.16); color: var(--orange); border: 1px solid rgba(245,158,11,0.34); }
-    .badge-blue { background: rgba(59,130,246,0.16); color: var(--blue); border: 1px solid rgba(59,130,246,0.34); }
-    .badge-purple { background: rgba(139,92,246,0.16); color: var(--purple); border: 1px solid rgba(139,92,246,0.34); }
+    .badge-green { background: rgba(6,78,59,0.68); color: #86efac; border: 1px solid rgba(52,211,153,0.58); box-shadow: 0 4px 12px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.18); }
+    .badge-red { background: rgba(127,29,29,0.72); color: #fecaca; border: 1px solid rgba(248,113,113,0.62); box-shadow: 0 4px 12px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.18); }
+    .badge-orange { background: rgba(120,53,15,0.68); color: #fde68a; border: 1px solid rgba(251,191,36,0.58); box-shadow: 0 4px 12px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.18); }
+    .badge-blue { background: rgba(30,58,138,0.68); color: #bfdbfe; border: 1px solid rgba(96,165,250,0.58); box-shadow: 0 4px 12px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.18); }
+    .badge-purple { background: rgba(76,29,149,0.68); color: #ddd6fe; border: 1px solid rgba(167,139,250,0.58); box-shadow: 0 4px 12px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.18); }
+    .badge-muted { background: rgba(51,65,85,0.66); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.45); }
+    html[data-theme="light"] .badge-green { background: rgba(209,250,229,0.92); color: #065f46; border-color: rgba(5,150,105,0.45); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+    html[data-theme="light"] .badge-red { background: rgba(254,226,226,0.94); color: #991b1b; border-color: rgba(220,38,38,0.45); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+    html[data-theme="light"] .badge-orange { background: rgba(254,243,199,0.94); color: #92400e; border-color: rgba(217,119,6,0.45); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+    html[data-theme="light"] .badge-blue { background: rgba(219,234,254,0.94); color: #1e40af; border-color: rgba(37,99,235,0.45); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+    html[data-theme="light"] .badge-purple { background: rgba(237,233,254,0.94); color: #5b21b6; border-color: rgba(124,58,237,0.45); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+    html[data-theme="light"] .badge-muted { background: rgba(226,232,240,0.92); color: #334155; border-color: rgba(100,116,139,0.38); }
 
     .levels-grid {
       display: grid;
@@ -629,52 +763,128 @@
       margin: 14px 0;
     }
     .level-box {
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: rgba(148,163,184,0.07);
-      border: 1px solid var(--glass-border);
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: var(--surface-chip);
+      border: 1px solid var(--surface-line);
+      box-shadow: var(--well-shadow);
     }
-    .level-k { font-size: 11px; color: var(--text-2); }
+    .level-k { font-size: 11px; color: var(--text-2); font-weight: 600; }
     .level-v { font-size: 14px; font-weight: 800; margin-top: 2px; }
+    .level-hint { font-size: 10.5px; color: #bae6fd; font-weight: 700; margin-top: 4px; line-height: 1.4; }
+    html[data-theme="light"] .level-hint { color: #0369a1; }
+    .level-pair { display: flex; flex-direction: column; gap: 3px; margin-top: 3px; font-size: 12px; font-weight: 800; }
+    .level-pair-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .level-pair-row small { color: var(--text-2); font-size: 10.5px; font-weight: 600; }
+
+    /* Signal Validity & Countdown Box */
+    .validity-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-chip);
+      border: 1px solid var(--surface-line);
+      box-shadow: var(--well-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .validity-reason { font-size: 11.5px; color: #bae6fd; font-weight: 700; }
+    html[data-theme="light"] .validity-reason { color: #1d4ed8; }
+    .validity-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .validity-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148,163,184,0.22);
+      overflow: hidden;
+    }
+    .validity-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--green);
+      transition: width 0.6s linear, background-color 0.3s ease;
+    }
+    .validity-box.is-soon { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.09); }
+    .validity-box.is-soon .validity-fill { background: var(--orange); }
+    .validity-box.is-expired { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.10); }
+    .validity-box.is-expired .validity-fill { background: var(--red); }
 
     .score-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .score-pill {
       padding: 4px 10px; border-radius: 10px; font-size: 11.5px; font-weight: 600;
-      background: rgba(148,163,184,0.09); border: 1px solid var(--glass-border);
+      background: var(--surface-chip); border: 1px solid var(--surface-line);
     }
 
     .condition-box {
       margin-top: 12px;
       padding: 12px 14px;
-      border-radius: 15px;
-      background: rgba(59,130,246,0.08);
-      border: 1px dashed rgba(59,130,246,0.35);
+      border-radius: 16px;
+      background: rgba(59,130,246,0.10);
+      border: 1px dashed rgba(59,130,246,0.38);
       font-size: 12.5px;
       color: var(--text);
     }
 
     /* Legend & Custom Form */
-    .panel { border-radius: 24px; padding: 20px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .panel { border-radius: 26px; padding: 20px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field label { font-size: 12px; font-weight: 700; color: var(--text-2); }
     .input, .select {
       width: 100%;
+      min-height: 44px;
       padding: 10px 13px;
-      border-radius: 14px;
+      border-radius: 15px;
       border: 1px solid var(--glass-border);
-      background: var(--glass-bg-soft);
+      background: var(--surface-chip);
       color: var(--text);
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 600;
       outline: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       transition: border-color 0.25s, box-shadow 0.25s;
     }
     .input:focus, .select:focus {
       border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.22);
     }
+    .select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-left: 36px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23e2e8f0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 12px center;
+      background-size: 15px 15px;
+    }
+    html[data-theme="light"] .select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23334155' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      min-height: 44px;
+      border-radius: 15px;
+      background: var(--surface-chip);
+      border: 1px solid var(--surface-line);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .checkbox-row input { width: 18px; height: 18px; accent-color: var(--blue); cursor: pointer; }
     option { background: var(--card); color: var(--text); }
 
     .legend-box {
@@ -687,43 +897,49 @@
       font-size: 12.5px;
     }
     .legend-item { display: flex; align-items: center; gap: 7px; }
-    .legend-dot { width: 11px; height: 11px; border-radius: 4px; }
+    .legend-dot { width: 11px; height: 11px; border-radius: 4px; flex-shrink: 0; }
 
     /* Orders / Tabs */
     .tabs {
       display: inline-flex;
-      gap: 6px;
-      padding: 5px;
+      gap: 4px;
+      padding: 4px;
       border-radius: 18px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
-      padding: 8px 16px;
-      border-radius: 13px;
+      padding: 8px 15px;
+      min-height: 38px;
+      border-radius: 14px;
       border: none;
       background: transparent;
       color: var(--text-2);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
-      transition: all 0.3s var(--spring);
+      transition: all 0.25s var(--spring);
     }
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(59,130,246,0.28), rgba(139,92,246,0.22));
+      background: var(--lens-bg);
       color: var(--text);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.25);
+      box-shadow: var(--lens-shadow);
     }
 
     /* News Cards */
     .news-card {
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 16px 18px;
       border-right: 4px solid var(--text-3);
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: transform 0.3s var(--spring);
+      transition: transform 0.25s var(--spring);
     }
     .news-card:hover { transform: translateY(-2px); }
     .news-pos { border-right-color: var(--green); }
@@ -732,16 +948,16 @@
     .news-title { color: var(--text); text-decoration: none; font-weight: 700; font-size: 14.5px; }
     .news-title:hover { color: var(--blue); }
 
-    /* Calendar Table */
-    .table-wrap { overflow-x: auto; border-radius: 22px; }
+    /* Table */
+    .table-wrap { overflow-x: auto; border-radius: 24px; }
     table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 13px; }
-    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--glass-border); }
-    th { font-size: 12px; color: var(--text-2); font-weight: 700; background: rgba(148,163,184,0.06); }
-    tr:hover td { background: rgba(148,163,184,0.04); }
+    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--surface-line); }
+    th { font-size: 12px; color: var(--text-2); font-weight: 700; background: var(--surface-chip); }
+    tr:hover td { background: var(--surface-chip); }
 
     /* Empty State */
     .empty-state {
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 44px 20px;
       text-align: center;
       display: flex;
@@ -753,8 +969,9 @@
     .empty-icon {
       width: 64px; height: 64px; border-radius: 22px;
       display: grid; place-items: center;
-      background: rgba(148,163,184,0.1);
-      color: var(--blue);
+      background: var(--surface-chip);
+      border: 1px solid var(--surface-line);
+      font-size: 28px;
       margin-bottom: 4px;
     }
 
@@ -762,91 +979,157 @@
     .test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; margin-top: 14px; }
     .test-item {
       padding: 10px 13px;
-      border-radius: 14px;
+      border-radius: 15px;
       font-size: 12.5px;
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      border: 1px solid var(--glass-border);
-      background: rgba(148,163,184,0.05);
+      border: 1px solid var(--surface-line);
+      background: var(--surface-chip);
     }
-    .test-pass { border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.08); }
-    .test-fail { border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.1); }
+    .test-pass { border-color: rgba(16,185,129,0.42); background: rgba(16,185,129,0.10); }
+    .test-fail { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.12); }
 
-    /* Dynamic Scroll-Reactive Bottom Liquid Glass Bar (Footer + Mobile Dock) */
+    /* Ultra-Transparent Floating Bottom Liquid Glass Bar + Scrubbable 7-Item Dock */
     .bottom-glass-bar {
       position: fixed;
-      bottom: 14px;
+      bottom: max(12px, env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(calc(-50% - var(--sidebar-w) / 2)) scale(calc(1 - var(--scroll-p) * 0.05));
-      width: min(880px, calc(100% - var(--sidebar-w) - 44px));
+      will-change: transform;
+      transform: translate3d(calc(-50% - var(--sidebar-w) / 2), 0, 0) scale(1);
+      transform-origin: bottom center;
+      width: min(720px, calc(100% - var(--sidebar-w) - 220px));
       z-index: 55;
       border-radius: 999px;
-      padding: calc(10px - var(--scroll-p) * 4px) calc(18px - var(--scroll-p) * 4px);
+      padding: 9px 18px;
+      background-color: var(--glass-dock-bg);
+      background-image: var(--glass-sheen);
+      backdrop-filter: var(--glass-blur-dock);
+      -webkit-backdrop-filter: var(--glass-blur-dock);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.42), inset 0 1.5px 0.5px var(--glass-rim-top), inset 0 -1px 0.5px var(--glass-rim-bot);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transition: transform 0.25s var(--spring), padding 0.25s var(--spring), background 0.3s ease;
+      transition: transform 0.36s var(--spring), background-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    html[data-theme="light"] .bottom-glass-bar {
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.18), inset 0 1.5px 0.5px var(--glass-rim-top), inset 0 -1px 0.5px var(--glass-rim-bot);
     }
     .bottom-glass-bar.scrolled {
-      background: var(--glass-bg-strong);
-      box-shadow: 0 20px 44px rgba(0,0,0,0.45), inset 0 1px 0 var(--glass-highlight);
+      background-color: var(--glass-bg-strong);
+    }
+    .bottom-glass-bar.is-hidden {
+      transform: translate3d(calc(-50% - var(--sidebar-w) / 2), calc(100% + 36px), 0) scale(0.90);
+      opacity: 0;
+      pointer-events: none;
     }
     .bottom-desktop-info {
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      font-size: calc(12.5px - var(--scroll-p) * 1.2px);
+      font-size: 12.5px;
       color: var(--text-2);
     }
+
+    /* Mobile Scrubbable Sliding Liquid Glass Dock (All 7 views — zero duplicates) */
     .bottom-mobile-dock {
       display: none;
+      position: relative;
       width: 100%;
-      align-items: center;
-      justify-content: space-around;
-      gap: 4px;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 1px;
+      padding: 2px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
     }
+    .bottom-mobile-dock.dragging { cursor: grabbing; }
+
+    .dock-lens {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--lens-bg);
+      box-shadow: var(--lens-shadow);
+      backdrop-filter: blur(8px) saturate(210%) brightness(1.14);
+      -webkit-backdrop-filter: blur(8px) saturate(210%) brightness(1.14);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transform-origin: center center;
+      will-change: transform, width;
+      transition: transform 0.34s var(--spring-bounce), width 0.28s var(--spring), opacity 0.18s ease, box-shadow 0.2s ease;
+    }
+    .dock-lens.ready { opacity: 1; }
+    .dock-lens.dragging {
+      transition: opacity 0.12s ease, box-shadow 0.16s ease;
+      box-shadow: 0 12px 30px rgba(59,130,246,0.28), inset 0 2px 1px rgba(255,255,255,0.88), inset 0 -2px 1px rgba(56,189,248,0.34), 0 0 0 1px rgba(255,255,255,0.58);
+    }
+
     .dock-btn {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2px;
       background: transparent;
       border: none;
       color: var(--text-2);
       font-family: inherit;
-      font-size: calc(10.5px - var(--scroll-p) * 1.5px);
+      font-size: 9.5px;
       font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 16px;
+      padding: 6px 2px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: all 0.3s var(--spring);
+      white-space: nowrap;
+      transition: color 0.16s ease, transform 0.26s var(--spring);
     }
-    .dock-btn svg { width: calc(20px - var(--scroll-p) * 2px); height: calc(20px - var(--scroll-p) * 2px); }
-    .dock-btn span {
-      max-height: calc(16px * (1 - var(--scroll-p) * 0.8));
-      opacity: calc(1 - var(--scroll-p) * 0.7);
-      overflow: hidden;
-      transition: all 0.2s;
+    .dock-btn svg { width: 19px; height: 19px; pointer-events: none; transition: transform 0.24s var(--spring); }
+    .dock-btn span { pointer-events: none; transition: opacity 0.22s ease, transform 0.24s var(--spring); }
+    .dock-btn.active { color: var(--text); }
+    .dock-btn.active svg { color: var(--blue); transform: translateY(-1px) scale(1.08); }
+    .dock-btn.hover-scrub { color: var(--text); transform: scale(1.08); }
+    .dock-btn.hover-scrub svg { color: var(--blue); }
+    .dock-dot {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      margin-left: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px rgba(16,185,129,0.8);
+      display: none;
+      pointer-events: none;
     }
-    .dock-btn.active {
-      color: var(--blue);
-      background: rgba(59,130,246,0.16);
-    }
+    .dock-dot.show { display: block; }
 
     /* Floating Green Scan FAB (Bottom-Left) */
     .fab-scan {
       position: fixed;
-      bottom: 84px;
-      left: 22px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 20px;
       z-index: 65;
-      height: 54px;
-      padding: 0 20px;
+      height: 46px;
+      padding: 0 18px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: linear-gradient(135deg, #10b981, #059669);
+      border: 1px solid rgba(255,255,255,0.44);
+      background: linear-gradient(135deg, rgba(16,185,129,0.88), rgba(5,150,105,0.88));
+      backdrop-filter: blur(14px) saturate(195%);
+      -webkit-backdrop-filter: blur(14px) saturate(195%);
       color: #fff;
       font-family: inherit;
       font-size: 13.5px;
@@ -855,10 +1138,16 @@
       align-items: center;
       gap: 9px;
       cursor: pointer;
-      box-shadow: 0 14px 34px rgba(16,185,129,0.45), inset 0 1px 0 rgba(255,255,255,0.4);
-      transition: transform 0.38s var(--spring), box-shadow 0.38s var(--spring);
+      box-shadow: 0 14px 34px rgba(16,185,129,0.42), inset 0 1.5px 0 rgba(255,255,255,0.5);
+      will-change: transform;
+      transition: transform 0.3s var(--spring), box-shadow 0.28s var(--spring);
     }
-    .fab-scan:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 18px 40px rgba(16,185,129,0.58); }
+    .fab-scan.is-hidden {
+      transform: translate3d(0, calc(100% + 110px), 0) scale(0.78);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .fab-scan:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 18px 40px rgba(16,185,129,0.54); }
     .fab-scan:active { transform: scale(0.95); }
     .spin { animation: spin 1s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -868,11 +1157,12 @@
       position: fixed;
       top: 20px;
       left: 20px;
-      z-index: 90;
+      z-index: 95;
       display: flex;
       flex-direction: column;
       gap: 10px;
       max-width: 340px;
+      pointer-events: none;
     }
     .toast {
       padding: 12px 16px;
@@ -882,7 +1172,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      animation: toastIn 0.4s var(--spring) both;
+      pointer-events: auto;
+      animation: toastIn 0.35s var(--spring) both;
+      transition: opacity 0.28s ease, transform 0.28s ease;
     }
     @keyframes toastIn {
       from { opacity: 0; transform: translateX(-24px) scale(0.92); }
@@ -899,18 +1191,40 @@
       color: var(--text-3);
     }
 
-    /* Mobile Drawer Backdrop */
-    .drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      backdrop-filter: blur(6px);
-      z-index: 58;
+    /* Priority Rank Badge */
+    .rank-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(245,158,11,0.20);
+      color: #fcd34d;
+      border: 1px solid rgba(251,191,36,0.45);
     }
-    .drawer-backdrop.open { display: block; }
+    html[data-theme="light"] .rank-badge {
+      background: rgba(245,158,11,0.16);
+      color: #b45309;
+      border-color: rgba(217,119,6,0.35);
+    }
+    .rank-badge.is-top {
+      background: linear-gradient(135deg, rgba(245,158,11,0.34), rgba(16,185,129,0.28));
+      color: #fef08a;
+      border-color: rgba(251,191,36,0.68);
+    }
+    html[data-theme="light"] .rank-badge.is-top {
+      background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(16,185,129,0.18));
+      color: #92400e;
+      border-color: rgba(217,119,6,0.52);
+    }
 
-    /* Responsive Breakpoints (900px & 600px) */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* Responsive Breakpoints */
     @media (max-width: 1120px) {
       .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -918,54 +1232,60 @@
       .hero-visual { display: none; }
     }
     @media (max-width: 900px) {
-      .sidebar {
-        transform: translateX(calc(100% + 28px));
-        z-index: 75;
-        width: 260px;
-      }
-      .sidebar.open { transform: translateX(0); }
-      .main-wrap { margin-right: 0; padding: 12px 14px 110px; }
-      .mobile-menu-btn { display: grid; }
+      .sidebar { display: none; }
+      .main-wrap { margin-right: 0; padding: 10px 12px 116px; }
+      .mobile-theme-btn { display: grid; }
       .bottom-glass-bar {
-        transform: translateX(-50%) scale(calc(1 - var(--scroll-p) * 0.06));
-        width: calc(100% - 24px);
+        transform: translate3d(-50%, 0, 0) scale(1);
+        width: calc(100% - 14px);
         max-width: 560px;
-        padding: calc(8px - var(--scroll-p) * 3px) 10px;
+        padding: 4px;
+      }
+      .bottom-glass-bar.is-hidden {
+        transform: translate3d(-50%, calc(100% + 36px), 0) scale(0.90);
+        opacity: 0;
+        pointer-events: none;
       }
       .bottom-desktop-info { display: none; }
       .bottom-mobile-dock { display: flex; }
-      .fab-scan { bottom: 88px; left: 14px; height: 48px; padding: 0 16px; }
+      .fab-scan { bottom: 82px; left: 12px; height: 46px; padding: 0 14px; }
       .levels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
       .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
       .grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero-card { padding: 20px; border-radius: 24px; }
-      .topbar { padding: calc(14px - var(--scroll-p) * 6px) 14px; }
-      .topbar-title { font-size: calc(20px - var(--scroll-p) * 4px); }
+      .hero-card { padding: 20px; border-radius: 26px; }
+      .topbar { padding: 10px 12px; margin-bottom: 14px; border-radius: 22px; }
+      .topbar-title { font-size: 18px; }
+      .topbar-sub { display: none; }
+      .clock-pill { padding: 6px 10px; font-size: 12px; }
       .clock-pill span.clock-label { display: none; }
       .fab-scan span { display: none; }
-      .fab-scan { width: 52px; height: 52px; padding: 0; justify-content: center; }
+      .fab-scan { width: 44px; height: 44px; padding: 0; justify-content: center; bottom: 80px; left: 10px; }
+      .tabs { width: 100%; display: flex; }
+      .tab-btn { flex: 1; padding: 8px 6px; font-size: 12px; text-align: center; min-height: 36px; }
+      .tab-en { display: none; }
+      .dock-btn { font-size: 9px; min-height: 48px; }
     }
   </style>
 </head>
 <body>
-  <!-- Ambient Liquid Mesh -->
+  <!-- Vivid Ambient Liquid Mesh -->
   <div class="liquid-canvas" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
   </div>
 
-  <div id="toastContainer" class="toast-container"></div>
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <div class="app-shell">
-    <!-- Fixed Glass Sidebar -->
-    <aside id="sidebar" class="sidebar glass">
+    <!-- Fixed Translucent Glass Sidebar -->
+    <aside id="sidebar" class="sidebar glass" aria-label="منوی اصلی">
       <div class="brand">
-        <div class="brand-logo">
+        <div class="brand-logo" aria-hidden="true">
           <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4"/>
           </svg>
@@ -977,62 +1297,62 @@
       </div>
 
       <nav class="nav-list" id="sidebarNav">
-        <button class="nav-item active" data-view="dashboard">
+        <button type="button" class="nav-item active" data-view="dashboard">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
           <span>داشبورد</span>
         </button>
-        <button class="nav-item" data-view="signals">
+        <button type="button" class="nav-item" data-view="signals">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
           <span>سیگنال‌ها</span>
           <span class="nav-badge tabular" id="navSigCount">0</span>
         </button>
-        <button class="nav-item" data-view="orders">
+        <button type="button" class="nav-item" data-view="orders">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6m-6 4h4"/></svg>
           <span>سفارش‌ها</span>
           <span class="nav-badge tabular" id="navOrderCount">0</span>
         </button>
-        <button class="nav-item" data-view="news">
+        <button type="button" class="nav-item" data-view="news">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8m-8 4h8m-8 4h5"/></svg>
           <span>اخبار</span>
         </button>
-        <button class="nav-item" data-view="calendar">
+        <button type="button" class="nav-item" data-view="calendar">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
           <span>تقویم اقتصادی</span>
         </button>
-        <button class="nav-item" data-view="performance">
+        <button type="button" class="nav-item" data-view="performance">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
           <span>کارنامه</span>
         </button>
-        <button class="nav-item" data-view="settings">
+        <button type="button" class="nav-item" data-view="settings">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
           <span>تنظیمات و تست</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <button id="themeToggleBtn" class="theme-btn glass-soft" type="button">
-          <span id="themeLabel">حالت تاریک (پیش‌فرض)</span>
-          <span class="theme-pill"></span>
+        <button id="themeToggleBtn" class="theme-btn glass-soft" type="button" aria-label="تغییر تم تاریک و روشن">
+          <span id="themeLabel">حالت تاریک (شیشه‌ای)</span>
+          <span class="theme-pill" aria-hidden="true"></span>
         </button>
       </div>
     </aside>
 
     <!-- Main Area -->
     <div class="main-wrap">
-      <!-- Dynamic Scroll-Collapsing Liquid Glass Topbar -->
+      <!-- Scroll-Reactive Liquid Glass Topbar -->
       <header id="topbar" class="topbar glass">
         <div class="topbar-left">
-          <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="منو">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          </button>
           <div class="topbar-title-group">
             <h1 id="pageTitle" class="topbar-title">داشبورد تحلیلی</h1>
             <div id="pageSubtitle" class="topbar-sub">پایش لحظه‌ای بازارهای کریپتو، فلزات، انرژی و بازار آزاد ایران</div>
           </div>
         </div>
         <div class="topbar-right">
-          <div class="clock-pill glass-soft tabular">
-            <span class="live-dot"></span>
+          <button type="button" id="topbarThemeBtn" class="icon-btn mobile-theme-btn" aria-label="تغییر تم تاریک و روشن">
+            <svg id="topbarThemeIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <div class="clock-pill glass-soft tabular" aria-label="ساعت رسمی تهران">
+            <span class="live-dot" aria-hidden="true"></span>
             <span class="clock-label">تهران:</span>
             <span id="tehranClock">--:--:--</span>
           </div>
@@ -1044,23 +1364,23 @@
         <section id="view-dashboard" class="view-section active">
           <div class="hero-card">
             <div class="hero-grid-bg"></div>
-            <div>
-              <div class="hero-badge"><span class="live-dot"></span> موتور تحلیل چندتایم‌فریمی فعال (MTF + Macro)</div>
+            <div style="position:relative;z-index:1;">
+              <div class="hero-badge"><span class="live-dot" aria-hidden="true"></span> موتور تحلیل چندتایم‌فریمی فعال (MTF + Macro)</div>
               <h2 class="hero-title">تحلیل جامع کریپتو، طلا، نفت و بازار آزاد ایران</h2>
-              <p class="hero-desc">اسکن هم‌زمان ۴ تایم‌فریم با الگوریتم ساختار بازار، واگرایی، اخبار فدرال رزرو، تقویم اقتصادی و نرخ زنده صرافی‌های داخلی با چند لایه فالبک ضدتحریم.</p>
+              <p class="hero-desc">اسکن هم‌زمان ۴ تایم‌فریم با الگوریتم ساختار بازار، واگرایی، اعتبار زمانی هر سیگنال، اخبار فدرال رزرو، تقویم اقتصادی و محاسبه یکپارچه طلا و سکه ایران.</p>
               <div class="hero-actions">
-                <button id="heroScanBtn" class="btn btn-primary" onclick="runFullScan()">
+                <button type="button" id="heroScanBtn" class="btn btn-primary" data-action="full-scan">
                   <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-6.219-8.56"/><path d="M21 3v5h-5"/></svg>
                   <span>شروع اسکن کامل</span>
                 </button>
-                <button class="btn" onclick="navigateTo('signals')">مشاهده سیگنال‌ها</button>
+                <button type="button" class="btn" data-view="signals">مشاهده سیگنال‌ها</button>
               </div>
             </div>
-            <div class="hero-visual">
+            <div class="hero-visual" aria-hidden="true">
               <svg class="hero-svg" viewBox="0 0 340 190" fill="none">
                 <defs>
                   <linearGradient id="heroGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.45"/>
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.48"/>
                     <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
                   </linearGradient>
                 </defs>
@@ -1076,31 +1396,27 @@
           <!-- Official-Ref Warning Banner -->
           <div id="officialUsdBanner" class="alert-banner hidden">
             <div style="display:flex;align-items:center;gap:10px;">
-              <span style="font-size:20px;">⚠️</span>
+              <span style="font-size:20px;" aria-hidden="true">⚠️</span>
               <div>
                 <div style="font-weight:800;color:var(--orange);font-size:13.5px;">هشدار: نرخ دلار از منبع مرجع رسمی (غیرآزاد) دریافت شده است!</div>
                 <div style="font-size:12px;color:var(--text-2);">نرخ فعلی مبنای بازار آزاد ایران نیست؛ برای دریافت نرخ TGJU و صرافی‌های داخلی مجدد تلاش کنید.</div>
               </div>
             </div>
-            <button class="btn btn-orange-soft btn-sm" onclick="retryIranData()">دریافت مجدد نرخ آزاد</button>
+            <button type="button" class="btn btn-orange-soft btn-sm" data-action="retry-iran">دریافت مجدد نرخ آزاد</button>
           </div>
 
-          <!-- Account Risk Cards -->
           <div class="sec-head"><h3 class="sec-title">مدیریت سرمایه و ریسک حساب</h3></div>
           <div id="accountStatsGrid" class="grid-4"></div>
 
-          <!-- Market Summary Cards -->
           <div class="sec-head"><h3 class="sec-title">وضعیت معاملات و فرصت‌های اسکن</h3></div>
           <div id="marketSummaryGrid" class="grid-3"></div>
 
-          <!-- Data Sources Status -->
           <div class="sec-head">
             <h3 class="sec-title">وضعیت منابع داده (زنده)</h3>
             <span id="lastScanText" style="font-size:12px;color:var(--text-2);">هنوز اسکن انجام نشده</span>
           </div>
           <div id="sourcesGrid" class="grid-6"></div>
 
-          <!-- Global & Iran Prices -->
           <div class="sec-head"><h3 class="sec-title">قیمت‌های لحظه‌ای جهانی و بازار آزاد ایران</h3></div>
           <div id="pricesGrid" class="grid-4"></div>
           <div id="iranGoldGrid" class="grid-2"></div>
@@ -1110,13 +1426,13 @@
         <section id="view-signals" class="view-section">
           <div class="sec-head">
             <h3 class="sec-title">تحلیل سفارشی و سناریوی شرطی</h3>
-            <button class="btn btn-primary btn-sm" onclick="runFullScan()">اسکن مجدد همه دارایی‌ها</button>
+            <button type="button" class="btn btn-primary btn-sm" data-action="full-scan">اسکن مجدد همه دارایی‌ها</button>
           </div>
 
           <div class="panel glass">
             <div class="form-grid">
               <div class="field">
-                <label>دارایی</label>
+                <label for="customSymbol">دارایی</label>
                 <select id="customSymbol" class="select">
                   <option value="BTCUSDT">BTC / USDT (بیت‌کوین)</option>
                   <option value="ETHUSDT">ETH / USDT (اتریوم)</option>
@@ -1127,7 +1443,7 @@
                 </select>
               </div>
               <div class="field">
-                <label>سناریو</label>
+                <label for="customStrategy">سناریو</label>
                 <select id="customStrategy" class="select">
                   <option value="pullback">Pullback Limit (اصلاح و ورود)</option>
                   <option value="breakout">Breakout Stop (شکست سطح)</option>
@@ -1135,7 +1451,7 @@
                 </select>
               </div>
               <div class="field">
-                <label>جهت</label>
+                <label for="customDirection">جهت</label>
                 <select id="customDirection" class="select">
                   <option value="auto">خودکار (بر اساس تکنیکال)</option>
                   <option value="BUY">BUY (خرید / صعودی)</option>
@@ -1143,16 +1459,16 @@
                 </select>
               </div>
               <div class="field" style="justify-content:flex-end;">
-                <button class="btn btn-blue" onclick="calcCustomSignal()">محاسبه سفارش سفارشی</button>
+                <button type="button" class="btn btn-blue" data-action="calc-custom">محاسبه سفارش سفارشی</button>
               </div>
             </div>
             <div id="customSignalResult" style="margin-top:16px;"></div>
           </div>
 
           <div class="legend-box glass-soft">
-            <div class="legend-item"><span class="legend-dot" style="background:var(--green);"></span><span>صعودی / BUY (ورود فعال یا لیمیت/استاپ)</span></div>
-            <div class="legend-item"><span class="legend-dot" style="background:var(--red);"></span><span>نزولی / SELL (ورود فعال یا لیمیت/استاپ)</span></div>
-            <div class="legend-item"><span class="legend-dot" style="background:var(--orange);"></span><span><b>WAIT:</b> شرایط امتیاز، ریسک، تقویم یا R:R مهیا نیست؛ هیچ سطح ورود/SL/TP صادر نمی‌شود.</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--green);"></span><span>صعودی / BUY (همراه با مهلت اعتبار)</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--red);"></span><span>نزولی / SELL (همراه با مهلت اعتبار)</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--orange);"></span><span><b>WAIT:</b> شرایط مهیا نیست؛ هیچ سطح ورود/SL/TP صادر نمی‌شود.</span></div>
           </div>
 
           <div id="signalsList" style="display:flex;flex-direction:column;gap:14px;"></div>
@@ -1162,11 +1478,11 @@
         <section id="view-orders" class="view-section">
           <div class="sec-head">
             <h3 class="sec-title">مدیریت سفارش‌ها و معاملات</h3>
-            <div id="orderTabs" class="tabs glass-soft">
-              <button class="tab-btn active" data-status="OPEN">باز (OPEN)</button>
-              <button class="tab-btn" data-status="PENDING">شرطی (PENDING)</button>
-              <button class="tab-btn" data-status="CLOSED">بسته (CLOSED)</button>
-              <button class="tab-btn" data-status="CANCELLED">لغو (CANCELLED)</button>
+            <div id="orderTabs" class="tabs glass-soft" role="tablist" aria-label="فیلتر وضعیت سفارش‌ها">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-status="OPEN">باز<span class="tab-en"> (OPEN)</span></button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="PENDING">شرطی<span class="tab-en"> (PENDING)</span></button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="CLOSED">بسته<span class="tab-en"> (CLOSED)</span></button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="CANCELLED">لغو<span class="tab-en"> (CANCELLED)</span></button>
             </div>
           </div>
           <div id="ordersList" style="display:flex;flex-direction:column;gap:12px;"></div>
@@ -1176,9 +1492,9 @@
         <section id="view-news" class="view-section">
           <div class="sec-head">
             <h3 class="sec-title">اخبار کلان و کریپتو (۵ فید RSS)</h3>
-            <div style="display:flex;gap:10px;align-items:center;">
-              <input id="newsSearch" class="input" style="width:200px;padding:7px 12px;" placeholder="جستجوی خبر..." oninput="renderNews()" />
-              <button class="btn btn-blue btn-sm" onclick="refreshNewsOnly()">بروزرسانی اخبار</button>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <input id="newsSearch" type="search" class="input" style="width:210px;min-height:38px;padding:7px 12px;" placeholder="جستجوی خبر..." aria-label="جستجوی خبر" />
+              <button type="button" class="btn btn-blue btn-sm" data-action="refresh-news">بروزرسانی اخبار</button>
             </div>
           </div>
           <div id="newsList" style="display:flex;flex-direction:column;gap:12px;"></div>
@@ -1188,7 +1504,7 @@
         <section id="view-calendar" class="view-section">
           <div class="sec-head">
             <h3 class="sec-title">تقویم اقتصادی (زمان رسمی تهران)</h3>
-            <button class="btn btn-blue btn-sm" onclick="refreshCalendarOnly()">بروزرسانی تقویم</button>
+            <button type="button" class="btn btn-blue btn-sm" data-action="refresh-calendar">بروزرسانی تقویم</button>
           </div>
           <div id="calendarWrap" class="table-wrap glass"></div>
         </section>
@@ -1203,22 +1519,35 @@
 
         <!-- 7. SETTINGS & HEALTH TESTS -->
         <section id="view-settings" class="view-section">
-          <div class="sec-head"><h3 class="sec-title">تنظیمات حساب و مدیریت ریسک</h3></div>
+          <div class="sec-head"><h3 class="sec-title">تنظیمات حساب، اعتبار سیگنال و مدیریت ریسک</h3></div>
           <div class="panel glass">
-            <form id="settingsForm" onsubmit="saveSettingsForm(event)">
+            <form id="settingsForm">
               <div class="form-grid">
-                <div class="field"><label>موجودی حساب (USDT)</label><input id="setBalance" type="number" step="1" min="10" class="input tabular" /></div>
-                <div class="field"><label>ریسک هر معامله (مثلاً 0.01 = ۱٪)</label><input id="setRisk" type="number" step="0.001" min="0.001" max="0.2" class="input tabular" /></div>
-                <div class="field"><label>حداکثر ریسک باز کل (مثلاً 0.03 = ۳٪)</label><input id="setMaxRisk" type="number" step="0.005" min="0.005" max="0.5" class="input tabular" /></div>
-                <div class="field"><label>اهرم (Leverage)</label><input id="setLeverage" type="number" step="1" min="1" max="100" class="input tabular" /></div>
-                <div class="field"><label>حداکثر معاملات باز هم‌زمان</label><input id="setMaxTrades" type="number" step="1" min="1" max="20" class="input tabular" /></div>
-                <div class="field"><label>حداقل نسبت ریسک به ریوارد (R:R)</label><input id="setMinRR" type="number" step="0.1" min="1" max="10" class="input tabular" /></div>
+                <div class="field"><label for="setBalance">موجودی حساب (USDT)</label><input id="setBalance" type="number" step="1" min="10" class="input tabular" /></div>
+                <div class="field"><label for="setRisk">ریسک هر معامله (0.01 = ۱٪)</label><input id="setRisk" type="number" step="0.001" min="0.001" max="0.2" class="input tabular" /></div>
+                <div class="field"><label for="setMaxRisk">حداکثر ریسک باز کل (0.03 = ۳٪)</label><input id="setMaxRisk" type="number" step="0.005" min="0.005" max="0.5" class="input tabular" /></div>
+                <div class="field"><label for="setLeverage">اهرم (Leverage)</label><input id="setLeverage" type="number" step="1" min="1" max="100" class="input tabular" /></div>
+                <div class="field"><label for="setMaxTrades">حداکثر معاملات باز هم‌زمان</label><input id="setMaxTrades" type="number" step="1" min="1" max="20" class="input tabular" /></div>
+                <div class="field"><label for="setMinRR">حداقل نسبت ریسک به ریوارد (R:R)</label><input id="setMinRR" type="number" step="0.1" min="1" max="10" class="input tabular" /></div>
+                <div class="field"><label for="setValidityHours">سقف حداکثر اعتبار (ساعت)</label><input id="setValidityHours" type="number" step="1" min="2" max="48" class="input tabular" /></div>
+                <div class="field" style="justify-content:flex-end;">
+                  <label class="checkbox-row" for="setAutoValidity">
+                    <input id="setAutoValidity" type="checkbox" checked />
+                    <span>محاسبه هوشمند اعتبار توسط تحلیلگر</span>
+                  </label>
+                </div>
+                <div class="field" style="justify-content:flex-end;">
+                  <label class="checkbox-row" for="setAutoCancel">
+                    <input id="setAutoCancel" type="checkbox" checked />
+                    <span>لغو خودکار سفارش شرطی منقضی‌شده</span>
+                  </label>
+                </div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
                 <button type="submit" class="btn btn-primary btn-sm">ذخیره تنظیمات</button>
-                <button type="button" class="btn btn-sm" onclick="exportBackup()">پشتیبان‌گیری (Export JSON)</button>
-                <button type="button" class="btn btn-sm" onclick="document.getElementById('importFile').click()">بازیابی (Import JSON)</button>
-                <input id="importFile" type="file" accept="application/json" style="display:none" onchange="importBackup(event)" />
+                <button type="button" class="btn btn-sm" data-action="export-backup">پشتیبان‌گیری (Export JSON)</button>
+                <button type="button" class="btn btn-sm" data-action="trigger-import">بازیابی (Import JSON)</button>
+                <input id="importFile" type="file" accept="application/json" style="display:none" />
               </div>
             </form>
           </div>
@@ -1226,9 +1555,9 @@
           <div class="panel glass">
             <div class="sec-head">
               <h3 class="sec-title">🧪 تست‌های سلامت و بررسی زنده (۲۱ تست)</h3>
-              <button class="btn btn-blue btn-sm" onclick="runHealthTests()">اجرای ۲۱ تست سلامت</button>
+              <button type="button" class="btn btn-blue btn-sm" data-action="run-tests">اجرای ۲۱ تست سلامت</button>
             </div>
-            <div id="healthTestSummary" style="margin-top:10px;font-size:13px;color:var(--text-2);">برای بررسی دقیق منطق محاسباتی و سلامت داده‌های زنده روی دکمه کلیک کنید.</div>
+            <div id="healthTestSummary" style="margin-top:10px;font-size:13px;color:var(--text-2);">برای بررسی دقیق منطق محاسباتی، تطابق قیمت طلا و سکه و سلامت داده‌های زنده روی دکمه کلیک کنید.</div>
             <div id="healthTestResults" class="test-grid"></div>
           </div>
 
@@ -1236,9 +1565,9 @@
             <h4 style="margin-bottom:10px;font-weight:800;">قوانین هسته معاملاتی AI Trading Analyst v5</h4>
             <ul style="padding-right:20px;color:var(--text-2);font-size:13px;display:flex;flex-direction:column;gap:6px;">
               <li>امتیاز نهایی ترکیبی از ۵۰٪ تکنیکال چندتایم‌فریمی، ۲۵٪ تحلیل اخبار، ۱۵٪ تقویم اقتصادی و ۱۰٪ کیفیت داده است.</li>
-              <li>در فاصله ۲ ساعته رویدادهای High Impact تقویم یا تکمیل سقف ریسک باز، صدور سیگنال جدید به حالت WAIT می‌رود.</li>
+              <li>اعتبار زمانی هر سیگنال به‌صورت هوشمند بر اساس نوسان (ATR)، فاصله تا نقطه ورود، نوع سناریو و تقویم اقتصادی بین ۱ تا سقف تعیین‌شده محاسبه می‌شود و اگر رویداد مهم نزدیک باشد، کوتاه‌تر می‌گردد.</li>
+              <li>قیمت طلای ۱۸ عیار از کلید صحیح <span class="ltr">geram18</span> در TGJU (نه <span class="ltr">gerami</span> که سکه گرمی است) خوانده می‌شود و همیشه با فرمول ارزش ذاتی جهانی راستی‌آزمایی می‌گردد.</li>
               <li>برای سیگنال‌های WAIT هیچ سطح ورود، حد ضرر یا حد سود نمایش داده نمی‌شود تا معامله‌گر وارد موقعیت بی‌کیفیت نشود.</li>
-              <li>محاسبه حجم بر مبنای ریسک مجاز و ATR با کنترل سقف مارجین و قیمت لیکویید شدن انجام می‌شود.</li>
             </ul>
           </div>
         </section>
@@ -1248,38 +1577,49 @@
     </div>
   </div>
 
-  <!-- Scroll-Reactive Liquid Glass Bottom Bar (Desktop Info + Mobile Dock) -->
-  <div id="bottomGlassBar" class="bottom-glass-bar glass">
+  <!-- Floating Ultra-Transparent Bottom Liquid Glass Bar (Desktop Info + Mobile Scrubbable Dock) -->
+  <div id="bottomGlassBar" class="bottom-glass-bar">
     <div class="bottom-desktop-info">
-      <span>⚡ AI Trading Analyst v5 | Liquid Glass Engine</span>
+      <span>AI Trading Analyst v5 · طراحی Liquid Glass</span>
       <span id="bottomStatusText" class="tabular">آماده اسکن بازار</span>
     </div>
-    <div class="bottom-mobile-dock" id="mobileDock">
-      <button class="dock-btn active" data-view="dashboard">
+    <nav class="bottom-mobile-dock" id="mobileDock" aria-label="منوی اصلی برنامه">
+      <div id="dockLens" class="dock-lens" aria-hidden="true"></div>
+      <button type="button" class="dock-btn active" data-view="dashboard" aria-label="داشبورد">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
         <span>داشبورد</span>
       </button>
-      <button class="dock-btn" data-view="signals">
+      <button type="button" class="dock-btn" data-view="signals" aria-label="سیگنال‌ها">
+        <span class="dock-dot" id="dockSigDot" aria-hidden="true"></span>
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
         <span>سیگنال</span>
       </button>
-      <button class="dock-btn" data-view="orders">
+      <button type="button" class="dock-btn" data-view="orders" aria-label="سفارش‌ها">
+        <span class="dock-dot" id="dockOrderDot" aria-hidden="true"></span>
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
         <span>سفارش</span>
       </button>
-      <button class="dock-btn" data-view="news">
+      <button type="button" class="dock-btn" data-view="news" aria-label="اخبار">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2z"/></svg>
         <span>اخبار</span>
       </button>
-      <button class="dock-btn" data-view="settings">
+      <button type="button" class="dock-btn" data-view="calendar" aria-label="تقویم اقتصادی">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>تقویم</span>
+      </button>
+      <button type="button" class="dock-btn" data-view="performance" aria-label="کارنامه معاملاتی">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <span>کارنامه</span>
+      </button>
+      <button type="button" class="dock-btn" data-view="settings" aria-label="تنظیمات و تست">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2"/></svg>
         <span>تنظیمات</span>
       </button>
-    </div>
+    </nav>
   </div>
 
   <!-- Floating Green Scan FAB -->
-  <button id="fabScanBtn" class="fab-scan" onclick="runFullScan()" title="اسکن کامل بازار">
+  <button type="button" id="fabScanBtn" class="fab-scan" data-action="full-scan" title="اسکن کامل بازار" aria-label="شروع اسکن کامل بازار">
     <svg id="fabScanIcon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-6.219-8.56"/><path d="M21 3v5h-5"/></svg>
     <span>اسکن کامل</span>
   </button>
@@ -1306,7 +1646,10 @@
       maxRisk: 0.03,
       leverage: 10,
       maxOpenTrades: 3,
-      minRR: 2
+      minRR: 2,
+      validityHours: 24,
+      autoValidity: true,
+      autoCancelExpired: true
     };
 
     const SYMBOLS = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'PAXGUSDT'];
@@ -1324,11 +1667,22 @@
       account: { ...DEFAULT_ACCOUNT },
       orders: [],
       signals: [],
+      customSignal: null,
       news: [],
       calendar: [],
       metals: { gold: null, silver: null, updated: null },
       oil: { price: null, updated: null },
-      iran: { usd: null, gold18: null, coin: null, updated: null, source: null },
+      iran: {
+        usd: null,
+        gold18: null,
+        coin: null,
+        gold18Calc: null,
+        coinCalc: null,
+        gold18Source: null,
+        coinSource: null,
+        updated: null,
+        source: null
+      },
       klinesCache: {},
       sources: {
         klines: 'idle',
@@ -1341,7 +1695,7 @@
       lastScan: null
     };
 
-    // ==================== UTILITIES ====================
+    // ==================== UTILITIES & SANITIZATION ====================
     function loadLS(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -1352,9 +1706,27 @@
       try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
     }
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(url) {
+      try {
+        const u = new URL(String(url || ''), location.href);
+        if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+      } catch {}
+      return '#';
+    }
+
     function toEnDigits(str) {
       if (str === null || str === undefined) return '';
       return String(str)
+        .replace(/<[^>]*>/g, '')
         .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
         .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
         .replace(/[,٬\s]/g, '');
@@ -1387,9 +1759,28 @@
       if (!Number.isFinite(n) || n <= 0) return '—';
       return Math.round(n).toLocaleString('fa-IR') + ' تومان';
     }
+    function fmtTehranTime(ts) {
+      if (!Number.isFinite(ts)) return '—';
+      return new Intl.DateTimeFormat('fa-IR', {
+        timeZone: 'Asia/Tehran',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date(ts));
+    }
+    function fmtCountdown(ms) {
+      if (!Number.isFinite(ms) || ms <= 0) return '00:00:00';
+      const totalSec = Math.floor(ms / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = x => String(x).padStart(2, '0');
+      return `${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
 
     function toast(msg, type = 'info') {
       const box = document.getElementById('toastContainer');
+      if (!box) return;
       const el = document.createElement('div');
       const colors = { ok: 'var(--green)', err: 'var(--red)', warn: 'var(--orange)', info: 'var(--blue)' };
       el.className = 'toast glass';
@@ -1403,7 +1794,7 @@
       }, 3600);
     }
 
-    // ==================== NORMALIZATION & IRAN GOLD ====================
+    // ==================== NORMALIZATION & UNIFIED IRAN GOLD/COIN RESOLVER ====================
     function toTomanUSD(val, unit = 'auto') {
       const n = parseNum(val);
       if (!Number.isFinite(n) || n <= 0) return null;
@@ -1443,6 +1834,156 @@
       };
     }
 
+    // Reconciles market TGJU quotes against theoretical world-gold formula so dashboard & tests never disagree
+    function resolveIranGoldAndCoin({ rawGold18, rawCoin, worldGoldUSD, usdToman }) {
+      const calc = calcIranGoldFromWorld(worldGoldUSD, usdToman);
+      let gold18 = Number.isFinite(rawGold18) && rawGold18 > 0 ? Math.round(rawGold18) : null;
+      let coin = Number.isFinite(rawCoin) && rawCoin > 0 ? Math.round(rawCoin) : null;
+      let gold18Source = gold18 ? 'tgju' : null;
+      let coinSource = coin ? 'tgju' : null;
+
+      if (calc.gold18) {
+        // Reject corrupted/wrong-key (e.g. gerami 1g coin) or 10x unit mismatch
+        if (!gold18 || gold18 < calc.gold18 * 0.70 || gold18 > calc.gold18 * 1.35) {
+          gold18 = calc.gold18;
+          gold18Source = 'formula';
+        }
+      }
+      if (calc.coin) {
+        // Allow realistic Emami coin bubble band (0.80x..1.45x intrinsic value)
+        if (!coin || coin < calc.coin * 0.80 || coin > calc.coin * 1.45) {
+          coin = calc.coin;
+          coinSource = 'formula';
+        }
+      }
+
+      return {
+        gold18,
+        coin,
+        gold18Calc: calc.gold18,
+        coinCalc: calc.coin,
+        gold18Source,
+        coinSource
+      };
+    }
+
+    function reconcileCachedIranData() {
+      if (!state.iran || !state.iran.usd) return;
+      const usd = toTomanUSD(state.iran.usd, 'auto');
+      const rawG = toTomanGold(state.iran.gold18, 'auto');
+      const rawC = toTomanCoin(state.iran.coin, rawG, 'auto');
+      const resolved = resolveIranGoldAndCoin({
+        rawGold18: rawG,
+        rawCoin: rawC,
+        worldGoldUSD: state.metals?.gold,
+        usdToman: usd
+      });
+      state.iran = {
+        ...state.iran,
+        usd,
+        gold18: resolved.gold18,
+        coin: resolved.coin,
+        gold18Calc: resolved.gold18Calc,
+        coinCalc: resolved.coinCalc,
+        gold18Source: resolved.gold18Source || state.iran.gold18Source,
+        coinSource: resolved.coinSource || state.iran.coinSource
+      };
+    }
+
+    // ==================== DYNAMIC ANALYST SIGNAL VALIDITY ====================
+    function buildSignalValidity(strategy, issuedAt = Date.now(), account = state.account, events = state.calendar, context = {}) {
+      const maxCap = Math.min(48, Math.max(2, Number(account?.validityHours) || 24));
+      const useAuto = account?.autoValidity !== false;
+      let hours = strategy === 'market' ? 1 : maxCap;
+      let validityReason = '';
+
+      if (!useAuto) {
+        hours = strategy === 'market' ? Math.min(maxCap, 1) : maxCap;
+        validityReason = `مهلت ثابت بر اساس تنظیمات کاربر (${hours} ساعت)`;
+      } else {
+        const analysis = context?.analysis || {};
+        const plan = context?.plan || {};
+        const price = Number(analysis.price) || Number(plan.entry) || 0;
+        const atr = Number(analysis.atr) || 0;
+        const entry = Number(plan.entry) || price;
+        const atrPct = price > 0 && atr > 0 ? (atr / price) * 100 : 2.0;
+        const distATR = atr > 0 ? Math.abs(price - entry) / atr : 0.65;
+        const score = Number(context?.finalScore) || 70;
+
+        if (strategy === 'market') {
+          hours = atrPct >= 3.5 ? 0.5 : 1;
+          validityReason = atrPct >= 3.5
+            ? `ورود لحظه‌ای در نوسان بالا (ATR ${atrPct.toFixed(1)}٪) — پنجره اجرایی کوتاه`
+            : `ورود لحظه‌ای (Market) — معتبر تا ۱ ساعت آینده`;
+        } else {
+          // Base hours from strategy & distance to entry in ATR units
+          let raw = strategy === 'breakout'
+            ? (2.5 + distATR * 3.8)
+            : (4.0 + distATR * 5.2);
+
+          // Adjust for market volatility (fast markets invalidate levels sooner; calm markets need more time)
+          let volLabel = 'متعادل';
+          if (atrPct >= 3.8) { raw *= 0.45; volLabel = 'بسیار بالا'; }
+          else if (atrPct >= 2.5) { raw *= 0.68; volLabel = 'بالا'; }
+          else if (atrPct <= 1.0) { raw *= 1.55; volLabel = 'پایین'; }
+          else if (atrPct <= 1.6) { raw *= 1.25; volLabel = 'نسبتاً آرام'; }
+
+          // Strong momentum setups trigger faster
+          if (score >= 80) raw *= 0.85;
+          else if (score < 66) raw *= 1.1;
+
+          // Snap to clean human-readable hour steps
+          const steps = [1, 2, 3, 4, 6, 8, 12, 16, 20, 24, 36, 48];
+          const clamped = Math.min(maxCap, Math.max(1, raw));
+          hours = steps.reduce((best, s) => (s <= maxCap && Math.abs(s - clamped) < Math.abs(best - clamped) ? s : best), 1);
+          validityReason = `محاسبه هوشمند تحلیلگر: نوسان ${volLabel} (\u2066ATR ${atrPct.toFixed(1)}%\u2069) · فاصله تا ورود \u2066${distATR.toFixed(1)}×ATR\u2069`;
+        }
+      }
+
+      let expiresAt = issuedAt + hours * 3600 * 1000;
+      let shortNote = null;
+
+      // Clamp validity to 15 minutes before any upcoming High Impact calendar event
+      const nextHigh = (events || [])
+        .filter(e => e.impact === 'high' && e.timestamp > issuedAt + 15 * 60000 && e.timestamp < expiresAt)
+        .sort((a, b) => a.timestamp - b.timestamp)[0];
+
+      if (nextHigh) {
+        expiresAt = nextHigh.timestamp - 15 * 60000;
+        hours = Math.max(0.25, Number(((expiresAt - issuedAt) / 3600000).toFixed(1)));
+        shortNote = `کوتاه‌شده به دلیل رویداد مهم ${nextHigh.title}`;
+        validityReason = `${shortNote} (۱۵ دقیقه پیش از انتشار خبر)`;
+      }
+
+      const labelH = Number.isInteger(hours) ? hours.toLocaleString('fa-IR') : String(hours);
+      const expiryNote = shortNote
+        ? `اگر تا ${labelH} ساعت آینده (پیش از رویداد مهم) سفارش فعال نشد، باید لغو شود.`
+        : `اگر تا ${labelH} ساعت آینده سفارش فعال نشد، باید لغو شود.`;
+
+      return { issuedAt, expiresAt, validityHours: hours, validityReason, expiryNote, shortNote, isAuto: useAuto };
+    }
+
+    function checkAndExpirePendingOrders(silent = false) {
+      if (!state.account.autoCancelExpired) return 0;
+      const now = Date.now();
+      let cancelledCount = 0;
+      for (const ord of state.orders) {
+        if (ord.status === 'PENDING' && Number.isFinite(ord.expiresAt) && now >= ord.expiresAt) {
+          ord.status = 'CANCELLED';
+          ord.closedAt = now;
+          ord.cancelReason = `لغو خودکار: عدم فعال‌سازی در مهلت اعتبار (${ord.validityHours || state.account.validityHours || 6} ساعت)`;
+          cancelledCount++;
+        }
+      }
+      if (cancelledCount > 0) {
+        saveLS(KEYS.orders, state.orders);
+        if (!silent) {
+          toast(`${cancelledCount} سفارش شرطی منقضی‌شده به‌صورت خودکار لغو شد`, 'warn');
+        }
+      }
+      return cancelledCount;
+    }
+
     // ==================== NETWORK & CORS PROXY ENGINE ====================
     async function fetchTimeout(url, ms = 6500, options = {}) {
       const ctrl = new AbortController();
@@ -1460,7 +2001,6 @@
       if (!text || typeof text !== 'string') return null;
       const trimmed = text.trim();
       try { return JSON.parse(trimmed); } catch {}
-      // Balanced JSON scanner for r.jina.ai or wrapped HTML/Markdown responses
       for (let i = 0; i < trimmed.length; i++) {
         const ch = trimmed[i];
         if (ch !== '{' && ch !== '[') continue;
@@ -1555,8 +2095,8 @@
       for (const c of arr) {
         if (!c) continue;
         const t = Number(c.t), o = Number(c.o), h = Number(c.h), l = Number(c.l), cl = Number(c.c), v = Number(c.v || 0);
-        if (t > 0 && Number.isFinite(o) && Number.isFinite(h) && Number.isFinite(l) && Number.isFinite(cl) && cl > 0) {
-          map.set(t, { t, o, h, l, c: cl, v: Number.isFinite(v) ? v : 0 });
+        if (t > 0 && Number.isFinite(o) && Number.isFinite(h) && Number.isFinite(l) && Number.isFinite(cl) && cl > 0 && h >= l) {
+          map.set(t, { t, o, h, l, c: cl, v: Number.isFinite(v) && v >= 0 ? v : 0 });
         }
       }
       return Array.from(map.values()).sort((a, b) => a.t - b.t);
@@ -1621,7 +2161,6 @@
           return c;
         })));
       } catch {
-        // Fallback via CORS proxy to Binance Vision / CryptoCompare
         const proxied = await fetchJsonSmart(`https://data-api.binance.vision/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=${limit}`);
         if (Array.isArray(proxied)) {
           const c = parseBinance(proxied);
@@ -1652,19 +2191,17 @@
         saveLS(KEYS.metals, state.metals);
         state.sources.metals = 'ok';
       } else {
-        state.sources.metals = 'err';
+        state.sources.metals = state.metals.gold ? 'warn' : 'err';
       }
     }
 
     async function fetchOil() {
       let price = null;
-      // 1. OKX Swaps
       for (const inst of ['XTI-USDT-SWAP', 'USOIL-USDT-SWAP', 'XBR-USDT-SWAP']) {
         const d = await fetchJsonSmart(`https://www.okx.com/api/v5/market/ticker?instId=${inst}`, 5500);
         const p = Number(d?.data?.[0]?.last);
         if (Number.isFinite(p) && p > 20 && p < 200) { price = p; break; }
       }
-      // 2. Stooq CSV
       if (!price) {
         const csv = await fetchTextSmart('https://stooq.com/q/l/?s=cl.f&f=sd2t2ohlcv&h&e=csv', 6000);
         if (csv) {
@@ -1676,7 +2213,6 @@
           }
         }
       }
-      // 3. Yahoo Finance
       if (!price) {
         const yh = await fetchJsonSmart('https://query1.finance.yahoo.com/v8/finance/chart/CL=F?interval=1d&range=5d', 6000);
         const p = Number(yh?.chart?.result?.[0]?.meta?.regularMarketPrice);
@@ -1694,9 +2230,9 @@
 
     async function fetchIranData() {
       const usdCandidates = [];
-      let gold18 = null, coin = null, source = null;
+      let rawGold18 = null, rawCoin = null, source = null;
 
-      // Stage 1: TGJU ajax.json (call1, call2, call3)
+      // Stage 1: TGJU ajax.json (call1, call2, call3) — IMPORTANT: geram18 is 18k gold per gram (gerami is 1g coin!)
       const tgjuUrls = [
         'https://call1.tgju.org/ajax.json',
         'https://call2.tgju.org/ajax.json',
@@ -1709,26 +2245,27 @@
           return j.current;
         }));
         const u1 = toTomanUSD(tgjuRes.price_dollar_rl?.p, 'rial');
-        const g1 = toTomanGold(tgjuRes.gerami?.p, 'rial');
+        const g1 = toTomanGold(tgjuRes.geram18?.p, 'rial');
         const c1 = toTomanCoin(tgjuRes.sekkeh?.p, g1, 'rial');
         if (u1) { usdCandidates.push(u1); source = 'tgju'; }
-        if (g1) gold18 = g1;
-        if (c1) coin = c1;
+        if (g1) rawGold18 = g1;
+        if (c1) rawCoin = c1;
       } catch {}
 
-      // Stage 2: TGJU v1 summary-table-data fallback
-      if (!usdCandidates.length || !gold18 || !coin) {
+      // Stage 2: TGJU v1 summary-table-data fallback (read Close [3] or Open [0])
+      if (!usdCandidates.length || !rawGold18 || !rawCoin) {
         const [u2, g2, c2] = await Promise.all([
           !usdCandidates.length ? fetchJsonSmart('https://api.tgju.org/v1/market/indicator/summary-table-data/price_dollar_rl', 5500) : null,
-          !gold18 ? fetchJsonSmart('https://api.tgju.org/v1/market/indicator/summary-table-data/gerami', 5500) : null,
-          !coin ? fetchJsonSmart('https://api.tgju.org/v1/market/indicator/summary-table-data/sekkeh', 5500) : null
+          !rawGold18 ? fetchJsonSmart('https://api.tgju.org/v1/market/indicator/summary-table-data/geram18', 5500) : null,
+          !rawCoin ? fetchJsonSmart('https://api.tgju.org/v1/market/indicator/summary-table-data/sekkeh', 5500) : null
         ]);
-        const uVal = toTomanUSD(u2?.data?.[0]?.[0], 'rial');
-        const gVal = toTomanGold(g2?.data?.[0]?.[0], 'rial');
-        const cVal = toTomanCoin(c2?.data?.[0]?.[0], gVal || gold18, 'rial');
+        const pickRowPrice = d => d?.data?.[0]?.[3] ?? d?.data?.[0]?.[0];
+        const uVal = toTomanUSD(pickRowPrice(u2), 'rial');
+        const gVal = toTomanGold(pickRowPrice(g2), 'rial');
+        const cVal = toTomanCoin(pickRowPrice(c2), gVal || rawGold18, 'rial');
         if (uVal) { usdCandidates.push(uVal); source = source || 'tgju'; }
-        if (gVal && !gold18) gold18 = gVal;
-        if (cVal && !coin) coin = cVal;
+        if (gVal && !rawGold18) rawGold18 = gVal;
+        if (cVal && !rawCoin) rawCoin = cVal;
       }
 
       // Stage 3: Iranian Crypto Exchanges (USDT/TMN-IRT)
@@ -1767,19 +2304,28 @@
         }
       }
 
-      // Compute gold18 & coin if TGJU missed them
-      if (usd && state.metals.gold && (!gold18 || !coin)) {
-        const calc = calcIranGoldFromWorld(state.metals.gold, usd);
-        if (!gold18) gold18 = calc.gold18;
-        if (!coin) coin = calc.coin;
-      }
-
       if (usd) {
-        state.iran = { usd, gold18, coin, updated: Date.now(), source };
+        const resolved = resolveIranGoldAndCoin({
+          rawGold18,
+          rawCoin,
+          worldGoldUSD: state.metals.gold,
+          usdToman: usd
+        });
+        state.iran = {
+          usd,
+          gold18: resolved.gold18,
+          coin: resolved.coin,
+          gold18Calc: resolved.gold18Calc,
+          coinCalc: resolved.coinCalc,
+          gold18Source: resolved.gold18Source,
+          coinSource: resolved.coinSource,
+          updated: Date.now(),
+          source
+        };
         saveLS(KEYS.iran, state.iran);
         state.sources.iran = source === 'official-ref' ? 'warn' : 'ok';
       } else {
-        state.sources.iran = 'err';
+        state.sources.iran = state.iran.usd ? 'warn' : 'err';
       }
     }
 
@@ -1794,7 +2340,6 @@
 
     function newsDirection(text) {
       const t = String(text || '').toLowerCase();
-      // Negation guard before bullish matches
       if (/(no|not|delay|pause|skip|unlikely).{0,20}rate cut/.test(t)) return -1;
       if (/rate cut|dovish|easing|کاهش نرخ/.test(t)) return 1;
       if (/rate hike|hawkish|tightening|افزایش نرخ/.test(t)) return -1;
@@ -1808,18 +2353,16 @@
     }
 
     async function fetchSingleFeed(feed) {
-      // Method 1: rss2json
       const r2j = await fetchJsonSmart(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`, 6500);
       if (r2j && r2j.status === 'ok' && Array.isArray(r2j.items) && r2j.items.length) {
         return r2j.items.slice(0, 8).map(it => ({
           source: feed.name,
           title: it.title || '',
-          link: it.link || '#',
+          link: safeUrl(it.link),
           pubDate: it.pubDate || new Date().toISOString(),
           dir: newsDirection((it.title || '') + ' ' + (it.description || ''))
         }));
       }
-      // Method 2: fetchTextSmart + DOMParser
       const xmlText = await fetchTextSmart(feed.url, 6500);
       if (xmlText) {
         const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
@@ -1827,10 +2370,10 @@
         if (items.length) {
           return items.map(node => {
             const title = node.querySelector('title')?.textContent?.trim() || '';
-            const link = node.querySelector('link')?.getAttribute('href') || node.querySelector('link')?.textContent?.trim() || '#';
+            const rawLink = node.querySelector('link')?.getAttribute('href') || node.querySelector('link')?.textContent?.trim() || '#';
             const pubDate = node.querySelector('pubDate, updated, published')?.textContent?.trim() || new Date().toISOString();
             const desc = node.querySelector('description, summary')?.textContent || '';
-            return { source: feed.name, title, link, pubDate, dir: newsDirection(title + ' ' + desc) };
+            return { source: feed.name, title, link: safeUrl(rawLink), pubDate, dir: newsDirection(title + ' ' + desc) };
           });
         }
       }
@@ -1862,7 +2405,6 @@
 
     async function fetchCalendar() {
       let events = [];
-      // Layer 1 & 2: ForexFactory thisweek + nextweek
       const [ffThis, ffNext] = await Promise.all([
         fetchJsonSmart('https://nfs.faireconomy.media/ff_calendar_thisweek.json', 6500),
         fetchJsonSmart('https://nfs.faireconomy.media/ff_calendar_nextweek.json', 6500)
@@ -1885,7 +2427,6 @@
         }
       }
 
-      // Layer 3: TradingEconomics
       if (!events.length) {
         const te = await fetchJsonSmart('https://api.tradingeconomics.com/calendar?c=guest:guest&f=json', 6500);
         if (Array.isArray(te)) {
@@ -1901,7 +2442,6 @@
         }
       }
 
-      // Layer 4: TradingView
       if (!events.length) {
         const from = new Date(Date.now() - 86400000).toISOString();
         const to = new Date(Date.now() + 7 * 86400000).toISOString();
@@ -2058,13 +2598,13 @@
       if (highs.length >= 2) {
         const a = highs[highs.length - 2], b = highs[highs.length - 1];
         if (b.price > a.price && rsiArr[b.idx] !== null && rsiArr[a.idx] !== null && rsiArr[b.idx] < rsiArr[a.idx] - 2) {
-          return -1; // Bearish divergence
+          return -1;
         }
       }
       if (lows.length >= 2) {
         const a = lows[lows.length - 2], b = lows[lows.length - 1];
         if (b.price < a.price && rsiArr[b.idx] !== null && rsiArr[a.idx] !== null && rsiArr[b.idx] > rsiArr[a.idx] + 2) {
-          return 1; // Bullish divergence
+          return 1;
         }
       }
       return 0;
@@ -2100,23 +2640,19 @@
 
       let bull = 0, bear = 0;
 
-      // 1. EMA Alignment (20)
       if (e20 > e50 && (!e200 || e50 > e200)) bull += 20;
       else if (e20 < e50 && (!e200 || e50 < e200)) bear += 20;
       else if (e20 > e50) bull += 10;
       else if (e20 < e50) bear += 10;
 
-      // 2. RSI (15)
       if (rsiVal >= 55 && rsiVal <= 70) bull += 15;
       else if (rsiVal >= 30 && rsiVal <= 45) bear += 15;
       else { bull += 6; bear += 6; }
 
-      // 3. MACD (15)
       if (m.line > m.signal && m.hist > 0) bull += 15;
       else if (m.line < m.signal && m.hist < 0) bear += 15;
       else { bull += 6; bear += 6; }
 
-      // 4. Structure (20)
       if (struct.event === 'BOS_BULL') bull += 20;
       else if (struct.event === 'CHOCH_BULL') bull += 15;
       else if (struct.event === 'SIMPLE_BULL') bull += 10;
@@ -2124,19 +2660,15 @@
       else if (struct.event === 'CHOCH_BEAR') bear += 15;
       else if (struct.event === 'SIMPLE_BEAR') bear += 10;
 
-      // 5. Patterns (10)
       if (pat.bull) bull += 10;
       if (pat.bear) bear += 10;
 
-      // 6. Volume (10)
       const volBonus = volRatio > 1.5 ? 10 : volRatio > 1.1 ? 5 : 0;
       if (bull >= bear) bull += volBonus; else bear += volBonus;
 
-      // 7. Bollinger (5)
       if (price <= bb.lower * 1.003) bull += 5;
       if (price >= bb.upper * 0.997) bear += 5;
 
-      // 8. Divergence (5)
       if (div === 1) bull += 5;
       if (div === -1) bear += 5;
 
@@ -2149,7 +2681,7 @@
       };
     }
 
-    // ==================== MACRO SCORING (NEWS & CALENDAR) ====================
+    // ==================== MACRO SCORING ====================
     function scoreNewsFor(symbol, direction) {
       if (!state.news.length) return 50;
       const base = symbol.replace('USDT', '');
@@ -2244,9 +2776,10 @@
         }
       } else if (strategy === 'breakout') {
         if (direction === 'BUY') {
-          entry = Math.max(resistance + 0.15 * atrVal, price + 0.2 * atrVal);
+          entry = Math.max(resistance + 0.25 * atrVal, price + 0.35 * atrVal);
           sl = Math.min(entry - 1.25 * atrVal, resistance - 0.25 * atrVal);
           if (entry - sl > 2.2 * atrVal) sl = entry - 2.2 * atrVal;
+          if (entry - sl < 0.4 * atrVal) sl = entry - 0.8 * atrVal;
           const riskDist = entry - sl;
           tp1 = entry + riskDist * (minRR + 0.05);
           tp2 = entry + riskDist * minRR * 1.5;
@@ -2255,9 +2788,10 @@
           scenario = 'شکست مقاومت کلیدی (Breakout) با مومنتوم';
           conditionText = `در صورت شکست پرقدرت مقاومت ${fmtPrice(resistance)} و تثبیت بالای ${fmtPrice(entry)} با افزایش حجم، سفارش BUY STOP فعال می‌شود. ابطال زیر ${fmtPrice(sl)}.`;
         } else {
-          entry = Math.min(support - 0.15 * atrVal, price - 0.2 * atrVal);
+          entry = Math.min(support - 0.25 * atrVal, price - 0.35 * atrVal);
           sl = Math.max(entry + 1.25 * atrVal, support + 0.25 * atrVal);
           if (sl - entry > 2.2 * atrVal) sl = entry + 2.2 * atrVal;
+          if (sl - entry < 0.4 * atrVal) sl = entry + 0.8 * atrVal;
           const riskDist = sl - entry;
           tp1 = entry - riskDist * (minRR + 0.05);
           tp2 = entry - riskDist * minRR * 1.5;
@@ -2267,7 +2801,6 @@
           conditionText = `در صورت شکست حمایت ${fmtPrice(support)} و تثبیت زیر ${fmtPrice(entry)}، سفارش SELL STOP فعال می‌شود. ابطال بالای ${fmtPrice(sl)}.`;
         }
       } else {
-        // Market
         entry = price;
         if (direction === 'BUY') {
           sl = price - 1.5 * atrVal;
@@ -2297,7 +2830,6 @@
       let margin = notional / leverage;
       let marginCapped = false;
 
-      // Safety cap: margin cannot exceed 90% of available balance
       if (margin > balance * 0.9) {
         margin = balance * 0.9;
         notional = margin * leverage;
@@ -2318,6 +2850,54 @@
         riskAmount: size * lossPerUnit,
         liqPrice, marginCapped
       };
+    }
+
+    // Strict safety invariants — prevents any impossible Entry/SL/TP combination from ever displaying
+    function validateOrderPlan(plan, currentPrice, minRR = 1) {
+      if (!plan || !Number.isFinite(currentPrice) || currentPrice <= 0) {
+        return { ok: false, reason: 'داده قیمت نامعتبر است' };
+      }
+      const nums = [plan.entry, plan.sl, plan.tp1, plan.tp2, plan.tp3, plan.size, plan.riskAmount, plan.rr];
+      if (nums.some(v => !Number.isFinite(v) || v <= 0)) {
+        return { ok: false, reason: 'سطوح محاسبه‌شده نامعتبر یا صفر هستند' };
+      }
+      if (plan.direction === 'BUY') {
+        if (!(plan.sl < plan.entry && plan.entry < plan.tp1 && plan.tp1 < plan.tp2 && plan.tp2 < plan.tp3)) {
+          return { ok: false, reason: 'ترتیب سطوح خرید (SL < Entry < TP) نقض شده است' };
+        }
+        if (plan.orderType === 'BUY LIMIT' && !(plan.entry < currentPrice)) {
+          return { ok: false, reason: 'در BUY LIMIT نقطه ورود باید پایین‌تر از قیمت لحظه‌ای باشد' };
+        }
+        if (plan.orderType === 'BUY STOP' && !(plan.entry > currentPrice)) {
+          return { ok: false, reason: 'در BUY STOP نقطه ورود باید بالاتر از قیمت لحظه‌ای باشد' };
+        }
+      } else {
+        if (!(plan.sl > plan.entry && plan.entry > plan.tp1 && plan.tp1 > plan.tp2 && plan.tp2 > plan.tp3)) {
+          return { ok: false, reason: 'ترتیب سطوح فروش (TP < Entry < SL) نقض شده است' };
+        }
+        if (plan.orderType === 'SELL LIMIT' && !(plan.entry > currentPrice)) {
+          return { ok: false, reason: 'در SELL LIMIT نقطه ورود باید بالاتر از قیمت لحظه‌ای باشد' };
+        }
+        if (plan.orderType === 'SELL STOP' && !(plan.entry < currentPrice)) {
+          return { ok: false, reason: 'در SELL STOP نقطه ورود باید پایین‌تر از قیمت لحظه‌ای باشد' };
+        }
+      }
+      if (plan.rr < minRR - 0.01) {
+        return { ok: false, reason: `نسبت R:R (${plan.rr.toFixed(2)}) کمتر از حداقل مجاز (${minRR}) است` };
+      }
+      return { ok: true, reason: null };
+    }
+
+    function getEntryRelationLabel(orderType, entry, currentPrice) {
+      if (!Number.isFinite(entry) || !Number.isFinite(currentPrice) || currentPrice <= 0) return '';
+      const pct = ((entry - currentPrice) / currentPrice) * 100;
+      const pctStr = `\u2066${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%\u2069`;
+      if (orderType === 'BUY NOW' || orderType === 'SELL NOW') return 'ورود لحظه‌ای در قیمت بازار';
+      if (orderType === 'BUY LIMIT') return `${pctStr} پایین‌تر · خرید پس از اصلاح به حمایت`;
+      if (orderType === 'SELL LIMIT') return `${pctStr} بالاتر · فروش پس از پولبک به مقاومت`;
+      if (orderType === 'BUY STOP') return `${pctStr} بالاتر · خرید شرطی پس از شکست مقاومت`;
+      if (orderType === 'SELL STOP') return `${pctStr} پایین‌تر · فروش شرطی پس از شکست حمایت`;
+      return `${pctStr} نسبت به قیمت لحظه‌ای`;
     }
 
     // ==================== SIGNAL GENERATOR ====================
@@ -2360,7 +2940,6 @@
       const dataQuality = Math.round((validTfs.length / TIMEFRAMES.length) * 100);
       const finalScore = Math.round(techScore * 0.50 + newsScore * 0.25 + cal.score * 0.15 + dataQuality * 0.10);
 
-      // Auto Strategy Selection
       let strategy = 'pullback';
       if (direction === 'BUY' && primary.resistance > primary.price && (primary.resistance - primary.price) / primary.price < 0.008 && finalScore >= 68) {
         strategy = 'breakout';
@@ -2391,19 +2970,24 @@
       }
 
       const plan = buildOrderPlan(primary, direction, strategy, state.account);
-      if (plan.rr < state.account.minRR) {
+      const check = validateOrderPlan(plan, primary.price, state.account.minRR);
+      if (!check.ok) {
         return {
-          symbol, status: 'WAIT', direction, reason: `نسبت R:R (${plan.rr.toFixed(2)}) کمتر از حداقل تنظیمات (${state.account.minRR})`,
+          symbol, status: 'WAIT', direction, reason: `کنترل ایمنی سطوح: ${check.reason}`,
           price: primary.price, rsi: primary.rsi, techScore, newsScore, calScore: cal.score, dataQuality, finalScore,
           spark: sparkCandles, analysis: primary
         };
       }
 
-      const actionLabel = finalScore >= 75 ? `${direction} NOW` : plan.orderType;
+      const validity = buildSignalValidity(strategy, Date.now(), state.account, state.calendar, {
+        analysis: primary, plan, techScore, finalScore, symbol
+      });
+      // Always display the exact true orderType (never label a pending LIMIT/STOP order as NOW)
+      const actionLabel = plan.orderType;
       return {
         symbol, status: direction, actionLabel,
         price: primary.price, rsi: primary.rsi, techScore, newsScore, calScore: cal.score, dataQuality, finalScore,
-        spark: sparkCandles, analysis: primary, plan
+        spark: sparkCandles, analysis: primary, plan, ...validity
       };
     }
 
@@ -2431,8 +3015,8 @@
         state.lastScan = Date.now();
 
         renderAll();
-        toast('اسکن کامل با موفقیت به پایان رسید ✅', 'ok');
-      } catch (err) {
+        toast('اسکن کامل با موفقیت به پایان رسید', 'ok');
+      } catch {
         toast('خطایی در اسکن رخ داد؛ داده‌های کش‌شده حفظ شدند.', 'err');
       } finally {
         state.scanning = false;
@@ -2451,15 +3035,16 @@
       } else {
         fabIcon?.classList.remove('spin');
         if (heroBtn) { heroBtn.disabled = false; heroBtn.querySelector('span').textContent = 'شروع اسکن کامل'; }
-        if (botTxt) botTxt.textContent = `آخرین اسکن: ${new Date().toLocaleTimeString('fa-IR', { timeZone: 'Asia/Tehran' })}`;
+        if (botTxt) botTxt.textContent = `آخرین اسکن: ${fmtTehranTime(Date.now())}`;
       }
     }
 
     async function retryIranData() {
       toast('تلاش مجدد برای دریافت نرخ آزاد ایران...', 'info');
+      if (!state.metals.gold) await fetchMetals();
       await fetchIranData();
       renderDashboard();
-      if (state.iran.source && state.iran.source !== 'official-ref') toast('نرخ آزاد ایران با موفقیت دریافت شد ✅', 'ok');
+      if (state.iran.source && state.iran.source !== 'official-ref') toast('نرخ آزاد ایران با موفقیت دریافت شد', 'ok');
       else toast('هنوز نرخ آزاد در دسترس نیست؛ منبع رسمی فعال است.', 'warn');
     }
 
@@ -2497,14 +3082,26 @@
       const analysis = analyzeTimeframe(candles);
       if (direction === 'auto') direction = analysis.direction === 'NEUTRAL' ? 'BUY' : analysis.direction;
       const plan = buildOrderPlan(analysis, direction, strategy, state.account);
-      const fakeSig = {
+      const check = validateOrderPlan(plan, analysis.price, 1);
+      if (!check.ok) {
+        box.innerHTML = `<div class="glass-soft" style="padding:14px;border-radius:16px;color:var(--orange);">سفارش سفارشی متوقف شد: ${escapeHtml(check.reason)}</div>`;
+        return;
+      }
+      const newsScore = scoreNewsFor(symbol, direction);
+      const cal = calendarScore();
+      const finalScore = Math.round(analysis.score * 0.50 + newsScore * 0.25 + cal.score * 0.15 + 10);
+      const validity = buildSignalValidity(strategy, Date.now(), state.account, state.calendar, {
+        analysis, plan, techScore: analysis.score, finalScore, symbol
+      });
+
+      state.customSignal = {
         symbol, status: direction, actionLabel: plan.orderType,
         price: analysis.price, rsi: analysis.rsi,
-        techScore: analysis.score, newsScore: scoreNewsFor(symbol, direction),
-        calScore: calendarScore().score, finalScore: Math.round(analysis.score * 0.65 + 30),
-        spark: candles.slice(-35).map(c => c.c), analysis, plan
+        techScore: analysis.score, newsScore, calScore: cal.score,
+        finalScore, spark: candles.slice(-35).map(c => c.c),
+        analysis, plan, ...validity
       };
-      box.innerHTML = renderSignalCardHtml(fakeSig, true);
+      box.innerHTML = renderSignalCardHtml(state.customSignal, 'custom', true);
     }
 
     // ==================== SPARKLINE SVG HELPER ====================
@@ -2518,45 +3115,66 @@
         const y = h - ((v - min) / span) * (h - 6) - 3;
         return `${x.toFixed(1)},${y.toFixed(1)}`;
       }).join(' ');
-      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible;flex-shrink:0;"><polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" style="overflow:visible;flex-shrink:0;"><polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
     }
 
-    // ==================== ORDERS & PERFORMANCE ACTIONS ====================
-    function registerOrderFromSignal(encodedPlan) {
-      const data = JSON.parse(decodeURIComponent(encodedPlan));
+    // ==================== ORDERS & ACTIONS (SAFE DELEGATION) ====================
+    function findSignalByKey(sigKey) {
+      if (sigKey === 'custom') return state.customSignal;
+      const idx = Number(sigKey);
+      return Number.isInteger(idx) ? state.signals[idx] : null;
+    }
+
+    function registerOrderByKey(sigKey) {
+      const sig = findSignalByKey(sigKey);
+      if (!sig || !sig.plan) return;
+      const expiresAt = Number.isFinite(sig.expiresAt) ? sig.expiresAt : (Date.now() + (state.account.validityHours || 6) * 3600000);
+      if (Date.now() >= expiresAt) {
+        toast('این سیگنال منقضی شده است و امکان ثبت سفارش وجود ندارد', 'err');
+        renderSignals();
+        return;
+      }
       const order = {
-        id: 'ORD-' + Date.now(),
-        symbol: data.symbol,
-        direction: data.plan.direction,
-        orderType: data.plan.orderType,
-        strategy: data.plan.strategy,
-        scenario: data.plan.scenario,
-        entry: data.plan.entry,
-        sl: data.plan.sl,
-        tp1: data.plan.tp1,
-        tp2: data.plan.tp2,
-        tp3: data.plan.tp3,
-        size: data.plan.size,
-        margin: data.plan.margin,
-        fees: data.plan.fees,
-        riskAmount: data.plan.riskAmount,
-        rr: data.plan.rr,
-        status: data.plan.orderType.includes('NOW') ? 'OPEN' : 'PENDING',
+        id: 'ORD-' + Date.now() + '-' + Math.floor(Math.random() * 100),
+        symbol: sig.symbol,
+        direction: sig.plan.direction,
+        orderType: sig.plan.orderType,
+        strategy: sig.plan.strategy,
+        scenario: sig.plan.scenario,
+        entry: sig.plan.entry,
+        sl: sig.plan.sl,
+        tp1: sig.plan.tp1,
+        tp2: sig.plan.tp2,
+        tp3: sig.plan.tp3,
+        size: sig.plan.size,
+        margin: sig.plan.margin,
+        fees: sig.plan.fees,
+        riskAmount: sig.plan.riskAmount,
+        rr: sig.plan.rr,
+        status: sig.plan.orderType.includes('NOW') ? 'OPEN' : 'PENDING',
+        issuedAt: sig.issuedAt || Date.now(),
+        expiresAt,
+        validityHours: sig.validityHours || state.account.validityHours || 6,
+        validityReason: sig.validityReason || '',
+        expiryNote: sig.expiryNote || `اگر تا ${sig.validityHours || 6} ساعت آینده فعال نشد لغو شود.`,
         createdAt: Date.now(),
         closedAt: null,
+        cancelReason: null,
         pnl: 0,
         realizedR: 0
       };
       state.orders.unshift(order);
       saveLS(KEYS.orders, state.orders);
       renderAll();
-      toast(`سفارش ${order.symbol} (${order.orderType}) ثبت شد`, 'ok');
+      toast(`سفارش ${order.symbol} (${order.orderType}) با اعتبار تا ${fmtTehranTime(order.expiresAt)} ثبت شد`, 'ok');
     }
 
-    function copySignal(encodedPlan) {
-      const d = JSON.parse(decodeURIComponent(encodedPlan));
+    function copySignalByKey(sigKey) {
+      const d = findSignalByKey(sigKey);
+      if (!d || !d.plan) return;
       const p = d.plan;
-      const txt = `${d.symbol} | ${p.orderType}\nEntry: ${fmtPrice(p.entry)}\nSL: ${fmtPrice(p.sl)}\nTP1: ${fmtPrice(p.tp1)} | TP2: ${fmtPrice(p.tp2)} | TP3: ${fmtPrice(p.tp3)}\nR:R: ${p.rr.toFixed(2)} | Size: ${p.size.toFixed(4)}`;
+      const expStr = Number.isFinite(d.expiresAt) ? `\nValid Until (Tehran): ${fmtTehranTime(d.expiresAt)} (${d.validityHours}h)` : '';
+      const txt = `${d.symbol} | ${p.orderType}\nEntry: ${fmtPrice(p.entry)}\nSL: ${fmtPrice(p.sl)}\nTP1: ${fmtPrice(p.tp1)} | TP2: ${fmtPrice(p.tp2)} | TP3: ${fmtPrice(p.tp3)}\nR:R: ${p.rr.toFixed(2)} | Size: ${p.size.toFixed(4)}${expStr}`;
       navigator.clipboard?.writeText(txt).then(() => toast('جزئیات سیگنال کپی شد', 'ok')).catch(() => toast('کپی ناموفق بود', 'warn'));
     }
 
@@ -2566,16 +3184,23 @@
       if (action === 'DELETE') {
         state.orders = state.orders.filter(o => o.id !== id);
       } else if (action === 'OPEN') {
+        if (ord.status === 'PENDING' && Number.isFinite(ord.expiresAt) && Date.now() >= ord.expiresAt && state.account.autoCancelExpired) {
+          checkAndExpirePendingOrders(false);
+          renderAll();
+          return;
+        }
         ord.status = 'OPEN';
       } else if (action === 'CANCEL') {
         ord.status = 'CANCELLED';
         ord.closedAt = Date.now();
+        ord.cancelReason = ord.cancelReason || 'لغو دستی توسط کاربر';
       } else if (action === 'WIN' || action === 'LOSS' || action === 'BE') {
         const riskAmt = Number(ord.riskAmount) || (state.account.balance * state.account.riskPerTrade);
+        const rrVal = Number(ord.rr) || Number(state.account.minRR) || 2;
         const fees = Number(ord.fees) || 0;
         if (action === 'WIN') {
-          ord.realizedR = Number(ord.rr.toFixed(2));
-          ord.pnl = Number((riskAmt * ord.rr - fees).toFixed(2));
+          ord.realizedR = Number(rrVal.toFixed(2));
+          ord.pnl = Number((riskAmt * rrVal - fees).toFixed(2));
           ord.outcome = 'WIN';
         } else if (action === 'LOSS') {
           ord.realizedR = -1;
@@ -2607,13 +3232,13 @@
       document.getElementById('accountStatsGrid').innerHTML = [
         { label: 'موجودی حساب', val: `$${fmtNum(acc.balance)}`, sub: `اهرم ${acc.leverage}x`, color: 'var(--blue)', bg: 'linear-gradient(135deg,#3b82f6,#2563eb)', icon: '💰' },
         { label: 'ریسک پایه هر معامله', val: `$${fmtNum(baseRisk)}`, sub: `${(acc.riskPerTrade * 100).toFixed(1)}٪ سرمایه`, color: 'var(--purple)', bg: 'linear-gradient(135deg,#8b5cf6,#6d28d9)', icon: '🎯' },
-        { label: 'ریسک باز فعلی', val: `$${fmtNum(openRisk)}`, sub: `سقف مجاز: $${fmtNum(maxRiskAmt)}`, color: 'var(--orange)', bg: 'linear-gradient(135deg,#f59e0b,#d97706)', icon: '⚡' },
-        { label: 'ظرفیت ریسک آزاد', val: `$${fmtNum(freeRisk)}`, sub: `حداقل R:R = ${acc.minRR}`, color: 'var(--green)', bg: 'linear-gradient(135deg,#10b981,#059669)', icon: '🛡️' }
+        { label: 'ریسک باز فعلی', val: `$${fmtNum(openRisk)}`, sub: `سقف مجاز: <span class="ltr">$${fmtNum(maxRiskAmt)}</span>`, color: 'var(--orange)', bg: 'linear-gradient(135deg,#f59e0b,#d97706)', icon: '⚡' },
+        { label: 'ظرفیت ریسک آزاد', val: `$${fmtNum(freeRisk)}`, sub: acc.autoValidity === false ? `اعتبار ثابت: ${acc.validityHours || 6} ساعت` : `اعتبار هوشمند: سقف ${acc.validityHours || 24} ساعت`, color: 'var(--green)', bg: 'linear-gradient(135deg,#10b981,#059669)', icon: '🛡️' }
       ].map(c => `
         <div class="stat-card glass" style="--accent:${c.color}">
           <div class="stat-top">
             <span class="stat-label">${c.label}</span>
-            <div class="stat-icon" style="background:${c.bg}">${c.icon}</div>
+            <div class="stat-icon" style="background:${c.bg}" aria-hidden="true">${c.icon}</div>
           </div>
           <div class="stat-value tabular ltr">${c.val}</div>
           <div class="stat-sub">${c.sub}</div>
@@ -2621,33 +3246,31 @@
       `).join('');
 
       const openCount = state.orders.filter(o => o.status === 'OPEN').length;
-      const activeSigs = state.signals.filter(s => s.status === 'BUY' || s.status === 'SELL');
+      const activeSigs = state.signals.filter(s => (s.status === 'BUY' || s.status === 'SELL') && (!s.expiresAt || s.expiresAt > Date.now()));
       const bestSig = [...activeSigs].sort((a, b) => b.finalScore - a.finalScore)[0];
 
       document.getElementById('marketSummaryGrid').innerHTML = `
         <div class="stat-card glass" style="--accent:var(--blue)">
-          <div class="stat-top"><span class="stat-label">معاملات باز</span><div class="stat-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">📊</div></div>
+          <div class="stat-top"><span class="stat-label">معاملات باز</span><div class="stat-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)" aria-hidden="true">📊</div></div>
           <div class="stat-value tabular">${openCount} از ${acc.maxOpenTrades}</div>
           <div class="stat-sub">${state.orders.filter(o => o.status === 'PENDING').length} سفارش شرطی در انتظار</div>
         </div>
         <div class="stat-card glass" style="--accent:var(--green)">
-          <div class="stat-top"><span class="stat-label">سیگنال‌های فعال</span><div class="stat-icon" style="background:linear-gradient(135deg,#10b981,#047857)">📡</div></div>
+          <div class="stat-top"><span class="stat-label">سیگنال‌های معتبر</span><div class="stat-icon" style="background:linear-gradient(135deg,#10b981,#047857)" aria-hidden="true">📡</div></div>
           <div class="stat-value tabular">${activeSigs.length} از ${SYMBOLS.length}</div>
           <div class="stat-sub">${state.signals.filter(s => s.status === 'WAIT').length} نماد در حالت WAIT</div>
         </div>
         <div class="stat-card glass" style="--accent:var(--purple)">
-          <div class="stat-top"><span class="stat-label">بهترین فرصت فعلی</span><div class="stat-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">🏆</div></div>
-          <div class="stat-value tabular">${bestSig ? `${bestSig.symbol.replace('USDT','')} (${bestSig.finalScore})` : 'ندارد'}</div>
-          <div class="stat-sub">${bestSig ? bestSig.actionLabel : 'منتظر سیگنال باکیفیت بمانید'}</div>
+          <div class="stat-top"><span class="stat-label">بهترین فرصت فعلی</span><div class="stat-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)" aria-hidden="true">🏆</div></div>
+          <div class="stat-value tabular">${bestSig ? `${escapeHtml(bestSig.symbol.replace('USDT',''))} (${bestSig.finalScore})` : 'ندارد'}</div>
+          <div class="stat-sub">${bestSig ? escapeHtml(bestSig.actionLabel) : 'منتظر سیگنال باکیفیت بمانید'}</div>
         </div>
       `;
 
-      // Official USD warning banner
       const banner = document.getElementById('officialUsdBanner');
       if (state.iran.source === 'official-ref') banner.classList.remove('hidden');
       else banner.classList.add('hidden');
 
-      // Sources grid
       const srcMeta = [
         { k: 'klines', name: 'Crypto Klines' },
         { k: 'news', name: 'RSS News' },
@@ -2664,18 +3287,17 @@
           <div class="source-card glass-soft">
             <div>
               <div style="font-size:12.5px;font-weight:700;">${s.name}</div>
-              <div style="font-size:11px;color:var(--text-3);">${lbl}</div>
+              <div style="font-size:11px;color:var(--text-2);">${lbl}</div>
             </div>
-            <span class="source-dot ${dotCls}"></span>
+            <span class="source-dot ${dotCls}" aria-hidden="true"></span>
           </div>
         `;
       }).join('');
 
       document.getElementById('lastScanText').textContent = state.lastScan
-        ? `آخرین اسکن: ${new Date(state.lastScan).toLocaleTimeString('fa-IR', { timeZone: 'Asia/Tehran' })}`
+        ? `آخرین اسکن: ${fmtTehranTime(state.lastScan)}`
         : 'هنوز اسکن انجام نشده';
 
-      // Global Prices + USD Iran
       const srcLabelMap = { tgju: 'TGJU آزاد', 'crypto-exchange': 'صرافی‌های تتر ایران', 'official-ref': '⚠️ مرجع رسمی' };
       document.getElementById('pricesGrid').innerHTML = [
         { title: 'انس طلای جهانی (XAU)', val: state.metals.gold ? `$${fmtNum(state.metals.gold)}` : '—', sub: 'Gold-API / PAXG', icon: '🥇' },
@@ -2684,33 +3306,93 @@
         { title: 'دلار آمریکا (آزاد)', val: fmtToman(state.iran.usd), sub: srcLabelMap[state.iran.source] || 'دریافت نشده', icon: '💵' }
       ].map(p => `
         <div class="price-card glass">
-          <div class="price-head"><span style="font-size:12.5px;color:var(--text-2);font-weight:700;">${p.title}</span><span>${p.icon}</span></div>
+          <div class="price-head"><span style="font-size:12.5px;color:var(--text-2);font-weight:700;">${p.title}</span><span aria-hidden="true">${p.icon}</span></div>
           <div class="price-val tabular">${p.val}</div>
           <div class="price-sub">${p.sub}</div>
         </div>
       `).join('');
 
+      // Ensure intrinsic reference prices match the exact Settings formula
+      const calcRef = calcIranGoldFromWorld(state.metals.gold, state.iran.usd);
+      const g18SrcLbl = state.iran.gold18Source === 'tgju' ? 'TGJU مستقیم (geram18)' : 'محاسبه دقیق فرمول جهانی';
+      const coinSrcLbl = state.iran.coinSource === 'tgju' ? 'TGJU مستقیم (sekkeh)' : 'محاسبه دقیق فرمول جهانی';
+      const g18Diff = (state.iran.gold18 && calcRef.gold18) ? (((state.iran.gold18 - calcRef.gold18) / calcRef.gold18) * 100) : null;
+      const coinDiff = (state.iran.coin && calcRef.coin) ? (((state.iran.coin - calcRef.coin) / calcRef.coin) * 100) : null;
+
       document.getElementById('iranGoldGrid').innerHTML = `
         <div class="price-card glass">
-          <div class="price-head"><span style="font-size:13px;color:var(--text-2);font-weight:700;">طلای ۱۸ عیار (هر گرم)</span><span>✨</span></div>
+          <div class="price-head"><span style="font-size:13px;color:var(--text-2);font-weight:700;">طلای ۱۸ عیار (هر گرم)</span><span aria-hidden="true">✨</span></div>
           <div class="price-val tabular" style="color:var(--orange);">${fmtToman(state.iran.gold18)}</div>
-          <div class="price-sub">بر مبنای نرخ TGJU یا فرمول جهانی × دلار آزاد</div>
+          <div class="price-sub">منبع: ${state.iran.gold18 ? g18SrcLbl : 'دریافت نشده'}</div>
+          ${calcRef.gold18 ? `
+            <div class="price-compare tabular">
+              <span>فرمول جهانی × دلار: <b>${fmtToman(calcRef.gold18)}</b></span>
+              <span>اختلاف: <b style="color:${Math.abs(g18Diff) < 3 ? 'var(--green)' : 'var(--orange)'}">${g18Diff >= 0 ? '+' : ''}${g18Diff.toFixed(1)}٪</b></span>
+            </div>` : ''}
         </div>
         <div class="price-card glass">
-          <div class="price-head"><span style="font-size:13px;color:var(--text-2);font-weight:700;">سکه تمام امامی</span><span>🪙</span></div>
+          <div class="price-head"><span style="font-size:13px;color:var(--text-2);font-weight:700;">سکه تمام امامی</span><span aria-hidden="true">🪙</span></div>
           <div class="price-val tabular" style="color:var(--green);">${fmtToman(state.iran.coin)}</div>
-          <div class="price-sub">بر مبنای نرخ TGJU یا وزن ۷.۳۲ گرم طلای خالص</div>
+          <div class="price-sub">منبع: ${state.iran.coin ? coinSrcLbl : 'دریافت نشده'}</div>
+          ${calcRef.coin ? `
+            <div class="price-compare tabular">
+              <span>ارزش ذاتی فرمول (۷.۳۲ گرم): <b>${fmtToman(calcRef.coin)}</b></span>
+              <span>حباب/اختلاف: <b style="color:${Math.abs(coinDiff) < 8 ? 'var(--green)' : 'var(--orange)'}">${coinDiff >= 0 ? '+' : ''}${coinDiff.toFixed(1)}٪</b></span>
+            </div>` : ''}
         </div>
       `;
     }
 
-    function renderSignalCardHtml(s, isCustom = false) {
+    function renderValidityHtml(issuedAt, expiresAt, validityHours, expiryNote, validityReason = '') {
+      if (!Number.isFinite(expiresAt)) return '';
+      const now = Date.now();
+      const totalMs = Math.max(1000, expiresAt - (issuedAt || (expiresAt - (validityHours || 6) * 3600000)));
+      const remainMs = expiresAt - now;
+      const expired = remainMs <= 0;
+      const pct = expired ? 0 : Math.min(100, Math.max(0, (remainMs / totalMs) * 100));
+      const isSoon = !expired && pct <= 25;
+      const stateCls = expired ? 'is-expired' : isSoon ? 'is-soon' : '';
+      const hLabel = Number.isFinite(Number(validityHours))
+        ? `${Number.isInteger(Number(validityHours)) ? Number(validityHours).toLocaleString('fa-IR') : validityHours} ساعت`
+        : '';
+      const statusText = expired
+        ? 'منقضی شده — نباید وارد معامله شوید'
+        : `اعتبار باقی‌مانده: <span class="ltr">${fmtCountdown(remainMs)}</span>${hLabel ? ` <span style="opacity:.75;font-weight:600;font-size:11.5px;">(از ${hLabel})</span>` : ''}`;
+
+      return `
+        <div class="validity-box ${stateCls}" data-exp-box data-issued="${issuedAt || ''}" data-expires="${expiresAt}" data-hours="${validityHours || 6}">
+          <div class="validity-top">
+            <span style="font-weight:800;color:${expired ? 'var(--red)' : isSoon ? 'var(--orange)' : 'var(--text)'};" data-exp-label>${statusText}</span>
+            <span class="tabular" style="color:var(--text-2);font-size:12px;">انقضا تا ساعت <b>${fmtTehranTime(expiresAt)}</b> تهران</span>
+          </div>
+          <div class="validity-track"><div class="validity-fill" data-exp-bar style="width:${pct.toFixed(1)}%;"></div></div>
+          <div style="font-size:11.5px;color:var(--text-2);">${escapeHtml(expiryNote || `اگر تا ${validityHours || 6} ساعت آینده سفارش فعال نشد، باید لغو شود.`)}</div>
+          ${validityReason ? `<div class="validity-reason">${escapeHtml(validityReason)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function sortSignalsByPriority(signals, now = Date.now()) {
+      return (signals || [])
+        .map((sig, origIdx) => {
+          const isActive = sig.status === 'BUY' || sig.status === 'SELL';
+          const isExpired = isActive && Number.isFinite(sig.expiresAt) && now >= sig.expiresAt;
+          const group = isActive ? (isExpired ? 2 : 0) : 1; // 0: active valid, 1: WAIT, 2: expired
+          return { sig, origIdx, group, isActive, isExpired };
+        })
+        .sort((a, b) => {
+          if (a.group !== b.group) return a.group - b.group;
+          return (Number(b.sig.finalScore) || 0) - (Number(a.sig.finalScore) || 0);
+        });
+    }
+
+    function renderSignalCardHtml(s, sigKey, isCustom = false, rank = null) {
       if (s.status === 'WAIT') {
         return `
           <div class="signal-card glass sig-wait">
             <div class="sig-header">
-              <div style="display:flex;align-items:center;gap:12px;">
-                <span style="font-size:18px;font-weight:900;">${s.symbol.replace('USDT','')}/USDT</span>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <span style="font-size:18px;font-weight:900;">${escapeHtml(s.symbol.replace('USDT',''))}/USDT</span>
                 <span class="sig-badge badge-orange">WAIT (دست نگه‌دار)</span>
               </div>
               <div style="display:flex;align-items:center;gap:14px;">
@@ -2718,7 +3400,7 @@
                 <div class="tabular" style="font-size:17px;font-weight:800;">$${fmtPrice(s.price)}</div>
               </div>
             </div>
-            <div style="font-size:13px;color:var(--orange);font-weight:700;margin-bottom:8px;">دلیل عدم ورود: ${s.reason}</div>
+            <div style="font-size:13px;color:var(--orange);font-weight:700;margin-bottom:8px;">دلیل عدم ورود: ${escapeHtml(s.reason)}</div>
             <div class="score-pills tabular">
               <span class="score-pill">امتیاز کل: ${s.finalScore}/100</span>
               <span class="score-pill">تکنیکال: ${s.techScore}</span>
@@ -2730,22 +3412,28 @@
         `;
       }
 
+      if (!s.plan) return '';
+
       const isBuy = s.status === 'BUY';
-      const cls = isBuy ? 'sig-buy' : 'sig-sell';
-      const badgeCls = isBuy ? 'badge-green' : 'badge-red';
+      const expired = Number.isFinite(s.expiresAt) && Date.now() >= s.expiresAt;
+      const cls = expired ? 'sig-expired' : (isBuy ? 'sig-buy' : 'sig-sell');
+      const badgeCls = expired ? 'badge-muted' : (isBuy ? 'badge-green' : 'badge-red');
       const p = s.plan;
-      const enc = encodeURIComponent(JSON.stringify({ symbol: s.symbol, plan: p }));
+      const rankHtml = (!isCustom && !expired && rank)
+        ? `<span class="rank-badge ${rank === 1 ? 'is-top' : ''}">${rank === 1 ? '★ اولویت ۱ · برتر' : `اولویت ${rank.toLocaleString('fa-IR')}`}</span>`
+        : '';
 
       return `
         <div class="signal-card glass ${cls}">
           <div class="sig-header">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="font-size:19px;font-weight:900;">${s.symbol.replace('USDT','')}/USDT</span>
-              <span class="sig-badge ${badgeCls}">${s.actionLabel}</span>
-              <span class="sig-badge badge-blue">${isCustom ? 'سفارشی' : 'اسکن MTF'} | امتیاز ${s.finalScore}</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              ${rankHtml}
+              <span style="font-size:19px;font-weight:900;">${escapeHtml(s.symbol.replace('USDT',''))}/USDT</span>
+              <span class="sig-badge ${badgeCls}">${expired ? 'منقضی شده' : escapeHtml(s.actionLabel)}</span>
+              <span class="sig-badge badge-blue">${isCustom ? 'سفارشی' : 'اسکن MTF'} · امتیاز ${s.finalScore}</span>
             </div>
             <div style="display:flex;align-items:center;gap:14px;">
-              ${sparklineSvg(s.spark, isBuy ? '#10b981' : '#ef4444')}
+              ${sparklineSvg(s.spark, expired ? '#94a3b8' : (isBuy ? '#10b981' : '#ef4444'))}
               <div style="text-align:left;">
                 <div style="font-size:11px;color:var(--text-2);">قیمت لحظه‌ای</div>
                 <div class="tabular" style="font-size:17px;font-weight:800;">$${fmtPrice(s.price)}</div>
@@ -2753,20 +3441,56 @@
             </div>
           </div>
 
-          <div style="font-size:13px;color:var(--text-2);margin-bottom:10px;"><b>سناریو:</b> ${p.scenario}</div>
+          <div style="font-size:13px;color:var(--text-2);margin-bottom:10px;"><b>سناریو:</b> ${escapeHtml(p.scenario)}</div>
 
           <div class="levels-grid tabular">
-            <div class="level-box"><div class="level-k">نقطه ورود (Entry)</div><div class="level-v" style="color:var(--blue);">$${fmtPrice(p.entry)}</div></div>
-            <div class="level-box"><div class="level-k">حد ضرر (SL)</div><div class="level-v" style="color:var(--red);">$${fmtPrice(p.sl)}</div></div>
-            <div class="level-box"><div class="level-k">حد سود ۱ (TP1)</div><div class="level-v" style="color:var(--green);">$${fmtPrice(p.tp1)}</div></div>
-            <div class="level-box"><div class="level-k">R:R نسبت</div><div class="level-v" style="color:var(--purple);">1 : ${p.rr.toFixed(2)}</div></div>
-            <div class="level-box"><div class="level-k">TP2 / TP3</div><div class="level-v" style="font-size:12.5px;">$${fmtPrice(p.tp2)} / $${fmtPrice(p.tp3)}</div></div>
-            <div class="level-box"><div class="level-k">حجم (Size)</div><div class="level-v">${p.size.toFixed(4)}</div></div>
-            <div class="level-box"><div class="level-k">مارجین / کارمزد</div><div class="level-v" style="font-size:12.5px;">$${fmtNum(p.margin)} / $${fmtNum(p.fees)}</div></div>
-            <div class="level-box"><div class="level-k">ریسک / لیکویید</div><div class="level-v" style="font-size:12.5px;">$${fmtNum(p.riskAmount)} / $${fmtPrice(p.liqPrice)}</div></div>
+            <div class="level-box">
+              <div class="level-k">نقطه ورود (Entry)</div>
+              <div class="level-v" style="color:var(--entry-text);"><span class="ltr">$${fmtPrice(p.entry)}</span></div>
+              <div class="level-hint">${escapeHtml(getEntryRelationLabel(p.orderType, p.entry, s.price)).replace(/\u2066([^\u2069]+)\u2069/, '<span class="ltr">$1</span>')}</div>
+            </div>
+            <div class="level-box">
+              <div class="level-k">حد ضرر (SL)</div>
+              <div class="level-v" style="color:var(--sl-text);"><span class="ltr">$${fmtPrice(p.sl)}</span></div>
+            </div>
+            <div class="level-box">
+              <div class="level-k">حد سود ۱ (TP1)</div>
+              <div class="level-v" style="color:var(--tp-text);"><span class="ltr">$${fmtPrice(p.tp1)}</span></div>
+            </div>
+            <div class="level-box">
+              <div class="level-k">نسبت R:R</div>
+              <div class="level-v" style="color:var(--rr-text);"><span class="ltr">1 : ${p.rr.toFixed(2)}</span></div>
+            </div>
+            <div class="level-box">
+              <div class="level-k">اهداف بعدی (TP2 / TP3)</div>
+              <div class="level-pair">
+                <div class="level-pair-row"><small>TP2</small><span class="ltr">$${fmtPrice(p.tp2)}</span></div>
+                <div class="level-pair-row"><small>TP3</small><span class="ltr">$${fmtPrice(p.tp3)}</span></div>
+              </div>
+            </div>
+            <div class="level-box">
+              <div class="level-k">حجم معامله (Size)</div>
+              <div class="level-v"><span class="ltr">${p.size.toFixed(4)}</span></div>
+            </div>
+            <div class="level-box">
+              <div class="level-k">مارجین و کارمزد</div>
+              <div class="level-pair">
+                <div class="level-pair-row"><small>مارجین</small><span class="ltr">$${fmtNum(p.margin)}</span></div>
+                <div class="level-pair-row"><small>کارمزد</small><span class="ltr">$${fmtNum(p.fees)}</span></div>
+              </div>
+            </div>
+            <div class="level-box">
+              <div class="level-k">ریسک و قیمت لیکویید</div>
+              <div class="level-pair">
+                <div class="level-pair-row"><small>ریسک</small><span class="ltr">$${fmtNum(p.riskAmount)}</span></div>
+                <div class="level-pair-row"><small>لیکویید</small><span class="ltr">$${fmtPrice(p.liqPrice)}</span></div>
+              </div>
+            </div>
           </div>
 
-          <div class="condition-box">📌 <b>شرط فعال‌سازی:</b> ${p.conditionText} ${p.marginCapped ? '<span style="color:var(--orange);">(حجم به سقف ۹۰٪ مارجین محدود شد)</span>' : ''}</div>
+          ${renderValidityHtml(s.issuedAt, s.expiresAt, s.validityHours, s.expiryNote, s.validityReason)}
+
+          <div class="condition-box"><b>شرط فعال‌سازی:</b> ${escapeHtml(p.conditionText)} ${p.marginCapped ? '<span style="color:var(--orange);">(حجم به سقف ۹۰٪ مارجین محدود شد)</span>' : ''}</div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;">
             <div class="score-pills tabular" style="margin:0;">
@@ -2776,8 +3500,8 @@
               ${s.rsi ? `<span class="score-pill">RSI: ${s.rsi.toFixed(1)}</span>` : ''}
             </div>
             <div style="display:flex;gap:8px;">
-              <button class="btn btn-sm" onclick="copySignal('${enc}')">کپی</button>
-              <button class="btn btn-green-soft btn-sm" onclick="registerOrderFromSignal('${enc}')">ثبت سفارش</button>
+              <button type="button" class="btn btn-sm" data-action="copy-sig" data-sig-key="${sigKey}">کپی</button>
+              <button type="button" class="btn btn-green-soft btn-sm" data-action="register-sig" data-sig-key="${sigKey}" ${expired ? 'disabled' : ''}>${expired ? 'منقضی شده' : 'ثبت سفارش'}</button>
             </div>
           </div>
         </div>
@@ -2786,32 +3510,40 @@
 
     function renderSignals() {
       const box = document.getElementById('signalsList');
-      const activeCount = state.signals.filter(s => s.status === 'BUY' || s.status === 'SELL').length;
+      const now = Date.now();
+      const sorted = sortSignalsByPriority(state.signals, now);
+      const activeCount = sorted.filter(item => item.group === 0).length;
       document.getElementById('navSigCount').textContent = activeCount;
+      document.getElementById('dockSigDot')?.classList.toggle('show', activeCount > 0);
 
-      if (!state.signals.length) {
+      if (!sorted.length) {
         box.innerHTML = `
           <div class="empty-state glass">
-            <div class="empty-icon">📡</div>
+            <div class="empty-icon" aria-hidden="true">📡</div>
             <h4 style="color:var(--text);">هنوز اسکنی انجام نشده است</h4>
             <p style="font-size:13px;">برای تحلیل ۶ نماد کریپتو در ۴ تایم‌فریم، دکمه «شروع اسکن کامل» را بزنید.</p>
           </div>
         `;
         return;
       }
-      box.innerHTML = state.signals.map(s => renderSignalCardHtml(s)).join('');
+      let activeRank = 0;
+      box.innerHTML = sorted.map(item => {
+        const rank = item.group === 0 ? ++activeRank : null;
+        return renderSignalCardHtml(item.sig, String(item.origIdx), false, rank);
+      }).join('');
     }
 
     function renderOrders() {
       const openCount = state.orders.filter(o => o.status === 'OPEN').length;
       document.getElementById('navOrderCount').textContent = openCount;
+      document.getElementById('dockOrderDot')?.classList.toggle('show', openCount > 0);
 
       const filtered = state.orders.filter(o => o.status === state.orderTab);
       const box = document.getElementById('ordersList');
       if (!filtered.length) {
         box.innerHTML = `
           <div class="empty-state glass">
-            <div class="empty-icon">📋</div>
+            <div class="empty-icon" aria-hidden="true">📋</div>
             <h4 style="color:var(--text);">سفارشی در بخش ${state.orderTab} وجود ندارد</h4>
             <p style="font-size:13px;">از صفحه سیگنال‌ها می‌توانید سفارش جدید ثبت کنید.</p>
           </div>
@@ -2820,36 +3552,38 @@
       }
 
       box.innerHTML = filtered.map(o => `
-        <div class="panel glass" style="border-right:4px solid ${o.direction === 'BUY' ? 'var(--green)' : 'var(--red)'}">
+        <div class="panel glass" style="border-right:4px solid ${o.status === 'CANCELLED' ? 'var(--text-3)' : (o.direction === 'BUY' ? 'var(--green)' : 'var(--red)')}">
           <div class="sig-header" style="margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <strong style="font-size:16px;">${o.symbol}</strong>
-              <span class="sig-badge ${o.direction === 'BUY' ? 'badge-green' : 'badge-red'}">${o.orderType}</span>
-              <span class="sig-badge badge-purple">${o.status}</span>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <strong style="font-size:16px;">${escapeHtml(o.symbol)}</strong>
+              <span class="sig-badge ${o.direction === 'BUY' ? 'badge-green' : 'badge-red'}">${escapeHtml(o.orderType)}</span>
+              <span class="sig-badge badge-purple">${escapeHtml(o.status)}</span>
             </div>
             <span class="tabular" style="font-size:12px;color:var(--text-2);">${new Date(o.createdAt).toLocaleString('fa-IR', { timeZone: 'Asia/Tehran' })}</span>
           </div>
-          <div style="font-size:12.5px;color:var(--text-2);margin-bottom:10px;">${o.scenario}</div>
+          <div style="font-size:12.5px;color:var(--text-2);margin-bottom:10px;">${escapeHtml(o.scenario)}</div>
           <div class="levels-grid tabular">
             <div class="level-box"><div class="level-k">ورود</div><div class="level-v">$${fmtPrice(o.entry)}</div></div>
             <div class="level-box"><div class="level-k">SL</div><div class="level-v" style="color:var(--red);">$${fmtPrice(o.sl)}</div></div>
             <div class="level-box"><div class="level-k">TP1</div><div class="level-v" style="color:var(--green);">$${fmtPrice(o.tp1)}</div></div>
             <div class="level-box"><div class="level-k">حجم / ریسک</div><div class="level-v">${Number(o.size).toFixed(4)} ($${fmtNum(o.riskAmount)})</div></div>
           </div>
+          ${o.status === 'PENDING' && Number.isFinite(o.expiresAt) ? renderValidityHtml(o.issuedAt || o.createdAt, o.expiresAt, o.validityHours, o.expiryNote, o.validityReason) : ''}
+          ${o.status === 'CANCELLED' && o.cancelReason ? `<div style="font-size:12.5px;color:var(--orange);margin-bottom:10px;">دلیل لغو: ${escapeHtml(o.cancelReason)}</div>` : ''}
           ${o.status === 'CLOSED' ? `
-            <div class="tabular" style="font-size:13px;font-weight:800;margin-bottom:10px;color:${o.pnl >= 0 ? 'var(--green)' : 'var(--red)'};">
-              نتیجه: ${o.outcome} | سود/زیان خالص: $${fmtNum(o.pnl)} (${o.realizedR}R)
+            <div class="tabular" style="font-size:13px;font-weight:800;margin:10px 0;color:${o.pnl >= 0 ? 'var(--green)' : 'var(--red)'};">
+              نتیجه: ${escapeHtml(o.outcome)} | سود/زیان خالص: $${fmtNum(o.pnl)} (${o.realizedR}R)
             </div>
           ` : ''}
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            ${o.status === 'PENDING' ? `<button class="btn btn-blue btn-sm" onclick="updateOrderStatus('${o.id}','OPEN')">باز کردن</button>` : ''}
-            ${o.status === 'PENDING' || o.status === 'OPEN' ? `<button class="btn btn-orange-soft btn-sm" onclick="updateOrderStatus('${o.id}','CANCEL')">لغو</button>` : ''}
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+            ${o.status === 'PENDING' ? `<button type="button" class="btn btn-blue btn-sm" data-order-id="${escapeHtml(o.id)}" data-order-act="OPEN">باز کردن</button>` : ''}
+            ${o.status === 'PENDING' || o.status === 'OPEN' ? `<button type="button" class="btn btn-orange-soft btn-sm" data-order-id="${escapeHtml(o.id)}" data-order-act="CANCEL">لغو</button>` : ''}
             ${o.status === 'OPEN' ? `
-              <button class="btn btn-green-soft btn-sm" onclick="updateOrderStatus('${o.id}','WIN')">برد (TP1)</button>
-              <button class="btn btn-red btn-sm" onclick="updateOrderStatus('${o.id}','LOSS')">باخت (SL)</button>
-              <button class="btn btn-sm" onclick="updateOrderStatus('${o.id}','BE')">سربه‌سر</button>
+              <button type="button" class="btn btn-green-soft btn-sm" data-order-id="${escapeHtml(o.id)}" data-order-act="WIN">برد (TP1)</button>
+              <button type="button" class="btn btn-red btn-sm" data-order-id="${escapeHtml(o.id)}" data-order-act="LOSS">باخت (SL)</button>
+              <button type="button" class="btn btn-sm" data-order-id="${escapeHtml(o.id)}" data-order-act="BE">سربه‌سر</button>
             ` : ''}
-            <button class="btn btn-sm" style="margin-right:auto;color:var(--red);" onclick="updateOrderStatus('${o.id}','DELETE')">حذف</button>
+            <button type="button" class="btn btn-sm" style="margin-right:auto;color:var(--red);" data-order-id="${escapeHtml(o.id)}" data-order-act="DELETE">حذف</button>
           </div>
         </div>
       `).join('');
@@ -2857,10 +3591,10 @@
 
     function renderNews() {
       const q = (document.getElementById('newsSearch')?.value || '').trim().toLowerCase();
-      const list = state.news.filter(n => !q || n.title.toLowerCase().includes(q) || n.source.toLowerCase().includes(q));
+      const list = state.news.filter(n => !q || String(n.title).toLowerCase().includes(q) || String(n.source).toLowerCase().includes(q));
       const box = document.getElementById('newsList');
       if (!list.length) {
-        box.innerHTML = `<div class="empty-state glass"><div class="empty-icon">📰</div><h4>خبری یافت نشد</h4><p style="font-size:13px;">دکمه «بروزرسانی اخبار» را بزنید.</p></div>`;
+        box.innerHTML = `<div class="empty-state glass"><div class="empty-icon" aria-hidden="true">📰</div><h4>خبری یافت نشد</h4><p style="font-size:13px;">دکمه «بروزرسانی اخبار» را بزنید.</p></div>`;
         return;
       }
       box.innerHTML = list.map(n => {
@@ -2871,13 +3605,13 @@
         return `
           <div class="news-card glass ${cls}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span style="font-size:12px;font-weight:700;color:var(--blue);">${n.source}</span>
+              <span style="font-size:12px;font-weight:700;color:var(--blue);">${escapeHtml(n.source)}</span>
               <div style="display:flex;align-items:center;gap:8px;">
-                <span class="tabular" style="font-size:11.5px;color:var(--text-3);">${dtStr}</span>
+                <span class="tabular" style="font-size:11.5px;color:var(--text-2);">${dtStr}</span>
                 ${badge}
               </div>
             </div>
-            <a class="news-title" href="${n.link}" target="_blank" rel="noopener noreferrer">${n.title}</a>
+            <a class="news-title" href="${escapeHtml(safeUrl(n.link))}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.title)}</a>
           </div>
         `;
       }).join('');
@@ -2886,7 +3620,7 @@
     function renderCalendar() {
       const wrap = document.getElementById('calendarWrap');
       if (!state.calendar.length) {
-        wrap.innerHTML = `<div class="empty-state"><div class="empty-icon">📅</div><h4>داده‌ای در تقویم موجود نیست</h4><p style="font-size:13px;">دکمه «بروزرسانی تقویم» را کلیک کنید.</p></div>`;
+        wrap.innerHTML = `<div class="empty-state"><div class="empty-icon" aria-hidden="true">📅</div><h4>داده‌ای در تقویم موجود نیست</h4><p style="font-size:13px;">دکمه «بروزرسانی تقویم» را کلیک کنید.</p></div>`;
         return;
       }
       const tf = new Intl.DateTimeFormat('fa-IR', {
@@ -2899,12 +3633,12 @@
         return `
           <tr>
             <td class="tabular">${tf.format(new Date(e.timestamp))}</td>
-            <td><strong>${e.currency}</strong></td>
-            <td>${e.title}</td>
+            <td><strong>${escapeHtml(e.currency)}</strong></td>
+            <td>${escapeHtml(e.title)}</td>
             <td>${impBadge}</td>
-            <td class="tabular ltr">${e.previous}</td>
-            <td class="tabular ltr">${e.forecast}</td>
-            <td class="tabular ltr" style="font-weight:700;">${e.actual}</td>
+            <td class="tabular ltr">${escapeHtml(e.previous)}</td>
+            <td class="tabular ltr">${escapeHtml(e.forecast)}</td>
+            <td class="tabular ltr" style="font-weight:700;">${escapeHtml(e.actual)}</td>
           </tr>
         `;
       }).join('');
@@ -2939,9 +3673,69 @@
         <div class="panel glass-soft"><div style="color:var(--orange);font-weight:800;">سربه‌سر (BE)</div><div class="stat-value tabular">${bes}</div></div>
       `;
 
-      document.getElementById('perfClosedHistory').innerHTML = closed.length ? '' : `
-        <div class="empty-state glass"><div class="empty-icon">📈</div><h4>هنوز معامله بسته‌شده‌ای ثبت نشده</h4><p style="font-size:13px;">پس از بستن معاملات در تب سفارش‌ها، آمار کارنامه اینجا نمایش داده می‌شود.</p></div>
-      `;
+      const histBox = document.getElementById('perfClosedHistory');
+      if (!closed.length) {
+        histBox.innerHTML = `<div class="empty-state glass"><div class="empty-icon" aria-hidden="true">📈</div><h4>هنوز معامله بسته‌شده‌ای ثبت نشده</h4><p style="font-size:13px;">پس از بستن معاملات در تب سفارش‌ها، آمار کارنامه اینجا نمایش داده می‌شود.</p></div>`;
+      } else {
+        const rows = closed.map(o => {
+          const outCls = o.outcome === 'WIN' ? 'badge-green' : o.outcome === 'LOSS' ? 'badge-red' : 'badge-orange';
+          return `
+            <tr>
+              <td><strong>${escapeHtml(o.symbol)}</strong></td>
+              <td>${escapeHtml(o.orderType)}</td>
+              <td class="tabular ltr">$${fmtPrice(o.entry)}</td>
+              <td class="tabular ltr">$${fmtPrice(o.sl)} / $${fmtPrice(o.tp1)}</td>
+              <td><span class="sig-badge ${outCls}">${escapeHtml(o.outcome)}</span></td>
+              <td class="tabular ltr" style="font-weight:800;color:${o.pnl >= 0 ? 'var(--green)' : 'var(--red)'};">$${fmtNum(o.pnl)} (${o.realizedR}R)</td>
+              <td class="tabular">${o.closedAt ? new Date(o.closedAt).toLocaleString('fa-IR', { timeZone: 'Asia/Tehran' }) : '—'}</td>
+            </tr>
+          `;
+        }).join('');
+        histBox.innerHTML = `<div class="table-wrap glass"><table><thead><tr><th>نماد</th><th>نوع</th><th>ورود</th><th>SL / TP1</th><th>نتیجه</th><th>سود/زیان (R)</th><th>زمان بسته شدن</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      }
+    }
+
+    // Live 1-second update of all visible expiry countdown bars without full re-render
+    function tickCountdowns() {
+      const expiredNow = checkAndExpirePendingOrders(false);
+      if (expiredNow > 0) renderOrders();
+
+      document.querySelectorAll('[data-exp-box]').forEach(box => {
+        const expiresAt = Number(box.dataset.expires);
+        const hours = Number(box.dataset.hours) || 6;
+        const issuedAt = Number(box.dataset.issued) || (expiresAt - hours * 3600000);
+        const totalMs = Math.max(1000, expiresAt - issuedAt);
+        const remainMs = expiresAt - Date.now();
+        const expired = remainMs <= 0;
+        const pct = expired ? 0 : Math.min(100, Math.max(0, (remainMs / totalMs) * 100));
+        const isSoon = !expired && pct <= 25;
+
+        box.classList.toggle('is-expired', expired);
+        box.classList.toggle('is-soon', isSoon);
+
+        const lbl = box.querySelector('[data-exp-label]');
+        if (lbl) {
+          if (expired) {
+            lbl.style.color = 'var(--red)';
+            lbl.textContent = 'منقضی شده — نباید وارد معامله شوید';
+          } else {
+            lbl.style.color = isSoon ? 'var(--orange)' : 'var(--text)';
+            lbl.innerHTML = `اعتبار باقی‌مانده: <span class="ltr">${fmtCountdown(remainMs)}</span>`;
+          }
+        }
+        const bar = box.querySelector('[data-exp-bar]');
+        if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+
+        if (expired) {
+          const card = box.closest('.signal-card');
+          if (card && !card.classList.contains('sig-expired')) {
+            card.classList.remove('sig-buy', 'sig-sell');
+            card.classList.add('sig-expired');
+            const regBtn = card.querySelector('[data-action="register-sig"]');
+            if (regBtn) { regBtn.disabled = true; regBtn.textContent = 'منقضی شده'; }
+          }
+        }
+      });
     }
 
     function loadSettingsForm() {
@@ -2952,21 +3746,30 @@
       document.getElementById('setLeverage').value = a.leverage;
       document.getElementById('setMaxTrades').value = a.maxOpenTrades;
       document.getElementById('setMinRR').value = a.minRR;
+      document.getElementById('setValidityHours').value = a.validityHours || 24;
+      document.getElementById('setAutoValidity').checked = a.autoValidity !== false;
+      document.getElementById('setAutoCancel').checked = a.autoCancelExpired !== false;
     }
 
     function saveSettingsForm(e) {
       e.preventDefault();
+      const riskPerTrade = Math.max(0.001, Number(document.getElementById('setRisk').value) || 0.01);
+      const maxRiskInput = Math.max(0.005, Number(document.getElementById('setMaxRisk').value) || 0.03);
       state.account = {
         balance: Math.max(10, Number(document.getElementById('setBalance').value) || 1000),
-        riskPerTrade: Math.max(0.001, Number(document.getElementById('setRisk').value) || 0.01),
-        maxRisk: Math.max(0.005, Number(document.getElementById('setMaxRisk').value) || 0.03),
+        riskPerTrade,
+        maxRisk: Math.max(riskPerTrade, maxRiskInput),
         leverage: Math.max(1, Number(document.getElementById('setLeverage').value) || 10),
         maxOpenTrades: Math.max(1, Number(document.getElementById('setMaxTrades').value) || 3),
-        minRR: Math.max(1, Number(document.getElementById('setMinRR').value) || 2)
+        minRR: Math.max(1, Number(document.getElementById('setMinRR').value) || 2),
+        validityHours: Math.min(48, Math.max(2, Number(document.getElementById('setValidityHours').value) || 24)),
+        autoValidity: document.getElementById('setAutoValidity').checked,
+        autoCancelExpired: document.getElementById('setAutoCancel').checked
       };
       saveLS(KEYS.account, state.account);
+      loadSettingsForm();
       renderAll();
-      toast('تنظیمات با موفقیت ذخیره شد ✅', 'ok');
+      toast('تنظیمات با موفقیت ذخیره شد', 'ok');
     }
 
     function exportBackup() {
@@ -2997,7 +3800,7 @@
       reader.onload = () => {
         try {
           const d = JSON.parse(reader.result);
-          if (d.account) { state.account = d.account; saveLS(KEYS.account, d.account); }
+          if (d.account) { state.account = { ...DEFAULT_ACCOUNT, ...d.account }; saveLS(KEYS.account, state.account); }
           if (Array.isArray(d.orders)) { state.orders = d.orders; saveLS(KEYS.orders, d.orders); }
           if (Array.isArray(d.signals)) { state.signals = d.signals; saveLS(KEYS.signals, d.signals); }
           if (Array.isArray(d.news)) { state.news = d.news; saveLS(KEYS.news, d.news); }
@@ -3005,9 +3808,11 @@
           if (d.metalsData) { state.metals = d.metalsData; saveLS(KEYS.metals, d.metalsData); }
           if (d.oilData) { state.oil = d.oilData; saveLS(KEYS.oil, d.oilData); }
           if (d.iranData) { state.iran = d.iranData; saveLS(KEYS.iran, d.iranData); }
+          reconcileCachedIranData();
+          checkAndExpirePendingOrders(true);
           loadSettingsForm();
           renderAll();
-          toast('بازیابی نسخه پشتیبان با موفقیت انجام شد ✅', 'ok');
+          toast('بازیابی نسخه پشتیبان با موفقیت انجام شد', 'ok');
         } catch {
           toast('فایل JSON معتبر نیست', 'err');
         }
@@ -3019,7 +3824,7 @@
     // ==================== 21 HEALTH TESTS (14 UNIT + 7 LIVE) ====================
     function runHealthTests() {
       const sampleAnalysis = { price: 100, atr: 2, support: 95, resistance: 105, ema20: 98.5, ema50: 97 };
-      const testAcc = { balance: 1000, riskPerTrade: 0.01, maxRisk: 0.03, leverage: 10, maxOpenTrades: 3, minRR: 2 };
+      const testAcc = { balance: 1000, riskPerTrade: 0.01, maxRisk: 0.03, leverage: 10, maxOpenTrades: 3, minRR: 2, validityHours: 6 };
 
       const pBuy = buildOrderPlan(sampleAnalysis, 'BUY', 'pullback', testAcc);
       const pSell = buildOrderPlan({ ...sampleAnalysis, ema20: 101.5, ema50: 103 }, 'SELL', 'pullback', testAcc);
@@ -3028,8 +3833,15 @@
       const goldCalc = calcIranGoldFromWorld(3657, 290000);
       const calRes = calendarScore([{ impact: 'high', timestamp: Date.now() + 3600000 }]);
 
+      const liveCalc = calcIranGoldFromWorld(state.metals.gold, state.iran.usd);
+      const gold18Consistent = liveCalc.gold18
+        ? (state.iran.gold18 >= liveCalc.gold18 * 0.70 && state.iran.gold18 <= liveCalc.gold18 * 1.35)
+        : (Number(state.iran.gold18) > 5000000);
+      const coinConsistent = liveCalc.coin
+        ? (state.iran.coin >= liveCalc.coin * 0.80 && state.iran.coin <= liveCalc.coin * 1.45)
+        : (Number(state.iran.coin) > 50000000);
+
       const tests = [
-        // 14 Unit Tests
         { name: "1. toTomanUSD('2,900,000') === 290000", pass: toTomanUSD('2,900,000') === 290000 },
         { name: "2. toTomanUSD('290000') === 290000", pass: toTomanUSD('290000') === 290000 },
         { name: "3. toTomanGold('247000000') === 24700000", pass: toTomanGold('247000000') === 24700000 },
@@ -3044,38 +3856,58 @@
         { name: "12. newsDirection('rate cut') === 1", pass: newsDirection('rate cut') === 1 },
         { name: "13. newsDirection('rate hike') === -1", pass: newsDirection('rate hike') === -1 },
         { name: "14. newsDirection('attack') === -1", pass: newsDirection('attack') === -1 },
-        // 7 Live Tests
         { name: "15. [زنده] منبع دلار ایران آزاد (tgju یا crypto-exchange)", pass: state.iran.source === 'tgju' || state.iran.source === 'crypto-exchange' },
         { name: '16. [زنده] نرخ دلار آزاد > 50,000 تومان', pass: Number(state.iran.usd) > 50000 },
-        { name: '17. [زنده] طلای 18 عیار معتبر (> 5M تومان)', pass: Number(state.iran.gold18) > 5000000 },
-        { name: '18. [زنده] سکه امامی معتبر (> 50M تومان)', pass: Number(state.iran.coin) > 50000000 },
+        { name: '17. [زنده] طلای 18 عیار معتبر و هم‌راستا با فرمول جهانی', pass: gold18Consistent && Number(state.iran.gold18) > 5000000 },
+        { name: '18. [زنده] سکه امامی معتبر و هم‌راستا با ارزش ذاتی', pass: coinConsistent && Number(state.iran.coin) > 50000000 },
         { name: '19. [زنده] تقویم اقتصادی فعال و دارای داده', pass: state.calendar.length > 0 && state.sources.calendar === 'ok' },
         { name: '20. [زنده] قیمت نفت معتبر (> 20) و متصل', pass: Number(state.oil.price) > 20 && state.sources.oil === 'ok' },
         { name: '21. [زنده] لیست سیگنال‌ها تولید شده (> 0)', pass: state.signals.length > 0 }
       ];
 
       const passed = tests.filter(t => t.pass).length;
-      document.getElementById('healthTestSummary').innerHTML = `نتیجه اجرا: <strong style="color:${passed === 21 ? 'var(--green)' : 'var(--orange)'}">${passed} از ۲۱ تست موفق</strong> (۱۴ تست واحد + ۷ تست داده زنده)`;
+      document.getElementById('healthTestSummary').innerHTML = `نتیجه اجرا: <strong style="color:${passed === 21 ? 'var(--green)' : 'var(--orange)'}">${passed} از ۲۱ تست موفق</strong> (۱۴ تست واحد + ۷ تست داده زنده)<br/><span style="font-size:12px;">مرجع محاسبه تست: طلای ۱۸ عیار = <b>${fmtToman(goldCalc.gold18)}</b> · سکه امامی = <b>${fmtToman(goldCalc.coin)}</b></span>`;
       document.getElementById('healthTestResults').innerHTML = tests.map(t => `
         <div class="test-item ${t.pass ? 'test-pass' : 'test-fail'}">
           <span>${t.pass ? '✅' : '❌'}</span>
-          <span>${t.name}</span>
+          <span>${escapeHtml(t.name)}</span>
         </div>
       `).join('');
     }
 
-    // ==================== ROUTING, SCROLL MORPHING & THEME ====================
+    // ==================== ROUTING, SCRUBBABLE LENS DOCK, SCROLL & THEME ====================
     const VIEW_TITLES = {
       dashboard: ['داشبورد تحلیلی', 'پایش لحظه‌ای بازارهای کریپتو، فلزات، انرژی و بازار آزاد ایران'],
-      signals: ['سیگنال‌ها و سناریوی شرطی', 'امتیازدهی چندتایم‌فریمی و مدیریت ریسک هوشمند'],
-      orders: ['مدیریت سفارش‌ها', 'ثبت، پیگیری و محاسبه سود و زیان معاملات'],
+      signals: ['سیگنال‌ها و سناریوی شرطی', 'امتیازدهی چندتایم‌فریمی، اعتبار زمانی و مدیریت ریسک'],
+      orders: ['مدیریت سفارش‌ها', 'ثبت، پیگیری اعتبار زمانی و محاسبه سود و زیان'],
       news: ['اخبار اقتصادی و کریپتو', 'تجمیع ۵ فید RSS با تحلیل خودکار جهت بازار'],
       calendar: ['تقویم اقتصادی', 'زمان‌بندی دقیق رویدادهای مهم به وقت تهران'],
-      performance: ['کارنامه معاملاتی', 'ارزیابی Win Rate، PnL خالص و میانگین R'],
-      settings: ['تنظیمات و تست سلامت', 'پارامترهای حساب، پشتیبان‌گیری و ۲۱ تست خودکار']
+      performance: ['کارنامه معاملاتی', 'ارزیابی Win Rate، PnL خالص و تاریخچه معاملات'],
+      settings: ['تنظیمات و تست سلامت', 'پارامترهای حساب، اعتبار سیگنال و ۲۱ تست خودکار']
     };
 
-    function navigateTo(view, pushHash = true) {
+    function positionDockLens(instant = false) {
+      const dock = document.getElementById('mobileDock');
+      const lens = document.getElementById('dockLens');
+      if (!dock || !lens) return;
+      const activeBtn = dock.querySelector('.dock-btn.active');
+      if (!activeBtn) { lens.classList.remove('ready'); return; }
+      const dockRect = dock.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      if (dockRect.width === 0 || btnRect.width === 0) return;
+
+      const x = btnRect.left - dockRect.left;
+      if (instant) lens.style.transition = 'none';
+      lens.style.width = `${btnRect.width}px`;
+      lens.style.transform = `translate3d(${x}px, 0, 0) scale(1)`;
+      lens.classList.add('ready');
+      if (instant) {
+        void lens.offsetWidth;
+        lens.style.transition = '';
+      }
+    }
+
+    function navigateTo(view, pushHash = true, keepScroll = false, skipLens = false) {
       if (!VIEW_TITLES[view]) view = 'dashboard';
       state.view = view;
       document.querySelectorAll('.view-section').forEach(el => el.classList.toggle('active', el.id === `view-${view}`));
@@ -3088,52 +3920,154 @@
       if (pushHash && location.hash !== `#${view}`) {
         history.replaceState(null, '', `#${view}`);
       }
-      closeMobileDrawer();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!skipLens) positionDockLens(false);
+      if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setupScrubbableDock() {
+      const dock = document.getElementById('mobileDock');
+      const lens = document.getElementById('dockLens');
+      if (!dock || !lens) return;
+
+      let dragging = false;
+      let startX = 0;
+      let lastView = state.view;
+      let currentTargetView = null;
+      let lensWidth = 64;
+      let didScrub = false;
+
+      const findClosestBtn = clientX => {
+        const btns = Array.from(dock.querySelectorAll('.dock-btn'));
+        let best = btns[0], minD = Infinity;
+        for (const b of btns) {
+          const r = b.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const d = Math.abs(clientX - cx);
+          if (d < minD) { minD = d; best = b; }
+        }
+        return best;
+      };
+
+      const moveLensToPointer = clientX => {
+        const dockRect = dock.getBoundingClientRect();
+        const clampedX = Math.max(0, Math.min(dockRect.width - lensWidth, clientX - dockRect.left - lensWidth / 2));
+        lens.style.width = `${lensWidth}px`;
+        lens.style.transform = `translate3d(${clampedX}px, 0, 0) scale(1.10, 1.14)`;
+        lens.classList.add('ready', 'dragging');
+
+        const closest = findClosestBtn(clientX);
+        dock.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('hover-scrub', b === closest));
+        if (closest && closest.dataset.view !== currentTargetView) {
+          currentTargetView = closest.dataset.view;
+          if (didScrub && currentTargetView !== lastView) {
+            lastView = currentTargetView;
+            try { navigator.vibrate?.(8); } catch {}
+            navigateTo(currentTargetView, true, true, true);
+          }
+        }
+      };
+
+      dock.addEventListener('pointerdown', e => {
+        if (e.button !== undefined && e.button !== 0) return;
+        const dockRect = dock.getBoundingClientRect();
+        if (dockRect.width === 0) return;
+        const hitBtn = findClosestBtn(e.clientX);
+        lensWidth = hitBtn ? hitBtn.getBoundingClientRect().width : dockRect.width / 5;
+        dragging = true;
+        didScrub = false;
+        startX = e.clientX;
+        lastView = state.view;
+        currentTargetView = hitBtn?.dataset.view || state.view;
+        dock.classList.add('dragging');
+        lens.classList.add('dragging');
+        try { dock.setPointerCapture(e.pointerId); } catch {}
+      });
+
+      dock.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        if (!didScrub && Math.abs(e.clientX - startX) > 6) didScrub = true;
+        if (didScrub) moveLensToPointer(e.clientX);
+      });
+
+      const endDrag = e => {
+        if (!dragging) return;
+        dragging = false;
+        dock.classList.remove('dragging');
+        lens.classList.remove('dragging');
+        dock.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('hover-scrub'));
+        try { dock.releasePointerCapture(e.pointerId); } catch {}
+
+        if (didScrub && currentTargetView) {
+          navigateTo(currentTargetView, true, false);
+        } else {
+          const hitBtn = findClosestBtn(e.clientX);
+          if (hitBtn?.dataset.view) navigateTo(hitBtn.dataset.view, true, false);
+        }
+        requestAnimationFrame(() => positionDockLens(false));
+      };
+
+      dock.addEventListener('pointerup', endDrag);
+      dock.addEventListener('pointercancel', endDrag);
+      window.addEventListener('resize', () => positionDockLens(true));
+      window.addEventListener('orientationchange', () => setTimeout(() => positionDockLens(true), 120));
     }
 
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       saveLS(KEYS.theme, theme);
-      document.getElementById('themeLabel').textContent = theme === 'dark' ? 'حالت تاریک (پیش‌فرض)' : 'حالت روشن (Liquid Light)';
+      document.getElementById('themeLabel').textContent = theme === 'dark' ? 'حالت تاریک (شیشه‌ای)' : 'حالت روشن (Liquid Light)';
+      const iconEl = document.getElementById('topbarThemeIcon');
+      if (iconEl) {
+        iconEl.innerHTML = theme === 'dark'
+          ? '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>'
+          : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m12.73 12.73l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m12.73-12.73l1.41-1.41"/>';
+      }
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#070b14' : '#f1f5f9');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#050914' : '#eef4fb');
     }
 
-    function openMobileDrawer() {
-      document.getElementById('sidebar').classList.add('open');
-      document.getElementById('drawerBackdrop').classList.add('open');
-    }
-    function closeMobileDrawer() {
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('drawerBackdrop').classList.remove('open');
-    }
-
-    // Dynamic Scroll-Reactive Header & Bottom Bar (iOS Liquid Glass Collapse/Expand)
     let scrollTicking = false;
     let lastScrollY = 0;
+    let scrollAnchorY = 0;
+    let scrollDir = 0;
+    let isBarsHidden = false;
     function handleScroll() {
       if (scrollTicking) return;
       scrollTicking = true;
       requestAnimationFrame(() => {
         const y = window.scrollY || window.pageYOffset || 0;
-        const progress = Math.min(1, Math.max(0, y / 110));
-        document.documentElement.style.setProperty('--scroll-p', progress.toFixed(3));
+        const prevY = lastScrollY;
+        const delta = y - prevY;
+        lastScrollY = y;
+
+        if (delta > 0 && scrollDir !== 1) { scrollDir = 1; scrollAnchorY = prevY; }
+        else if (delta < 0 && scrollDir !== -1) { scrollDir = -1; scrollAnchorY = prevY; }
+
+        const isScrolled = y > 18;
+        let nextHidden = isBarsHidden;
+        const isDraggingDock = document.getElementById('mobileDock')?.classList.contains('dragging');
+        if (y < 24 || isDraggingDock) {
+          nextHidden = false;
+          scrollAnchorY = y;
+        } else if (scrollDir === 1 && y - scrollAnchorY > 28 && y > 64) {
+          nextHidden = true;
+        } else if (scrollDir === -1 && scrollAnchorY - y > 18) {
+          nextHidden = false;
+        }
 
         const topbar = document.getElementById('topbar');
         const bottomBar = document.getElementById('bottomGlassBar');
-        const scrollingDown = y > lastScrollY && y > 30;
+        const fab = document.getElementById('fabScanBtn');
 
-        topbar?.classList.toggle('scrolled', y > 18);
-        if (bottomBar) {
-          bottomBar.classList.toggle('scrolled', y > 18);
-          if (scrollingDown && progress > 0.45) {
-            bottomBar.style.opacity = '0.92';
-          } else {
-            bottomBar.style.opacity = '1';
-          }
+        topbar?.classList.toggle('scrolled', isScrolled);
+        bottomBar?.classList.toggle('scrolled', isScrolled);
+
+        if (nextHidden !== isBarsHidden) {
+          isBarsHidden = nextHidden;
+          topbar?.classList.toggle('is-hidden', isBarsHidden);
+          bottomBar?.classList.toggle('is-hidden', isBarsHidden);
+          fab?.classList.toggle('is-hidden', isBarsHidden);
         }
-        lastScrollY = y;
         scrollTicking = false;
       });
     }
@@ -3159,9 +4093,8 @@
       renderPerformance();
     }
 
-    // ==================== BOOTSTRAP & SW CLEANUP ====================
+    // ==================== BOOTSTRAP & EVENT DELEGATION ====================
     document.addEventListener('DOMContentLoaded', async () => {
-      // Unregister stale Service Workers & clear old caches
       try {
         if ('serviceWorker' in navigator) {
           const regs = await navigator.serviceWorker.getRegistrations();
@@ -3173,7 +4106,6 @@
         }
       } catch {}
 
-      // Hydrate from localStorage
       state.account = { ...DEFAULT_ACCOUNT, ...loadLS(KEYS.account, {}) };
       state.orders = loadLS(KEYS.orders, []);
       state.signals = loadLS(KEYS.signals, []);
@@ -3181,7 +4113,11 @@
       state.calendar = loadLS(KEYS.calendar, []);
       state.metals = loadLS(KEYS.metals, state.metals);
       state.oil = loadLS(KEYS.oil, state.oil);
-      state.iran = loadLS(KEYS.iran, state.iran);
+      state.iran = { ...state.iran, ...loadLS(KEYS.iran, {}) };
+
+      // Reconcile stale cached gold18/coin values on load
+      reconcileCachedIranData();
+      checkAndExpirePendingOrders(true);
 
       if (state.metals.gold) state.sources.metals = 'ok';
       if (state.oil.price) state.sources.oil = 'ok';
@@ -3193,34 +4129,68 @@
       applyTheme(loadLS(KEYS.theme, 'dark'));
       loadSettingsForm();
       startTehranClock();
+      setInterval(tickCountdowns, 1000);
 
-      // Bind Nav & Tabs
+      // Bind sidebar & direct nav buttons (skip mobile dock buttons which are handled by scrubbable pointer handler)
       document.querySelectorAll('[data-view]').forEach(btn => {
+        if (btn.closest('#mobileDock')) return;
         btn.addEventListener('click', () => navigateTo(btn.dataset.view));
       });
+      setupScrubbableDock();
+
       document.querySelectorAll('#orderTabs .tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('#orderTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('#orderTabs .tab-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
           btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
           state.orderTab = btn.dataset.status;
           renderOrders();
         });
       });
 
-      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      // Delegated safe action handlers (eliminates inline JS quoting/XSS risks)
+      document.addEventListener('click', e => {
+        const actionEl = e.target.closest('[data-action]');
+        if (actionEl) {
+          const act = actionEl.dataset.action;
+          if (act === 'full-scan') runFullScan();
+          else if (act === 'retry-iran') retryIranData();
+          else if (act === 'calc-custom') calcCustomSignal();
+          else if (act === 'refresh-news') refreshNewsOnly();
+          else if (act === 'refresh-calendar') refreshCalendarOnly();
+          else if (act === 'export-backup') exportBackup();
+          else if (act === 'trigger-import') document.getElementById('importFile').click();
+          else if (act === 'run-tests') runHealthTests();
+          else if (act === 'copy-sig') copySignalByKey(actionEl.dataset.sigKey);
+          else if (act === 'register-sig') registerOrderByKey(actionEl.dataset.sigKey);
+          return;
+        }
+        const ordEl = e.target.closest('[data-order-id][data-order-act]');
+        if (ordEl) {
+          updateOrderStatus(ordEl.dataset.orderId, ordEl.dataset.orderAct);
+        }
+      });
+
+      document.getElementById('settingsForm').addEventListener('submit', saveSettingsForm);
+      document.getElementById('importFile').addEventListener('change', importBackup);
+      document.getElementById('newsSearch').addEventListener('input', renderNews);
+      const toggleTheme = () => {
         const cur = document.documentElement.getAttribute('data-theme');
         applyTheme(cur === 'dark' ? 'light' : 'dark');
-      });
-      document.getElementById('mobileMenuBtn').addEventListener('click', openMobileDrawer);
-      document.getElementById('drawerBackdrop').addEventListener('click', closeMobileDrawer);
+      };
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+      document.getElementById('topbarThemeBtn')?.addEventListener('click', toggleTheme);
       window.addEventListener('scroll', handleScroll, { passive: true });
       window.addEventListener('hashchange', () => navigateTo((location.hash || '#dashboard').replace('#', ''), false));
 
       const initialView = (location.hash || '#dashboard').replace('#', '');
-      navigateTo(initialView, false);
+      navigateTo(initialView, false, true);
       renderAll();
+      requestAnimationFrame(() => positionDockLens(true));
     });
   </script>
 </body>
 </html>
-```
