@@ -16,18 +16,12 @@
 :root{--bg:#0b1220;--card:#121d2e;--card2:#0e1828;--line:#26354b;--txt:#e7edf7;--mut:#9eacc1;--acc:#27c7a4;--pos:#3dd6a2;--neg:#ff7777;--warn:#f1dba6}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Vazirmatn",sans-serif;line-height:1.65;padding-bottom:env(safe-area-inset-bottom)}
-header{padding:calc(22px + env(safe-area-inset-top)) 16px 16px;background:linear-gradient(135deg,#14233a,#101827);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--line)}
 h1{font-size:24px;margin:3px 0}h2{font-size:17px;margin:0 0 4px}h3{font-size:15px;margin:0}
 p{color:var(--mut);margin:4px 0;font-size:13px}
 .eyebrow{font-size:10px;letter-spacing:1.4px;color:#62d5bd;direction:ltr;text-align:right}
 .pill{border-radius:99px;padding:4px 10px;font-size:11px;white-space:nowrap;display:inline-block}
 .muted{background:#273449;color:#c2cede}.positive{color:var(--pos)}.negative{color:var(--neg)}
 .pill.positive{background:#12372f}.pill.negative{background:#3d1f26}.pill.warn{background:#3a3220;color:var(--warn)}
-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;background:#0f1a2b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.navbtn{background:#1b2a41;color:var(--txt);border:1px solid #2b3d58;border-radius:10px;padding:7px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:46px}
-.navbtn b{font-size:9.5px;letter-spacing:.2px;direction:ltr}.navbtn small{font-size:10px;color:var(--mut)}
-.navbtn.primary{background:var(--acc);color:#06251f;border-color:var(--acc)}.navbtn.primary small{color:#0b3a31}.navbtn.active{outline:2px solid #62d5bd}
-.navbtn:disabled{opacity:.5}
 main{max-width:1000px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 main>*,.view>*,.panel,.stats>*,.signal,.order{min-width:0}
 body{overflow-x:hidden}
@@ -73,45 +67,59 @@ footer{text-align:center;color:#71839d;padding:18px 16px 26px;font-size:11px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{background:#223149;color:#d9e6f7;padding:3px 10px;border-radius:20px;font-size:11px}.chip.off{opacity:.55;text-decoration:line-through}
 @media(max-width:650px){
  .stats{grid-template-columns:repeat(2,1fr)}.signalgrid{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}
- nav{grid-template-columns:repeat(2,1fr);position:static}.navbtn{flex-direction:row;justify-content:space-between;padding:8px 10px}
- header{padding-top:calc(18px + env(safe-area-inset-top))}
 }
-/* ===== v6 Liquid Glass ===== */
-body{background:radial-gradient(1200px 600px at 85% -10%,#1b4a5a55,transparent 60%),radial-gradient(900px 500px at 0% 20%,#3a2a6a44,transparent 60%),#070d18;background-attachment:fixed}
-header{background:rgba(20,35,58,.45);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.08)}
-nav{background:rgba(12,22,38,.55);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.08)}
-.navbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .12s,background .15s}
-.navbtn:hover{background:rgba(255,255,255,.11)}.navbtn:active{transform:scale(.97)}
-.navbtn.primary{background:linear-gradient(135deg,#2ad1ae,#1c9d86);box-shadow:0 6px 20px #27c7a455}
-.panel,.order,.stats article,.info,.notice,.warnbox{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);border-radius:16px}
-.warnbox,.notice{background:rgba(241,219,166,.08)!important}
-table{background:transparent}
-.btn.primary{background:linear-gradient(135deg,#2ad1ae,#1c9d86)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(min-width:761px){nav{grid-template-columns:repeat(4,1fr)}}@media(min-width:1100px){nav{grid-template-columns:repeat(6,1fr)}}
+/* ===== ظاهر: شیشه روی شفق؛ رنگ فقط برای «خرید / فروش / صبر» ===== */
+:root{--bg:#111a38;--card:rgba(255,255,255,.07);--card2:rgba(8,14,36,.45);--line:rgba(255,255,255,.12);--txt:#eef2ff;--mut:#a6b1d6;--acc:#35d6b4;--pos:#35d6b4;--neg:#ff6f88;--warn:#ffd083}
+body{font-family:Vazirmatn,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;font-variant-numeric:tabular-nums;padding-bottom:calc(86px + env(safe-area-inset-bottom));background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 45% at 95% 0%,#2f6df066,transparent 70%),radial-gradient(70% 40% at 0% 35%,#8a4fe04d,transparent 70%),radial-gradient(90% 40% at 60% 100%,#12a39444,transparent 70%),#111a38}
+header{max-width:1000px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 18px 2px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:19px;font-weight:800;margin:0}
+.panel,.stats article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.signal{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}.signal.best{border-color:var(--acc);box-shadow:0 12px 40px #35d6b426}
+.order,.empty{border-radius:14px}
+.hero{border-radius:28px;padding:24px 20px 16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,208,131,.18),rgba(255,255,255,.05) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 50px rgba(0,0,0,.3)}
+.hero.buy{background:linear-gradient(160deg,rgba(53,214,180,.32),rgba(255,255,255,.05) 65%)}.hero.sell{background:linear-gradient(160deg,rgba(255,111,136,.3),rgba(255,255,255,.05) 65%)}
+.hero h2{font-size:32px;line-height:1.35;font-weight:900;margin:0 0 6px}.hero p{font-size:14px;color:#d3dbf7;margin:0 0 16px}
+.scanbtn{width:100%;padding:15px;font-size:17px;border-radius:16px;background:#eef2ff;color:#111a38;font-weight:800}
+.herofoot{display:flex;gap:14px;align-items:center;margin-top:10px;font-size:12px;color:var(--mut)}.herofoot span{margin-inline-start:auto}
+.link{background:none;border:0;color:var(--txt);font:inherit;text-decoration:underline;text-underline-offset:4px;padding:6px 0;cursor:pointer}
+.stale{color:var(--warn);font-size:12px;margin-top:6px}
+.account{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:2px 0}.account>div+div{border-inline-start:1px solid var(--line)}
+.account small{display:block;color:var(--mut);font-size:11px}.account b{font-size:22px;display:block;text-align:center}.account em{font-style:normal;font-size:10px;color:var(--mut)}
+.board .scale,.mrow summary{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:10px;align-items:center}
+.scale div{display:flex;direction:ltr;justify-content:space-between;font-size:10px;color:var(--mut)}
+.mrow{margin:0;border-top:1px solid var(--line)}.mrow summary{list-style:none;padding:11px 0;color:var(--txt)}.mrow summary::-webkit-details-marker{display:none}
+.mname b{display:block;font-size:14px;line-height:1.3}.mname small{display:block;font-size:11px;color:var(--mut);white-space:nowrap}.mname em{font-style:normal}
+.meter{position:relative;height:10px;border-radius:9px;background:rgba(0,0,0,.35);direction:ltr}
+.meter span,.meter i{position:absolute;top:0;bottom:0}.meter .dead{background:rgba(255,255,255,.13)}
+.meter .fill{background:var(--warn);opacity:.55;border-radius:9px}.meter.up .fill{background:var(--pos);opacity:1}.meter.down .fill{background:var(--neg);opacity:1}
+.meter i{width:4px;margin-left:-2px;top:-3px;bottom:-3px;background:#fff;border-radius:3px}
+.verdict{font-size:12px;font-weight:800;text-align:center;color:var(--warn)}.verdict.buy{color:var(--pos)}.verdict.sell{color:var(--neg)}
+.why{font-size:12px;color:#c9d2f2;padding:0 0 12px;overflow-wrap:anywhere}
+.ladder{display:grid;gap:5px;margin:10px 0}.rung{display:flex;justify-content:space-between;align-items:center;gap:10px;font:inherit;color:var(--txt);border:0;border-radius:12px;padding:9px 14px;cursor:copy;background:rgba(53,214,180,.13)}
+.rung b{font-size:17px}.rung.en{background:rgba(255,255,255,.16)}.rung.sl{background:rgba(255,111,136,.18)}
+.btn.primary,.primary{background:var(--acc);color:#062b25}.btn.secondary,.secondary{background:rgba(255,255,255,.1);color:var(--txt)}
+.formgrid input,.formgrid select,.formgrid textarea{background:#0d1531;border-color:var(--line);font-size:16px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:rgba(13,21,49,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:4px 6px calc(6px + env(safe-area-inset-bottom));max-width:640px;margin:auto}
+.tab{background:none;border:0;color:var(--mut);font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;cursor:pointer;padding:0}
+.tab span{font-size:20px;line-height:1.2}.tab b{font-weight:400}.tab.active{color:var(--acc)}
+.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 8px 8px;padding:12px;background:rgba(22,31,66,.96);border:1px solid var(--line);border-radius:22px;max-width:624px;margin-inline:auto}.sheet[hidden]{display:none}
+.sheet .navbtn{background:rgba(255,255,255,.08);border:0;border-radius:14px;color:var(--txt);font:inherit;padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-height:62px;justify-content:center}
+.sheet .navbtn b{font-size:12px}.sheet .navbtn small{font-size:8px;color:var(--mut);direction:ltr}.sheet .navbtn.primary{background:var(--acc);color:#062b25}.sheet .navbtn.primary small{color:#0b4a3f}
+button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.toast{bottom:calc(90px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Variable-font-face.css" media="print" onload="this.media='all'">
 <title>AI Trading Analyst v6</title>
 </head>
 <body>
 <header>
-  <div><div class="eyebrow">PERSONAL MARKET INTELLIGENCE · V6</div><h1>AI Trading Analyst</h1>
-  <p>تحلیل ترکیبی تکنیکال، خبر، تقویم اقتصادی و مدیریت ریسک — ثبت سفارش دستی در LBank</p></div>
+  <h1>تحلیل‌گر من</h1>
   <span id="net" class="pill muted">آماده</span>
 </header>
-<nav id="nav" aria-label="منوی اصلی">
-  <button class="navbtn primary" data-act="scan" data-scope="all"><b>SCAN ALL MARKETS</b><small>اسکن همه بازارها</small></button>
-  <button class="navbtn" data-act="scan" data-scope="crypto"><b>SCAN CRYPTO</b><small>اسکن رمزارزها</small></button>
-  <button class="navbtn" data-act="scan" data-scope="commodities"><b>SCAN COMMODITIES</b><small>اسکن کالاها</small></button>
-  <button class="navbtn" data-act="news"><b>SCAN NEWS</b><small>دریافت و تحلیل خبر</small></button>
-  <button class="navbtn" data-act="calendar"><b>ECONOMIC CALENDAR</b><small>تقویم اقتصادی</small></button>
-  <button class="navbtn" data-act="view" data-view="positions"><b>OPEN POSITIONS</b><small>معاملات باز</small></button>
-  <button class="navbtn" data-act="view" data-view="tracker"><b>ORDER TRACKER</b><small>دفتر سفارش‌ها</small></button>
-  <button class="navbtn" data-act="view" data-view="history"><b>TRADE HISTORY</b><small>تاریخچه و گزارش</small></button>
-  <button class="navbtn" data-act="view" data-view="doctor"><b>DATA DOCTOR</b><small>تست اتصال منابع</small></button>
-  <button class="navbtn" data-act="view" data-view="risk"><b>RISK MANAGEMENT</b><small>مدیریت ریسک</small></button>
-  <button class="navbtn" data-act="view" data-view="settings"><b>SETTINGS</b><small>تنظیمات</small></button>
-</nav>
 <main>
   <div id="toast" class="toast" hidden></div>
   <section id="v-dashboard" class="view"></section>
@@ -125,6 +133,26 @@ table{background:transparent}
   <section id="v-risk" class="view" hidden></section>
   <section id="v-settings" class="view" hidden></section>
 </main>
+<nav id="nav" aria-label="منوی اصلی">
+  <div id="more" class="sheet" hidden>
+    <button class="navbtn primary" data-act="scan" data-scope="all"><b>اسکن همه</b><small>SCAN ALL MARKETS</small></button>
+    <button class="navbtn" data-act="scan" data-scope="crypto"><b>اسکن رمزارز</b><small>SCAN CRYPTO</small></button>
+    <button class="navbtn" data-act="scan" data-scope="commodities"><b>اسکن کالا</b><small>SCAN COMMODITIES</small></button>
+    <button class="navbtn" data-act="calendar"><b>تقویم اقتصادی</b><small>ECONOMIC CALENDAR</small></button>
+    <button class="navbtn" data-act="view" data-view="positions"><b>معاملات باز</b><small>OPEN POSITIONS</small></button>
+    <button class="navbtn" data-act="view" data-view="history"><b>تاریخچه و گزارش</b><small>TRADE HISTORY</small></button>
+    <button class="navbtn" data-act="view" data-view="risk"><b>مدیریت ریسک</b><small>RISK MANAGEMENT</small></button>
+    <button class="navbtn" data-act="view" data-view="doctor"><b>تست منابع</b><small>DATA DOCTOR</small></button>
+    <button class="navbtn" data-act="view" data-view="settings"><b>تنظیمات</b><small>SETTINGS</small></button>
+  </div>
+  <div class="tabs">
+    <button class="tab" data-act="view" data-view="dashboard"><span>⌂</span>خانه</button>
+    <button class="tab" data-act="view" data-view="signals"><span>◎</span>سیگنال</button>
+    <button class="navbtn tab" data-act="view" data-view="tracker"><span>▤</span><b>سفارش‌ها</b></button>
+    <button class="navbtn tab" data-act="news"><span>✦</span><b>خبرها</b></button>
+    <button class="tab" id="moreBtn" data-act="more" aria-expanded="false" aria-controls="more"><span>⋯</span>بیشتر</button>
+  </div>
+</nav>
 <footer>این برنامه فقط تحلیل و پیشنهاد می‌دهد؛ هیچ سفارشی به LBank ارسال نمی‌کند و هیچ کلید API نگه نمی‌دارد. سود تضمین‌شده نیست و ممکن است ضرر کنی.</footer>
 <script>
 /* util.js — ابزارهای عمومی (بدون وابستگی به DOM؛ قابل اجرا در مرورگر و Node) */
@@ -1438,9 +1466,9 @@ table{background:transparent}
     const f = fetchImpl || ((...a) => fetch(...a));
     const status = {};
     const mark = (name, ok, err) => { status[name] = { ok, at: now(), error: ok ? null : String((err && err.message) || err) }; };
-    async function req(url, kind = "json") {
+    async function req(url, kind = "json", ms = timeoutMs) {
       const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
+      const timer = ctl ? setTimeout(() => ctl.abort(), ms) : null;
       try {
         const r = await f(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined });
         if (!r.ok) throw new Error("HTTP " + r.status);
@@ -1460,7 +1488,7 @@ table{background:transparent}
 
     async function oneCandles(asset, src, tf, limit) {
       const ad = D.ADAPTERS[src.k];
-      const raw = ad.kParse(await req(ad.kUrl(src.sym, tf, limit + 1)));
+      const raw = ad.kParse(await req(ad.kUrl(src.sym, tf, limit + 1), "json", timeoutMs + 6000));
       const candles = D.cleanCandles(raw, tfMs(tf), now());
       if (candles.length < 60) throw new Error("کندل معتبر ناکافی (" + candles.length + ")");
       const q = D.candleQuality(candles.slice(-300), tfMs(tf), now());
@@ -1469,7 +1497,11 @@ table{background:transparent}
       return { candles, source: ad.name + (src.note ? " — " + src.note : ""), sourceKey: src.k, fetchedAt: now(), lastT: candles.at(-1).t, quality: q };
     }
     /** منبع اول فوراً؛ اگر تا hedgeMs جواب نداد (یا خطا داد) منبع بعدی هم‌زمان شروع می‌شود؛ اولین نتیجه‌ی معتبر برنده است */
-    async function getCandles(asset, tf, limit = 300, hedgeMs = 2500) {
+    // حداکثر ۶ دریافت کندل هم‌زمان: روی موبایل/VPN ده‌ها درخواست هم‌زمان یکدیگر را به timeout می‌کشانند
+    let active = 0; const queue = [];
+    const slot = async (fn) => { if (active >= 6) await new Promise((r) => queue.push(r)); else active++; try { return await fn(); } finally { const next = queue.shift(); if (next) next(); else active--; } };
+    const getCandles = (asset, tf, limit, hedgeMs) => slot(() => hedged(asset, tf, limit, hedgeMs));
+    async function hedged(asset, tf, limit = 300, hedgeMs = 3500) {
       const srcs = (asset.sources || []).filter((x) => D.ADAPTERS[x.k]), errs = [];
       if (!srcs.length) throw new Error("منبعی تعریف نشده");
       return new Promise((resolve, reject) => {
@@ -1696,8 +1728,9 @@ table{background:transparent}
   }
 
   // ------------------------------------------------------------------ ناوبری
+  const sheet = (open) => { const m = $("more"); if (!m) return; m.hidden = !open; $("moreBtn").setAttribute("aria-expanded", String(open)); };
   function show(view) {
-    state.view = view;
+    state.view = view; sheet(false);
     document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== "v-" + view));
     document.querySelectorAll(".navbtn").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
     renderView(view); window.scrollTo(0, 0);
@@ -1707,40 +1740,56 @@ table{background:transparent}
 
   // ------------------------------------------------------------------ داشبورد
   const portfolio = () => S.portfolioFromOrders(state.orders);
+  const REGIME = { TREND: "روندی", RANGE: "رنج", MIXED: "بینابین" };
+  const SHORT = (s) => String(s).replace("/USDT", "").replace("/USD", "").replace(/\s*\(.*\)/, "");
+  /** سنج امتیاز −۱۰۰…+۱۰۰ با «ناحیه‌ی بی‌عملی»؛ نشان می‌دهد چرا ورود داریم یا نداریم */
+  function meter(score, min) {
+    const x = (v) => ((Math.max(-100, Math.min(100, v)) + 100) / 2).toFixed(1);
+    const cls = score >= min ? "up" : score <= -min ? "down" : "mid";
+    return `<div class="meter ${cls}" role="img" aria-label="امتیاز تکنیکال ${score.toFixed(0)} از ۱۰۰"><span class="dead" style="left:${x(-min)}%;width:${(x(min) - x(-min)).toFixed(1)}%"></span><span class="fill" style="left:${x(Math.min(0, score))}%;width:${(Math.abs(Math.max(-100, Math.min(100, score))) / 2).toFixed(1)}%"></span><i style="left:${x(score)}%"></i></div>`;
+  }
+  function marketRow(s) {
+    const st = state.settings, px = state.prices[s.asset], live = s.status === "ACTIONABLE" || s.status === "QUEUED";
+    const score = live ? s.scores.tech * (s.side === "Long" ? 1 : -1) : s.techScore;
+    const word = live ? (s.side === "Long" ? "خرید" : "فروش") : "صبر";
+    const ch = px && Number.isFinite(px.change24h) ? px.change24h : null;
+    const why = live ? [s.explanation] : s.blockers;
+    return `<details class="mrow"><summary>
+      <span class="mname"><b>${esc(SHORT(s.symbol))}</b><small class="ltr">${px ? fmt(px.last) : "—"}${ch !== null ? ` <em class="${clsOf(ch)}">${ch > 0 ? "+" : ""}${ch.toFixed(1)}%</em>` : ""}</small></span>
+      ${Number.isFinite(score) ? meter(score, st.minTechScore) : "<span></span>"}
+      <span class="verdict ${live ? (s.side === "Long" ? "buy" : "sell") : "wait"}">${word}</span></summary>
+      <div class="why">${Number.isFinite(score) ? `امتیاز تکنیکال <b class="ltr">${score.toFixed(0)}</b> • ` : ""}${why.map(esc).join(" • ")}</div></details>`;
+  }
+  function board(list) {
+    return `<div class="board"><div class="scale"><span></span><div><span>فروش</span><span>بی‌عملی</span><span>خرید</span></div><span></span></div>${list.map(marketRow).join("")}</div>`;
+  }
   function renderDashboard() {
     const st = state.settings, pf = portfolio(), now = Date.now();
-    const maxOpen = st.balance * (st.maxOpenRiskPct / 100), free = Math.max(0, maxOpen - pf.openRisk);
+    const maxOpen = st.balance * (st.maxOpenRiskPct / 100), free = Math.max(0, maxOpen - pf.openRisk), perTrade = (st.balance * st.riskPct) / 100;
     const sigs = state.signals.filter((s) => (s.status === "ACTIONABLE" || s.status === "QUEUED") && S.signalIsActive(s, now, st));
     const best = sigs.find((s) => s.status === "ACTIONABLE") || null;
-    const proposed = state.orders.filter((o) => o.status === "proposed").length;
-    const bias = state.signals.filter((s) => s.cls === "crypto" && s.status !== "NO_DATA" && s.bias != null);
-    const up = bias.filter((s) => s.bias > 0).length, dn = bias.filter((s) => s.bias < 0).length;
-    const mkt = !bias.length ? "اسکن اجرا نشده" : up > dn ? `رمزارزها: گرایش صعودی (${up} از ${bias.length})` : dn > up ? `رمزارزها: گرایش نزولی (${dn} از ${bias.length})` : "رمزارزها: مختلط/بدون جهت";
-    const nws = state.news ? (now - state.news.fetchedAt > st.macroMaxAgeHours * 3600000 ? `کهنه (${ago(state.news.fetchedAt)})` : `${state.news.items.filter((x) => !x.old && !x.noDate).length} خبر تازه • ${ago(state.news.fetchedAt)}`) : "دریافت نشده";
-    const evs = state.calendar && Array.isArray(state.calendar.events) ? M.calendarWindow(state.calendar.events.map((e) => ({ ...e, remainingMs: e.ts - now })), 72, now).filter((e) => e.importance >= 3).slice(0, 4) : [];
-    const stat = Object.entries(client.status);
+    const seen = state.signals.filter((s) => s.status === "WAIT" || sigs.includes(s)), nod = state.signals.filter((s) => s.status === "NO_DATA" && D.assetById(s.asset));
+    const stale = state.lastScanAt && now - state.lastScanAt > 30 * 60000;
+    const tone = best ? (best.side === "Long" ? "buy" : "sell") : "wait";
+    const head = !state.lastScanAt ? "اول بازار را اسکن کن" : best ? `${best.side === "Long" ? "فرصت خرید" : "فرصت فروش"} در ${SHORT(best.symbol)}` : "الان وارد نشو";
+    const sub = !state.lastScanAt ? "قیمت، روند، خبر و تقویم بررسی می‌شود و فقط وقتی همه هم‌جهت باشند پیشنهاد ورود می‌گیری."
+      : best ? "جزئیات ورود، حد ضرر و حجم در کارت زیر است. قبل از ثبت، قیمت را در LBank تطبیق بده."
+      : seen.length ? `${seen.length} بازار بررسی شد و هیچ‌کدام همه‌ی شرط‌ها را نداشت.${nod.length ? ` ${nod.length} بازار داده نداشت.` : ""}` : "هیچ بازاری داده‌ی معتبر نداشت. «تست منابع» را از «بیشتر» اجرا کن.";
+    const evs = state.calendar && Array.isArray(state.calendar.events) ? M.calendarWindow(state.calendar.events.map((e) => ({ ...e, remainingMs: e.ts - now })), 72, now).filter((e) => e.importance >= 3).slice(0, 3) : [];
     $("v-dashboard").innerHTML = `
-    ${state.alerts.length ? `<div class="panel"><div class="sectionhead"><h2>هشدارهای داخل برنامه</h2><button class="btn secondary sm" data-act="clearAlerts">پاک‌کردن</button></div><div class="alerts">${state.alerts.slice(0, 6).map((a) => `<div class="alert"><b>${timeFa(a.at)}</b> — ${esc(a.text)}</div>`).join("")}</div></div>` : ""}
-    <div class="stats">
-      <article><small>موجودی (قابل ویرایش)</small><strong>${fmt(st.balance, 2)}</strong> <em>${esc(st.currency)}</em></article>
-      <article><small>ریسک آزاد</small><strong>${free.toFixed(3)}</strong> <em>از ${maxOpen.toFixed(2)}</em></article>
-      <article><small>ریسک معاملات باز</small><strong>${pf.openRisk.toFixed(3)}</strong> <em>${pf.openCount} مورد</em></article>
-      <article><small>سیگنال‌های فعال</small><strong>${sigs.length}</strong></article>
-      <article><small>سفارش‌های پیشنهادی</small><strong>${proposed}</strong></article>
-      <article><small>وضعیت کلی بازار</small><strong style="font-size:13px;direction:rtl">${esc(mkt)}</strong></article>
-      <article><small>وضعیت اخبار</small><strong style="font-size:13px;direction:rtl">${esc(nws)}</strong></article>
-      <article><small>آخرین اسکن</small><strong style="font-size:13px;direction:rtl">${state.lastScanAt ? timeFa(state.lastScanAt) : "—"}</strong></article>
+    <div class="hero ${tone}">
+      <h2>${esc(head)}</h2><p>${esc(sub)}</p>
+      <button class="btn scanbtn" data-act="scan" data-scope="all">${state.lastScanAt ? "اسکن دوباره" : "اسکن بازار"}</button>
+      <div class="herofoot"><button class="link" data-act="scan" data-scope="crypto">فقط رمزارزها</button><button class="link" data-act="scan" data-scope="commodities">فقط کالاها</button><span>${state.lastScanAt ? "آخرین اسکن " + ago(state.lastScanAt) : ""}</span></div>
+      ${stale ? '<div class="stale">نتیجه‌ها قدیمی‌اند؛ دوباره اسکن کن.</div>' : ""}
     </div>
-    <div class="panel"><div class="sectionhead"><h2>بهترین فرصت معاملاتی</h2><button class="btn secondary sm" data-act="view" data-view="signals">همه نتایج اسکن</button></div>
-      ${best ? signalCard(best, true) : `<div class="empty">${state.lastScanAt ? "فعلاً فرصت معتبر و اجرایی وجود ندارد؛ WAIT تصمیم صحیح است. دلیل هر دارایی در «همه نتایج اسکن» آمده است." : "هنوز اسکنی اجرا نشده. «SCAN ALL MARKETS» را بزن."}</div>`}</div>
-    <div class="panel"><h2>ویرایش سریع حساب و ریسک</h2>
-      <div class="formgrid"><label>موجودی (USDT)<input id="qBal" type="number" step="any" value="${st.balance}"></label><label>ریسک هر معامله ٪<input id="qRisk" type="number" step="any" value="${st.riskPct}"></label><label>سقف ریسک هر معامله ٪<input id="qMax" type="number" step="any" value="${st.maxRiskPct}"></label><label>سقف ریسک باز ٪<input id="qOpen" type="number" step="any" value="${st.maxOpenRiskPct}"></label><button class="btn primary" data-act="quickSave">ذخیره</button></div></div>
-    <div class="panel"><h2>رویدادهای مهم اقتصادی پیش‌رو (۷۲ ساعت)</h2>
-      ${evs.length ? `<div class="orders">${evs.map((e) => `<div class="order"><b>${esc(e.title)}</b> <span class="pill ${e.importance >= 4 ? "negative" : "warn"}">${e.importanceLabel}</span> — ${esc(e.country)}<br>${e.tehran} به وقت تهران • ${U.humanDuration(e.ts - now)} دیگر</div>`).join("")}</div>` : `<div class="empty">${state.calendar ? "رویداد مهمی در ۷۲ ساعت آینده نیست." : "تقویم هنوز دریافت نشده است."}</div>`}</div>
-    <div class="panel"><h2>بازارهای تحت پوشش</h2><div class="chips">${D.ASSETS.map((a) => `<span class="chip">${esc(a.name)}</span>`).join("")}${D.NODATA_ASSETS.map((a) => `<span class="chip off" title="${esc(a.reason)}">${esc(a.name)}</span>`).join("")}</div>
-      <p>خط‌خورده‌ها «فاقد داده اجرایی» هستند: برای آن‌ها سیگنال صادر نمی‌شود.</p></div>
-    <div class="panel"><h2>وضعیت اتصال منابع داده</h2>${stat.length ? `<div class="tablewrap"><table><thead><tr><th>منبع</th><th>وضعیت</th><th>زمان</th><th>خطا</th></tr></thead><tbody>${stat.map(([k, v]) => `<tr><td>${esc(k)}</td><td><span class="pill ${v.ok ? "positive" : "negative"}">${v.ok ? "متصل" : "خطا"}</span></td><td>${timeFa(v.at)}</td><td>${esc((v.error || "").slice(0, 80))}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">هنوز اتصالی آزمایش نشده است.</div>'}
-      <p>ذخیره‌سازی: ${esc(DB.backend)} • آخرین دریافت داده: ${state.lastScanAt ? timeFa(state.lastScanAt) : "—"}</p></div>`;
+    <div class="account"><div><small>موجودی</small><b class="ltr">${fmt(st.balance, 2)}</b><em>${esc(st.currency)}</em></div><div><small>ضرر مجاز هر معامله</small><b class="ltr">${perTrade.toFixed(2)}</b><em>${esc(st.currency)}</em></div><div><small>ریسک آزاد</small><b class="ltr">${free.toFixed(2)}</b><em>از ${maxOpen.toFixed(2)}</em></div></div>
+    ${best ? signalCard(best, true) : ""}
+    ${seen.length ? `<div class="panel"><div class="sectionhead"><h2>وضعیت بازارها</h2><button class="btn secondary sm" data-act="view" data-view="signals">جزئیات اسکن</button></div>${board(seen)}${nod.length ? `<p>بدون داده: ${esc(nod.map((s) => SHORT(s.symbol)).join("، "))}</p>` : ""}</div>` : ""}
+    ${evs.length ? `<div class="panel"><h2>رویدادهای مهم پیش‌رو</h2><div class="orders">${evs.map((e) => `<div class="order"><b>${esc(e.title)}</b> <span class="pill ${e.importance >= 4 ? "negative" : "warn"}">${e.importanceLabel}</span><br>${esc(e.country)} • ${e.tehran} به وقت تهران • ${U.humanDuration(e.ts - now)} دیگر</div>`).join("")}</div></div>` : ""}
+    ${state.alerts.length ? `<div class="panel"><details><summary>هشدارها (${state.alerts.length})</summary><div class="alerts">${state.alerts.slice(0, 6).map((a) => `<div class="alert"><b>${timeFa(a.at)}</b> — ${esc(a.text)}</div>`).join("")}</div><button class="btn secondary sm" data-act="clearAlerts">پاک‌کردن</button></details></div>` : ""}
+    <div class="panel"><details><summary>تغییر موجودی و ریسک</summary>
+      <div class="formgrid"><label>موجودی (USDT)<input id="qBal" type="number" step="any" value="${st.balance}"></label><label>ریسک هر معامله ٪<input id="qRisk" type="number" step="any" value="${st.riskPct}"></label><label>سقف ریسک هر معامله ٪<input id="qMax" type="number" step="any" value="${st.maxRiskPct}"></label><label>سقف ریسک باز ٪<input id="qOpen" type="number" step="any" value="${st.maxOpenRiskPct}"></label><button class="btn primary" data-act="quickSave">ذخیره</button></div></details></div>`;
   }
 
   // ------------------------------------------------------------------ کارت سیگنال
@@ -1750,6 +1799,7 @@ table{background:transparent}
     return `<article class="signal ${best ? "best" : ""}">
       <div class="orderhead"><h3>${esc(s.symbol)} • ${esc(s.market)} • ${esc(s.side)}</h3><span class="pill ${s.status === "QUEUED" ? "warn" : "positive"}">${s.status === "QUEUED" ? "در صف (سقف ریسک/تعداد)" : "اجرایی"}${s.rank ? " • رتبه " + s.rank : ""}</span></div>
       <div class="decision ${cls}">${esc(s.action)} <small style="font-size:12px;color:#aab8ca">${esc(S.ACTION_FA[s.action] || "")}</small></div>
+      <div class="ladder">${[["حد سود ۲", s.tp[1], "tp"], ["حد سود ۱", s.tp[0], "tp"], ["ورود", s.entry, "en"], ["حد ضرر", s.sl, "sl"]].filter((r) => r[1]).sort((a, b) => b[1] - a[1]).map(([l, v, c]) => `<button class="rung ${c}" data-act="copy" data-v="${v}"><span>${l}</span><b class="ltr">${fmt(v)}</b></button>`).join("")}</div>
       <p>${esc(s.explanation)}</p>
       <div class="kv">
         <span>نوع سفارش</span><b>${esc(s.orderType)}</b>
@@ -1772,7 +1822,7 @@ table{background:transparent}
       <div class="reason"><b>اثر اخبار:</b><ul>${s.newsEffect.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>
       <div class="reason"><b>اثر تقویم اقتصادی:</b><ul>${s.calendarEffect.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>
       <div class="reason"><b>شرط ابطال:</b> ${esc(s.invalidation)}</div>
-      ${s.meta && s.meta.regime ? `<div class="reason">رژیم بازار: ۱ساعته ${esc(s.meta.regime.h1)} (ADX ${s.meta.regime.adx1h != null ? s.meta.regime.adx1h.toFixed(0) : "—"}) • ۴ساعته ${esc(s.meta.regime.h4)} (ADX ${s.meta.regime.adx4h != null ? s.meta.regime.adx4h.toFixed(0) : "—"})${s.meta.edge && s.meta.edge.n ? ` • بک‌تست ${esc(s.symbol)}: ${s.meta.edge.n} معامله، امید ریاضی ${s.meta.edge.expectancy.toFixed(2)}R، PF ${Number.isFinite(s.meta.edge.profitFactor) ? s.meta.edge.profitFactor.toFixed(2) : "∞"}` : ""}${s.priceInfo && s.priceInfo.nSources ? ` • قیمت از ${s.priceInfo.nSources} منبع (پراکندگی ${s.priceInfo.spreadPct.toFixed(2)}٪)` : ""}</div>` : ""}
+      ${s.meta && s.meta.regime ? `<div class="reason">رژیم بازار: ۱ساعته ${REGIME[s.meta.regime.h1] || "نامشخص"} (ADX ${s.meta.regime.adx1h != null ? s.meta.regime.adx1h.toFixed(0) : "—"}) • ۴ساعته ${REGIME[s.meta.regime.h4] || "نامشخص"} (ADX ${s.meta.regime.adx4h != null ? s.meta.regime.adx4h.toFixed(0) : "—"})${s.meta.edge && s.meta.edge.n ? ` • بک‌تست ${esc(s.symbol)}: ${s.meta.edge.n} معامله، امید ریاضی ${s.meta.edge.expectancy.toFixed(2)}R، PF ${Number.isFinite(s.meta.edge.profitFactor) ? s.meta.edge.profitFactor.toFixed(2) : "∞"}` : ""}${s.priceInfo && s.priceInfo.nSources ? ` • قیمت از ${s.priceInfo.nSources} منبع (پراکندگی ${s.priceInfo.spreadPct.toFixed(2)}٪)` : ""}</div>` : ""}
       ${s.scores.qualityNotes && s.scores.qualityNotes.length ? `<details><summary>جزئیات کیفیت داده</summary><div class="reason">${s.scores.qualityNotes.map(esc).join("؛ ")}</div></details>` : ""}
       <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px">
         <button class="btn primary sm" data-act="place" data-id="${esc(s.id)}">در LBank ثبت کردم</button>
@@ -1792,7 +1842,7 @@ table{background:transparent}
     ${live.length ? `<div class="signalgrid">${live.map((s, i) => signalCard(s, i === 0 && s.status === "ACTIONABLE")).join("")}</div>` : '<div class="empty">هیچ دستور اجرایی فعالی وجود ندارد. تا زمانی که شرایط معتبر نشود، ورود نکن.</div>'}
     ${stale.length ? `<div class="notice" style="margin-top:8px">${stale.length} سیگنال منقضی یا مبتنی بر داده قدیمی از نمایش فعال حذف شد؛ اسکن جدید بزن.</div>` : ""}
     <div class="subhead"><h3>بدون دستور (WAIT) — با دلیل</h3></div>
-    <div class="tablewrap"><table><thead><tr><th>دارایی</th><th>امتیاز تکنیکال</th><th>دلیل عدم ورود</th></tr></thead><tbody>${waits.map((s) => `<tr><td>${esc(s.symbol)}</td><td class="ltr">${s.techScore != null ? s.techScore.toFixed(0) : "—"}</td><td style="white-space:normal">${esc(s.blockers.join(" • "))}</td></tr>`).join("") || '<tr><td colspan="3">—</td></tr>'}</tbody></table></div>
+    ${waits.length ? board(waits) : '<div class="empty">—</div>'}
     <div class="subhead"><h3>فاقد داده اجرایی</h3></div>
     <div class="tablewrap"><table><tbody>${nod.map((s) => `<tr><td>${esc(s.symbol)}</td><td style="white-space:normal">${esc(s.blockers.join(" • "))}</td></tr>`).join("")}${D.NODATA_ASSETS.map((a) => `<tr><td>${esc(a.name)}</td><td style="white-space:normal">${esc(a.reason)}</td></tr>`).join("")}</tbody></table></div></div>`;
   }
@@ -1824,6 +1874,8 @@ table{background:transparent}
     const [p, ...cs] = await Promise.allSettled([client.getPrice(asset), ...tfs.map((tf) => client.getCandles(asset, tf, 300))]);
     if (p.status !== "fulfilled") return { asset, error: p.reason.message };
     const analyses = {}, errs = [];
+    // اگر بعضی تایم‌فریم‌ها رسیدند (شبکه زنده است) ناموفق‌ها یک بار دیگر امتحان می‌شوند
+    if (cs.some((r) => r.status === "fulfilled") || asset.cls === "crypto") for (let i = 0; i < tfs.length; i++) if (cs[i].status !== "fulfilled") { [cs[i]] = await Promise.allSettled([client.getCandles(asset, tfs[i], 300)]); }
     tfs.forEach((tf, i) => { const r = cs[i]; if (r.status === "fulfilled") analyses[tf] = TA.technical.analyzeTF(r.value.candles, tf); else { analyses[tf] = { ok: false }; errs.push(tf + ": " + r.reason.message); } });
     let lbank = { verified: false };
     if (asset.lbank) { try { const l = await withDeadline(client.getLbankPrice(asset), 6000, "LBank timeout"); lbank = { verified: true, deviationPct: (Math.abs(p.value.last - l.last) / l.last) * 100, price: l.last }; } catch (e) { /* تأیید نشد */ } }
@@ -1835,6 +1887,7 @@ table{background:transparent}
     if (f.error) return noData(asset, now, f.error);
     state.prices[asset.id] = { last: f.price.last, ts: f.price.ts, source: f.price.source, change24h: f.price.change24h, nSources: f.price.nSources, spreadPct: f.price.spreadPct };
     const ev = S.evaluateAsset({ asset, analyses: f.analyses, price: f.price, news: state.news, calendar: state.calendar, settings: state.settings, portfolio: portfolio(), now, lbank: f.lbank, btc, edge: (state.edge || {})[asset.id] });
+    if (f.errs.length && ev.status === "NO_DATA") ev.blockers.push("علت: " + f.errs.join(" ; ").slice(0, 220));
     if (f.errs.length && ev.status !== "NO_DATA") ev.warnings.push("برخی تایم‌فریم‌ها دریافت نشد: " + f.errs.join(" ; ").slice(0, 200));
     ev.change24h = f.price.change24h; ev.lbank = f.lbank; ev.priceInfo = { nSources: f.price.nSources, spreadPct: f.price.spreadPct, quotes: f.price.quotes, outliers: f.price.outliers };
     return ev;
@@ -1843,7 +1896,7 @@ table{background:transparent}
 
   async function scan(scope) {
     if (state.scanning) return; state.scanning = true;
-    document.querySelectorAll(".navbtn").forEach((b) => (b.disabled = true)); $("net").textContent = "در حال اسکن…"; $("net").className = "pill muted";
+    document.querySelectorAll('[data-act="scan"]').forEach((b) => (b.disabled = true)); $("net").textContent = "در حال اسکن…"; $("net").className = "pill muted";
     try {
       const now = Date.now(), assets = D.ASSETS.filter((a) => scope === "all" || a.group === scope);
       toast("در حال دریافت خبر، تقویم و کندل‌ها…");
@@ -1852,7 +1905,7 @@ table{background:transparent}
       macro.push(withDeadline(refreshCalendar(scope === "all"), 12000, "مهلت تقویم").catch(() => false));
       let done = 0; const tick = () => { done++; $("net").textContent = `اسکن… ${done}/${assets.length + 1}`; };
       const macroP = Promise.all(macro).then(tick);
-      const fetched = await Promise.all(assets.map((a) => withDeadline(fetchAsset(a), 40000, "مهلت دریافت داده تمام شد").catch((e) => ({ asset: a, error: e.message })).then((r) => { tick(); return r; })));
+      const fetched = await Promise.all(assets.map((a) => withDeadline(fetchAsset(a), 90000, "مهلت دریافت داده تمام شد").catch((e) => ({ asset: a, error: e.message })).then((r) => { tick(); return r; })));
       await macroP;
       const btcF = fetched.find((f) => f.asset.id === "BTC" && !f.error), btcA = btcF && btcF.analyses["4h"];
       const btc = btcA && btcA.ok ? { ok: true, score4h: btcA.score } : null;
@@ -1872,7 +1925,7 @@ table{background:transparent}
       show("signals");
       edgeInBackground(assets);
     } catch (e) { toast("خطا در اسکن: " + e.message, true); }
-    finally { state.scanning = false; document.querySelectorAll(".navbtn").forEach((b) => (b.disabled = false)); }
+    finally { state.scanning = false; document.querySelectorAll('[data-act="scan"]').forEach((b) => (b.disabled = false)); }
   }
   /** بک‌تست هر دارایی روی کندل واقعی (۲۴ساعت کش)؛ در پس‌زمینه و یکی‌یکی. نتیجه در اسکن بعدی اعمال می‌شود. */
   async function edgeInBackground(assets) {
@@ -2090,7 +2143,9 @@ table{background:transparent}
     document.addEventListener("click", async (ev) => {
       const el = ev.target.closest("[data-act]"); if (!el) return; const d = el.dataset;
       try {
+        if (d.act !== "more") sheet(false);
         switch (d.act) {
+          case "more": return sheet($("more").hidden);
           case "scan": return scan(d.scope);
           case "view": return show(d.view);
           case "news": show("news"); toast("در حال دریافت خبرها…"); await refreshNews().catch(() => false); return renderNews();
