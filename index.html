@@ -641,7 +641,7 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
     const leverage = market === "futures" ? Math.max(1, settings.leverage || 1) : 1;
     const riskAmount = balance * (riskPct / 100);
     const cost = R.costPerUnit({ entry, market, orderType, settings });
-    const lossPerUnit = dist + cost;
+    const lossPerUnit = dist + cost * Math.max(1, sl / entry); // هزینه‌ی خروج روی قیمت حد ضرر (در Short کمی بیشتر)
     let qty = riskAmount / lossPerUnit, capped = false;
     const maxNotional = balance * leverage * 0.98; // ۲٪ حاشیه برای کارمزد
     if (qty * entry > maxNotional) { qty = maxNotional / entry; capped = true; }
