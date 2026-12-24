@@ -945,6 +945,14 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
   const fmt = (n) => U().fmt(n);
 
   // ---------------------------------------------------------------- برنامه ورود/حد ضرر/اهداف
+  /** بازار اصلیِ طلا/نقره/نفت تعطیل است؟ (آخر هفته و دو تعطیلی ثابت؛ ساعت‌ها تقریبی و به UTC). تعطیلی‌های دیگر پوشش داده نمی‌شوند. */
+  S.commodityClosed = (now) => {
+    const d = new Date(now), day = d.getUTCDay(), h = d.getUTCHours(), md = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+    if (md === 1225 || md === 101 || ((md === 1224 || md === 1231) && h >= 19)) return "تعطیلات کریسمس/سال نو";
+    if (day === 6 || (day === 5 && h >= 21) || (day === 0 && h < 23)) return "آخر هفته";
+    return null;
+  };
+
   S.planEntry = ({ side, price, a1h, a4h, mtf, settings, market, preferLimit }) => {
     const s = side === "long" ? 1 : -1, atr = a1h.atr, px = price, st = a1h.structure;
     const fail = (r) => ({ ok: false, blockReason: r });
@@ -1050,6 +1058,7 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
     if (!mtf.confirm4h) out.blockers.push("تایم‌فریم ۴ساعته جهت را تأیید نمی‌کند");
     if (mtf.dailyConflict) out.blockers.push("روند روزانه به‌شدت مخالف جهت معامله است");
     if (mtf.catsAgree < 3) out.blockers.push(`فقط ${mtf.catsAgree} دسته‌ی مستقل (روند/ساختار/مومنتوم/ایچیموکو) هم‌جهت است؛ حداقل ۳ لازم است`);
+    if (asset.proxy) { const closed = S.commodityClosed(now); if (closed) out.blockers.push(`بازار اصلی ${asset.name} تعطیل است (${closed})؛ قیمت قرارداد صرافی در این ساعت‌ها قابل اتکا نیست`); }
     // رژیم بازار: در بازار رنج، سیگنال‌های روندی بسیار بدعملکردند ⇒ آستانه بالاتر
     if (mtf.regime1h === "RANGE" && mtf.regime4h === "RANGE") {
       if (Math.abs(mtf.score) < settings.minTechScore + 20) out.blockers.push(`بازار رنج است (ADX پایین در ۱ساعته و ۴ساعته)؛ برای ورود روندی امتیاز ≥ ${settings.minTechScore + 20} لازم است`);
@@ -1761,7 +1770,7 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
       <span class="mname"><b>${esc(SHORT(s.symbol))}</b><small class="ltr">${px ? fmt(px.last) : "—"}${ch !== null ? ` <em class="${clsOf(ch)}">${ch > 0 ? "+" : ""}${ch.toFixed(1)}%</em>` : ""}</small></span>
       ${Number.isFinite(score) ? meter(score, st.minTechScore) : "<span></span>"}
       <span class="verdict ${live ? (s.side === "Long" ? "buy" : "sell") : "wait"}">${word}</span></summary>
-      <div class="why">${Number.isFinite(score) ? `امتیاز تکنیکال <b class="ltr">${score.toFixed(0)}</b> • ` : ""}${why.map(esc).join(" • ")}</div></details>`;
+      <div class="why">${Number.isFinite(score) ? `امتیاز تکنیکال <b class="ltr">${score.toFixed(0)}</b> • ` : ""}${why.map((w) => esc(String(w).replace(/\s*\(امتیاز [^)]*حداقل ±(\d+)\)/, " (حداقل ±$1)"))).join(" • ")}</div></details>`;
   }
   function board(list) {
     return `<div class="board"><div class="scale"><span></span><div><span>فروش</span><span>بی‌عملی</span><span>خرید</span></div><span></span></div>${list.map(marketRow).join("")}</div>`;
