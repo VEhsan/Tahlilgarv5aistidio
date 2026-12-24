@@ -110,6 +110,9 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:10}
 button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.mname small.ltr{text-align:right}
+.news .ntitle{display:block;font-size:13px;line-height:1.55;unicode-bidi:plaintext;text-align:start}
+.nmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:11px;color:var(--mut)}
 
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Variable-font-face.css" media="print" onload="this.media='all'">
@@ -1963,16 +1966,22 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
   function renderNews() {
     const n = state.news, st = state.settings;
     const items = n ? n.items : [], fresh = items.filter((x) => !x.old && !x.noDate), old = items.filter((x) => x.old || x.noDate);
-    const card = (x) => `<div class="order"><div class="orderhead"><b>${esc(x.title)}</b><span class="pill ${x.importance >= 3 ? "warn" : "muted"}">${esc(x.importanceLabel)}</span></div>
-      ${x.summary ? `<div class="reason">${esc(x.summary.slice(0, 220))}${x.summary.length > 220 ? "…" : ""}</div>` : ""}
+    const card = (x) => `<div class="order news"><b class="ntitle" dir="auto">${esc(x.title)}</b>
+      <div class="nmeta"><span class="pill ${x.importance >= 3 ? "warn" : "muted"}">اهمیت ${esc(x.importanceLabel)}</span><span>${esc(x.directionLabel)}</span><span>${x.publishedAt ? ago(x.publishedAt) : "بدون تاریخ"}</span></div>
+      <details><summary>جزئیات</summary>
+      ${x.summary ? `<div class="reason" dir="auto">${esc(x.summary.slice(0, 220))}${x.summary.length > 220 ? "…" : ""}</div>` : ""}
       <div class="kv"><span>منبع</span><b style="direction:rtl">${esc(x.source)}${x.dupCount ? " (+" + x.dupCount + " تکراری حذف شد)" : ""}</b><span>انتشار (تهران)</span><b>${x.publishedAt ? timeFa(x.publishedAt) : "تاریخ نامشخص"}</b><span>آخرین به‌روزرسانی</span><b>${timeFa(x.updatedAt)}</b>
       <span>دارایی‌های تحت تأثیر</span><b style="direction:rtl">${esc(x.assets.join("، ") || "—")}</b><span>جهت اثر احتمالی</span><b style="direction:rtl">${esc(x.directionLabel)}</b><span>افق اثر</span><b style="direction:rtl">${esc(x.horizon)}</b><span>اطمینان تحلیل</span><b>${x.confidence}٪</b></div>
-      ${x.note ? `<div class="warnbox">${esc(x.note)}</div>` : ""}${x.link && /^https?:\/\//i.test(x.link) ? `<a href="${esc(x.link)}" target="_blank" rel="noopener" style="color:#61d8bf;font-size:12px">باز کردن منبع ↗</a>` : "<span class='pill muted'>لینک ندارد</span>"}</div>`;
+      ${x.note ? `<div class="warnbox">${esc(x.note)}</div>` : ""}${x.link && /^https?:\/\//i.test(x.link) ? `<a href="${esc(x.link)}" target="_blank" rel="noopener" style="color:#61d8bf;font-size:12px">باز کردن منبع ↗</a>` : "<span class='pill muted'>لینک ندارد</span>"}</details></div>`;
+    // مهم‌ترین‌ها اول (اثرگذار بر دارایی، سپس اهمیت، سپس تازگی)؛ بقیه جمع‌شده
+    const ranked = fresh.slice().sort((p, q) => (q.assets.length > 0) - (p.assets.length > 0) || q.importance - p.importance || (q.publishedAt || 0) - (p.publishedAt || 0));
+    const top = ranked.slice(0, 10), rest = ranked.slice(10);
     const contra = n ? M.findContradictions(items, Date.now()) : [];
     $("v-news").innerHTML = `${back()}<div class="panel"><div class="sectionhead"><div><h2>اخبار اقتصاد کلان، انرژی، ژئوپلیتیک و رمزارز</h2><p>${n ? `آخرین دریافت: ${timeFa(n.fetchedAt)} • فیدهای ناموفق: ${esc((n.failed || []).join("، ") || "هیچ‌کدام")}` : "هنوز دریافت نشده"}</p></div><button class="btn primary" data-act="news">دریافت و تحلیل خبرها</button></div>
       <div class="info">تحلیل قاعده‌محور (کلیدواژه + شرط جهت) است، نه مدل زبانی. تیترهای بدون خلاصه نتیجه‌ی قطعی نمی‌دهند. خبر قدیمی‌تر از ${st.newsMaxAgeHours} ساعت یا بدون تاریخ در تصمیم استفاده نمی‌شود. دریافت RSS از مرورگر از پروکسی‌های عمومی CORS استفاده می‌کند که ممکن است پاسخ ندهند.</div>
       ${contra.length ? `<div class="notice" style="margin-top:8px"><b>اخبار متناقض:</b> ${contra.map((c) => `${esc(c.clsFa)}: هم خبر مثبت هم منفی وجود دارد`).join("؛ ")}</div>` : ""}
-      <div class="subhead"><h3>اخبار تازه (${fresh.length})</h3></div><div class="orders">${fresh.map(card).join("") || '<div class="empty">خبر تازه‌ای نیست. اگر دریافت ناموفق بود، خبرها بررسی‌شده محسوب نمی‌شوند.</div>'}</div>
+      <div class="subhead"><h3>مهم‌ترین خبرها (${top.length} از ${fresh.length})</h3></div><div class="orders">${top.map(card).join("") || '<div class="empty">خبر تازه‌ای نیست. اگر دریافت ناموفق بود، خبرها بررسی‌شده محسوب نمی‌شوند.</div>'}</div>
+      ${rest.length ? `<details><summary>بقیه خبرهای تازه (${rest.length})</summary><div class="orders">${rest.map(card).join("")}</div></details>` : ""}
       ${old.length ? `<details><summary>قدیمی / بدون تاریخ (${old.length}) — در تصمیم استفاده نمی‌شوند</summary><div class="orders">${old.map(card).join("")}</div></details>` : ""}</div>`;
   }
   function renderCalendar() {
