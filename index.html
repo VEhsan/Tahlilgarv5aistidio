@@ -1,0 +1,2128 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trading AI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAET0lEQVR4Xu3d34kUSxjG4V45AQgimoFRGITgpRGYg1fmcCLwUjAIoxE5ORxkYGjmn9rvV9VVM89zu+w6u/3zq5qa2e2n56/fLLDVs62fCL8IiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIjIP9FnN/Dq26cGX/Wu/Hj3eZzv52mE90SLZrPdY9ozIN0U2qukHQK63c1/H/4t/LHepRdfPt74vjqX1Dugi/WIZrOLMfVsqF9A5+noptB5SX0y6hTQST3SaeQkow4NNQ9IOv31zKjtQaJ6dnEy4Js+2204gdaP25q1i/UoarSctZpA6hnB+v9toznUJCD1jKN1Q/UBqWc0TRsqDkg9rb348vH2SfRF7RoqDujIrnk0ja5IZUDH8dPosRI6XpfCDXVZQIWPiQ6qrldZQBavKZQvDjUBWbwmUruQFQRUNQzpL792BQFZvKZTuJBVBsQDSgOy+5lU1U5ouF/r4eD2cfPFjxYuTH8unUA8uCgg69cN21606qlkFYsCAgERERCR7QHZAN2BfBu0PSBwvzBSJtAEz7dHJiAiXspIzfKaQyMmEBEBEREQEQERERARAREREJEHOgd68AObRkwgIgIiIiAiAiIiICIzBfTz/duf799G3y7VZgqIAQmIiICICIiIgIgIiIiAiAiIyIhv57h9Wnjxoy+/fo9+DGxlAhEREBEBEREQEQERERARAREREBEBEREQkRFfymBZrt455fD7tbvcV+UiE4iIgIgIiIiAiAiIiICICIiIgIgIiIiT6MmMcwZ9YAIRERARAREREBEBEREQEQERERCRBzpIvHYEN9qbROdiAhEREBEBEREQEQERERARAREREBEBEXmgk+hrwjeJPvgBtwlEREBEBERkxD3QtRtfHO6S4bYYQzGBiAiIiICICIjIiJvo+xCeT87CBCIiICICIjLTHsgR4oBMICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgItsD+vHu8+FfPvyZXGZ0vHbHq/m3tgcEbjhHygQiEgVkGzS1fANkCSMVTSBIA7KKTapk/bKEkUon0JoTxVkUXqmCgDYfYrK7/NoVBLQsdkIzqdr9HNQEZCGbReHiVRxQPgzpqep6VU4gT+kHV7t4FU+gE+WjklCjK1I5gda7ae8TGsq6nqrFq9UEWj++RtXzV9rV0+RZmDk0lKb1tApIQ4NoXc+yLE/PX79p992++vZp/cUf5E8nj+Bk81C771kr3kSfOHnctkR9dKun+QQ6Mor66JnOQdslbO2koWWxolU6n+7tlq21fgEdnGekpMTFXUGfdHpPoGvL2Qkb7d+6vZXsWU/XJezcxWnENp27Oeq9hF2kpM326masgNbE9Fu7R7M2xARiXm0PErl7AiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIv8DbJUmA50gIcsAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAET0lEQVR4Xu3d34kUSxjG4V45AQgimoFRGITgpRGYg1fmcCLwUjAIoxE5ORxkYGjmn9rvV9VVM89zu+w6u/3zq5qa2e2n56/fLLDVs62fCL8IiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIjIP9FnN/Dq26cGX/Wu/Hj3eZzv52mE90SLZrPdY9ozIN0U2qukHQK63c1/H/4t/LHepRdfPt74vjqX1Dugi/WIZrOLMfVsqF9A5+noptB5SX0y6hTQST3SaeQkow4NNQ9IOv31zKjtQaJ6dnEy4Js+2204gdaP25q1i/UoarSctZpA6hnB+v9toznUJCD1jKN1Q/UBqWc0TRsqDkg9rb348vH2SfRF7RoqDujIrnk0ja5IZUDH8dPosRI6XpfCDXVZQIWPiQ6qrldZQBavKZQvDjUBWbwmUruQFQRUNQzpL792BQFZvKZTuJBVBsQDSgOy+5lU1U5ouF/r4eD2cfPFjxYuTH8unUA8uCgg69cN21606qlkFYsCAgERERCR7QHZAN2BfBu0PSBwvzBSJtAEz7dHJiAiXspIzfKaQyMmEBEBEREQEQERERARAREREJEHOgd68AObRkwgIgIiIiAiAiIiICIzBfTz/duf799G3y7VZgqIAQmIiICICIiIgIgIiIiAiAiIyIhv57h9Wnjxoy+/fo9+DGxlAhEREBEBEREQEQERERARAREREBEBEREQkRFfymBZrt455fD7tbvcV+UiE4iIgIgIiIiAiAiIiICICIiIgIgIiIiT6MmMcwZ9YAIRERARAREREBEBEREQEQERERCRBzpIvHYEN9qbROdiAhEREBEBEREQEQERERARAREREBEBEXmgk+hrwjeJPvgBtwlEREBEBERkxD3QtRtfHO6S4bYYQzGBiAiIiICICIjIiJvo+xCeT87CBCIiICICIjLTHsgR4oBMICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgItsD+vHu8+FfPvyZXGZ0vHbHq/m3tgcEbjhHygQiEgVkGzS1fANkCSMVTSBIA7KKTapk/bKEkUon0JoTxVkUXqmCgDYfYrK7/NoVBLQsdkIzqdr9HNQEZCGbReHiVRxQPgzpqep6VU4gT+kHV7t4FU+gE+WjklCjK1I5gda7ae8TGsq6nqrFq9UEWj++RtXzV9rV0+RZmDk0lKb1tApIQ4NoXc+yLE/PX79p992++vZp/cUf5E8nj+Bk81C771kr3kSfOHnctkR9dKun+QQ6Mor66JnOQdslbO2koWWxolU6n+7tlq21fgEdnGekpMTFXUGfdHpPoGvL2Qkb7d+6vZXsWU/XJezcxWnENp27Oeq9hF2kpM326masgNbE9Fu7R7M2xARiXm0PErl7AiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIv8DbJUmA50gIcsAAAAASUVORK5CYII=">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1220;--card:#121d2e;--card2:#0e1828;--line:#26354b;--txt:#e7edf7;--mut:#9eacc1;--acc:#27c7a4;--pos:#3dd6a2;--neg:#ff7777;--warn:#f1dba6}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Vazirmatn",sans-serif;line-height:1.65;padding-bottom:env(safe-area-inset-bottom)}
+header{padding:calc(22px + env(safe-area-inset-top)) 16px 16px;background:linear-gradient(135deg,#14233a,#101827);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--line)}
+h1{font-size:24px;margin:3px 0}h2{font-size:17px;margin:0 0 4px}h3{font-size:15px;margin:0}
+p{color:var(--mut);margin:4px 0;font-size:13px}
+.eyebrow{font-size:10px;letter-spacing:1.4px;color:#62d5bd;direction:ltr;text-align:right}
+.pill{border-radius:99px;padding:4px 10px;font-size:11px;white-space:nowrap;display:inline-block}
+.muted{background:#273449;color:#c2cede}.positive{color:var(--pos)}.negative{color:var(--neg)}
+.pill.positive{background:#12372f}.pill.negative{background:#3d1f26}.pill.warn{background:#3a3220;color:var(--warn)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;background:#0f1a2b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.navbtn{background:#1b2a41;color:var(--txt);border:1px solid #2b3d58;border-radius:10px;padding:7px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:46px}
+.navbtn b{font-size:9.5px;letter-spacing:.2px;direction:ltr}.navbtn small{font-size:10px;color:var(--mut)}
+.navbtn.primary{background:var(--acc);color:#06251f;border-color:var(--acc)}.navbtn.primary small{color:#0b3a31}.navbtn.active{outline:2px solid #62d5bd}
+.navbtn:disabled{opacity:.5}
+main{max-width:1000px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+main>*,.view>*,.panel,.stats>*,.signal,.order{min-width:0}
+body{overflow-x:hidden}
+.view{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.view[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stats article,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
+.stats small{display:block;color:#91a1b8;font-size:11px}.stats strong{font-size:18px;direction:ltr;display:inline-block}.stats em{font-size:11px;color:#93a3b9;font-style:normal}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.btn,.primary,.secondary{border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px}
+.btn.primary,.primary{background:var(--acc);color:#06251f}.btn.secondary,.secondary{background:#25354c;color:#e5edf8}.btn.danger{background:#4a2530;color:#ffc9cf}.btn.sm{padding:6px 9px;font-size:11px}
+.btn:disabled{opacity:.5}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#8fa1b9;font-weight:500}
+td.ltr,.ltr{direction:ltr;unicode-bidi:embed;text-align:left}
+.signalgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.signal{background:var(--card2);border:1px solid #2b3c54;border-radius:12px;padding:13px}
+.signal.best{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.signal .orderhead{align-items:center}
+.decision{font-size:19px;font-weight:800;margin:6px 0;direction:ltr;text-align:right}
+.decision.buy{color:var(--pos)}.decision.sell{color:var(--neg)}.decision.wait{color:#c2cede}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px;color:#aab8ca;margin:8px 0}
+.kv b{overflow-wrap:anywhere;color:var(--txt);direction:ltr;text-align:left;unicode-bidi:embed}
+.kv .copy{cursor:pointer;border-bottom:1px dashed #4b6283}
+.orderhead{display:flex;justify-content:space-between;gap:8px}
+.empty{padding:18px;text-align:center;color:#8394ac;background:var(--card2);border-radius:10px;font-size:13px}
+.notice{background:#30291b;border:1px solid #6c5830;color:var(--warn);padding:11px;border-radius:10px;font-size:12px}
+.info{background:#13283a;border:1px solid #2b4d6c;color:#bcd7ee;padding:11px;border-radius:10px;font-size:12px}
+.alerts{display:grid;gap:6px}.alert{background:#1c2c44;border-right:3px solid var(--acc);padding:8px 10px;border-radius:8px;font-size:12px}
+.orders{display:grid;gap:8px}.order{border:1px solid #2a3c54;background:var(--card2);padding:11px;border-radius:10px;font-size:12px}
+.reason{font-size:12px;color:#c5d5e8;margin:6px 0}.reason ul{margin:4px 0;padding-right:18px}.reason li{margin:2px 0}
+details{margin-top:6px}summary{cursor:pointer;color:#72ddc5;font-size:12px}
+.warnbox{background:#2d2616;border-radius:8px;padding:8px 10px;font-size:11.5px;color:var(--warn);margin:6px 0}
+.warnbox li{margin:2px 0}
+.formgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:10px 0}
+.formgrid label{font-size:11px;color:var(--mut)}
+.formgrid input,.formgrid select,.formgrid textarea{display:block;width:100%;margin-top:4px;padding:9px;border-radius:8px;border:1px solid #34465f;background:#0b1524;color:#edf4ff;font-family:inherit;font-size:14px}
+.formgrid .chk{display:flex;align-items:center;gap:8px;padding-top:20px}.formgrid .chk input{width:auto;margin:0}
+.formgrid button{align-self:end}
+.subhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 8px;flex-wrap:wrap}
+.bar{height:6px;background:#22334a;border-radius:4px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:var(--acc)}
+.toast{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:14px;right:14px;background:#1d3a52;color:#e9f4ff;border:1px solid #3a6f96;padding:11px 14px;border-radius:12px;z-index:20;font-size:13px;text-align:center}
+.toast.err{background:#4a2530;border-color:#a14a5a}
+footer{text-align:center;color:#71839d;padding:18px 16px 26px;font-size:11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{background:#223149;color:#d9e6f7;padding:3px 10px;border-radius:20px;font-size:11px}.chip.off{opacity:.55;text-decoration:line-through}
+@media(max-width:650px){
+ .stats{grid-template-columns:repeat(2,1fr)}.signalgrid{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}
+ nav{grid-template-columns:repeat(2,1fr);position:static}.navbtn{flex-direction:row;justify-content:space-between;padding:8px 10px}
+ header{padding-top:calc(18px + env(safe-area-inset-top))}
+}
+/* ===== v6 Liquid Glass ===== */
+body{background:radial-gradient(1200px 600px at 85% -10%,#1b4a5a55,transparent 60%),radial-gradient(900px 500px at 0% 20%,#3a2a6a44,transparent 60%),#070d18;background-attachment:fixed}
+header{background:rgba(20,35,58,.45);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.08)}
+nav{background:rgba(12,22,38,.55);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.08)}
+.navbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .12s,background .15s}
+.navbtn:hover{background:rgba(255,255,255,.11)}.navbtn:active{transform:scale(.97)}
+.navbtn.primary{background:linear-gradient(135deg,#2ad1ae,#1c9d86);box-shadow:0 6px 20px #27c7a455}
+.panel,.order,.stats article,.info,.notice,.warnbox{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);border-radius:16px}
+.warnbox,.notice{background:rgba(241,219,166,.08)!important}
+table{background:transparent}
+.btn.primary{background:linear-gradient(135deg,#2ad1ae,#1c9d86)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:761px){nav{grid-template-columns:repeat(4,1fr)}}@media(min-width:1100px){nav{grid-template-columns:repeat(6,1fr)}}
+
+</style>
+<title>AI Trading Analyst v6</title>
+</head>
+<body>
+<header>
+  <div><div class="eyebrow">PERSONAL MARKET INTELLIGENCE · V6</div><h1>AI Trading Analyst</h1>
+  <p>تحلیل ترکیبی تکنیکال، خبر، تقویم اقتصادی و مدیریت ریسک — ثبت سفارش دستی در LBank</p></div>
+  <span id="net" class="pill muted">آماده</span>
+</header>
+<nav id="nav" aria-label="منوی اصلی">
+  <button class="navbtn primary" data-act="scan" data-scope="all"><b>SCAN ALL MARKETS</b><small>اسکن همه بازارها</small></button>
+  <button class="navbtn" data-act="scan" data-scope="crypto"><b>SCAN CRYPTO</b><small>اسکن رمزارزها</small></button>
+  <button class="navbtn" data-act="scan" data-scope="commodities"><b>SCAN COMMODITIES</b><small>اسکن کالاها</small></button>
+  <button class="navbtn" data-act="news"><b>SCAN NEWS</b><small>دریافت و تحلیل خبر</small></button>
+  <button class="navbtn" data-act="calendar"><b>ECONOMIC CALENDAR</b><small>تقویم اقتصادی</small></button>
+  <button class="navbtn" data-act="view" data-view="positions"><b>OPEN POSITIONS</b><small>معاملات باز</small></button>
+  <button class="navbtn" data-act="view" data-view="tracker"><b>ORDER TRACKER</b><small>دفتر سفارش‌ها</small></button>
+  <button class="navbtn" data-act="view" data-view="history"><b>TRADE HISTORY</b><small>تاریخچه و گزارش</small></button>
+  <button class="navbtn" data-act="view" data-view="doctor"><b>DATA DOCTOR</b><small>تست اتصال منابع</small></button>
+  <button class="navbtn" data-act="view" data-view="risk"><b>RISK MANAGEMENT</b><small>مدیریت ریسک</small></button>
+  <button class="navbtn" data-act="view" data-view="settings"><b>SETTINGS</b><small>تنظیمات</small></button>
+</nav>
+<main>
+  <div id="toast" class="toast" hidden></div>
+  <section id="v-dashboard" class="view"></section>
+  <section id="v-signals" class="view" hidden></section>
+  <section id="v-news" class="view" hidden></section>
+  <section id="v-calendar" class="view" hidden></section>
+  <section id="v-positions" class="view" hidden></section>
+  <section id="v-tracker" class="view" hidden></section>
+  <section id="v-history" class="view" hidden></section>
+  <section id="v-doctor" class="view" hidden></section>
+  <section id="v-risk" class="view" hidden></section>
+  <section id="v-settings" class="view" hidden></section>
+</main>
+<footer>این برنامه فقط تحلیل و پیشنهاد می‌دهد؛ هیچ سفارشی به LBank ارسال نمی‌کند و هیچ کلید API نگه نمی‌دارد. سود تضمین‌شده نیست و ممکن است ضرر کنی.</footer>
+<script>
+/* util.js — ابزارهای عمومی (بدون وابستگی به DOM؛ قابل اجرا در مرورگر و Node) */
+(function (root) {
+  const TA = (root.TA = root.TA || {});
+  const U = {};
+
+  U.TF_MS = { "15m": 900000, "1h": 3600000, "4h": 14400000, "1d": 86400000 };
+  U.clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  U.mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
+  U.last = (a, k = 1) => a[a.length - k];
+  U.isNum = (x) => typeof x === "number" && Number.isFinite(x);
+
+  U.priceDecimals = (p) => {
+    p = Math.abs(p);
+    return p >= 1000 ? 2 : p >= 10 ? 3 : p >= 1 ? 4 : p >= 0.1 ? 5 : 6;
+  };
+  U.roundPrice = (p) => (U.isNum(p) ? Number(p.toFixed(U.priceDecimals(p))) : p);
+  U.fmt = (n, d) => {
+    if (!U.isNum(n)) return "—";
+    const dd = d ?? (Math.abs(n) >= 1000 ? 2 : Math.abs(n) >= 1 ? 4 : 6);
+    return n.toLocaleString("en-US", { maximumFractionDigits: dd });
+  };
+  U.decimalsOf = (step) => {
+    const s = String(step);
+    if (s.includes("e-")) return Number(s.split("e-")[1]);
+    return s.includes(".") ? s.split(".")[1].length : 0;
+  };
+  U.floorToStep = (x, step) => {
+    if (!step || step <= 0) return x;
+    const v = Math.floor(x / step + 1e-9) * step;
+    return Number(v.toFixed(U.decimalsOf(step)));
+  };
+  U.truncate = (x, d) => {
+    const m = Math.pow(10, d);
+    return Math.floor(x * m + 1e-9) / m;
+  };
+
+  // ---- زمان تهران (UTC+03:30 ثابت؛ Intl منطقه Asia/Tehran را مدیریت می‌کند)
+  U.tehranParts = (ts) => {
+    const f = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Tehran", hour12: false, year: "numeric", month: "2-digit",
+      day: "2-digit", hour: "2-digit", minute: "2-digit",
+    });
+    const o = {};
+    f.formatToParts(new Date(ts)).forEach((p) => (o[p.type] = p.value));
+    if (o.hour === "24") o.hour = "00";
+    return { y: +o.year, m: +o.month, d: +o.day, hh: +o.hour, mm: +o.minute };
+  };
+  U.tehranStr = (ts) => {
+    if (!U.isNum(ts)) return "—";
+    const p = U.tehranParts(ts);
+    const z = (n) => String(n).padStart(2, "0");
+    return `${p.y}-${z(p.m)}-${z(p.d)} ${z(p.hh)}:${z(p.mm)}`;
+  };
+  U.tehranFa = (ts) => {
+    if (!U.isNum(ts)) return "—";
+    return new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "short", timeStyle: "short" }).format(new Date(ts));
+  };
+  U.tehranDayKey = (ts) => { const p = U.tehranParts(ts); return `${p.y}-${p.m}-${p.d}`; };
+  U.humanDuration = (ms) => {
+    const neg = ms < 0; ms = Math.abs(ms);
+    const m = Math.round(ms / 60000), h = Math.floor(m / 60), d = Math.floor(h / 24);
+    const s = d >= 1 ? `${d} روز و ${h % 24} ساعت` : h >= 1 ? `${h} ساعت و ${m % 60} دقیقه` : `${m} دقیقه`;
+    return neg ? `${s} پیش` : s;
+  };
+
+  // ---- متن / شباهت (برای حذف خبر تکراری)
+  U.normTitle = (s) =>
+    String(s || "").toLowerCase().replace(/<[^>]+>/g, " ").replace(/\s+-\s+[^-]{2,40}$/, "")
+      .replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
+  const STOP = new Set(["the","a","an","of","to","in","on","for","and","as","at","by","with","is","are","after","amid","new","says","say"]);
+  U.tokens = (s) => new Set(U.normTitle(s).split(" ").filter((w) => w.length > 2 && !STOP.has(w)));
+  U.jaccard = (a, b) => {
+    if (!a.size || !b.size) return 0;
+    let i = 0; a.forEach((x) => b.has(x) && i++);
+    return i / (a.size + b.size - i);
+  };
+  U.escapeHTML = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  U.uid = (p = "id") => p + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  // PRNG قابل تکرار برای تست‌ها
+  U.rng = (seed) => {
+    let s = seed >>> 0;
+    return () => {
+      s |= 0; s = (s + 0x6d2b79f5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+
+  TA.util = U;
+  if (typeof module !== "undefined" && module.exports) module.exports = U;
+})(typeof self !== "undefined" ? self : globalThis);
+
+</script>
+<script>
+/* indicators.js — اندیکاتورها و ساختار بازار
+   قرارداد کندل: {t: زمان باز شدن (ms), o,h,l,c,v}. همه توابع فقط از داده‌ی داده‌شده استفاده می‌کنند
+   (بدون نگاه به آینده). سوینگ‌ها فقط پس از تأیید R کندل بعدی ثبت می‌شوند. */
+(function (root) {
+  const TA = (root.TA = root.TA || {});
+  const I = {};
+  const nulls = (n) => new Array(n).fill(null);
+
+  I.sma = (a, p) => {
+    const out = nulls(a.length); let s = 0;
+    for (let i = 0; i < a.length; i++) { s += a[i]; if (i >= p) s -= a[i - p]; if (i >= p - 1) out[i] = s / p; }
+    return out;
+  };
+  I.ema = (a, p) => {
+    const out = nulls(a.length); if (a.length < p) return out;
+    let s = 0; for (let i = 0; i < p; i++) s += a[i];
+    let e = s / p; out[p - 1] = e; const k = 2 / (p + 1);
+    for (let i = p; i < a.length; i++) { e = a[i] * k + e * (1 - k); out[i] = e; }
+    return out;
+  };
+  // RSI به روش Wilder
+  I.rsi = (c, p = 14) => {
+    const out = nulls(c.length); if (c.length <= p) return out;
+    let g = 0, l = 0;
+    for (let i = 1; i <= p; i++) { const d = c[i] - c[i - 1]; if (d > 0) g += d; else l -= d; }
+    g /= p; l /= p; out[p] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+    for (let i = p + 1; i < c.length; i++) {
+      const d = c[i] - c[i - 1];
+      g = (g * (p - 1) + (d > 0 ? d : 0)) / p; l = (l * (p - 1) + (d < 0 ? -d : 0)) / p;
+      out[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+    }
+    return out;
+  };
+  I.macd = (c, f = 12, s = 26, sg = 9) => {
+    const ef = I.ema(c, f), es = I.ema(c, s);
+    const line = c.map((_, i) => (ef[i] != null && es[i] != null ? ef[i] - es[i] : null));
+    const start = line.findIndex((x) => x != null);
+    const signal = nulls(c.length);
+    if (start >= 0) I.ema(line.slice(start), sg).forEach((v, j) => (signal[start + j] = v));
+    const hist = line.map((v, i) => (v != null && signal[i] != null ? v - signal[i] : null));
+    return { line, signal, hist };
+  };
+  // ATR به روش Wilder
+  I.atr = (cs, p = 14) => {
+    const out = nulls(cs.length); if (cs.length <= p) return out;
+    const tr = (i) => Math.max(cs[i].h - cs[i].l, Math.abs(cs[i].h - cs[i - 1].c), Math.abs(cs[i].l - cs[i - 1].c));
+    let s = 0; for (let i = 1; i <= p; i++) s += tr(i);
+    let a = s / p; out[p] = a;
+    for (let i = p + 1; i < cs.length; i++) { a = (a * (p - 1) + tr(i)) / p; out[i] = a; }
+    return out;
+  };
+  // ADX به روش Wilder: { adx, pdi, mdi } آخرین مقدار؛ null اگر داده کم باشد
+  I.adx = (cs, p = 14) => {
+    if (cs.length < 2 * p + 2) return { adx: null, pdi: null, mdi: null };
+    let tr = 0, pd = 0, md = 0;
+    const parts = (i) => { const up = cs[i].h - cs[i - 1].h, dn = cs[i - 1].l - cs[i].l; return [Math.max(cs[i].h - cs[i].l, Math.abs(cs[i].h - cs[i - 1].c), Math.abs(cs[i].l - cs[i - 1].c)), up > dn && up > 0 ? up : 0, dn > up && dn > 0 ? dn : 0]; };
+    for (let i = 1; i <= p; i++) { const [a, b, c] = parts(i); tr += a; pd += b; md += c; }
+    const dxs = []; let pdi = 0, mdi = 0;
+    const dx = () => { pdi = tr ? (100 * pd) / tr : 0; mdi = tr ? (100 * md) / tr : 0; return pdi + mdi ? (100 * Math.abs(pdi - mdi)) / (pdi + mdi) : 0; };
+    dxs.push(dx());
+    for (let i = p + 1; i < cs.length; i++) { const [a, b, c] = parts(i); tr = tr - tr / p + a; pd = pd - pd / p + b; md = md - md / p + c; dxs.push(dx()); }
+    let adx = dxs.slice(0, p).reduce((x, y) => x + y, 0) / p;
+    for (let i = p; i < dxs.length; i++) adx = (adx * (p - 1) + dxs[i]) / p;
+    return { adx, pdi, mdi };
+  };
+  I.bollinger = (c, p = 20, k = 2) => {
+    const mid = I.sma(c, p), upper = nulls(c.length), lower = nulls(c.length), width = nulls(c.length);
+    for (let i = p - 1; i < c.length; i++) {
+      let v = 0; for (let j = i - p + 1; j <= i; j++) v += (c[j] - mid[i]) ** 2;
+      const sd = Math.sqrt(v / p);
+      upper[i] = mid[i] + k * sd; lower[i] = mid[i] - k * sd; width[i] = mid[i] ? (upper[i] - lower[i]) / mid[i] : null;
+    }
+    return { mid, upper, lower, width };
+  };
+  // ایچیموکو در اندیس i؛ ابر همان‌طور که روی نمودار امروز دیده می‌شود (۲۶ کندل قبل محاسبه شده)
+  I.ichimoku = (cs, i = cs.length - 1, t = 9, k = 26, sb = 52) => {
+    if (i < sb + k - 1) return null;
+    const mid = (from, len) => {
+      let h = -Infinity, l = Infinity;
+      for (let j = from - len + 1; j <= from; j++) { if (cs[j].h > h) h = cs[j].h; if (cs[j].l < l) l = cs[j].l; }
+      return (h + l) / 2;
+    };
+    const tenkan = mid(i, t), kijun = mid(i, k), j = i - k;
+    const spanA = (mid(j, t) + mid(j, k)) / 2, spanB = mid(j, sb);
+    return {
+      tenkan, kijun, spanA, spanB, top: Math.max(spanA, spanB), bot: Math.min(spanA, spanB),
+      chikouBull: cs[i].c > cs[i - k].h, chikouBear: cs[i].c < cs[i - k].l,
+    };
+  };
+
+  // سوینگ تأییدشده: L کندل چپ و R کندل راست
+  I.swings = (cs, L = 3, R = 3) => {
+    const highs = [], lows = [];
+    for (let i = L; i < cs.length - R; i++) {
+      let isH = true, isL = true;
+      for (let j = 1; j <= L; j++) { if (cs[i - j].h >= cs[i].h) isH = false; if (cs[i - j].l <= cs[i].l) isL = false; }
+      for (let j = 1; j <= R; j++) { if (cs[i + j].h > cs[i].h) isH = false; if (cs[i + j].l < cs[i].l) isL = false; }
+      if (isH) highs.push({ i, p: cs[i].h });
+      if (isL) lows.push({ i, p: cs[i].l });
+    }
+    return { highs, lows };
+  };
+
+  // ساختار بازار + BOS / CHoCH (فقط شکست‌های اخیر)
+  I.structure = (cs, L = 3, R = 3, recent = 8) => {
+    const { highs, lows } = I.swings(cs, L, R), n = cs.length;
+    const res = { state: "range", hh: false, hl: false, lh: false, ll: false, lastHigh: null, lastLow: null, prevHigh: null, prevLow: null, bos: null, choch: null };
+    if (highs.length) res.lastHigh = highs.at(-1);
+    if (lows.length) res.lastLow = lows.at(-1);
+    if (highs.length < 2 || lows.length < 2) return res;
+    const h1 = highs.at(-1), h0 = highs.at(-2), l1 = lows.at(-1), l0 = lows.at(-2);
+    res.prevHigh = h0; res.prevLow = l0;
+    res.hh = h1.p > h0.p; res.hl = l1.p > l0.p; res.lh = h1.p < h0.p; res.ll = l1.p < l0.p;
+    res.state = res.hh && res.hl ? "bull" : res.lh && res.ll ? "bear" : "range";
+    let up = null, dn = null;
+    for (let j = Math.max(n - recent, h1.i + R + 1); j < n; j++) if (cs[j].c > h1.p) { up = j; break; }
+    for (let j = Math.max(n - recent, l1.i + R + 1); j < n; j++) if (cs[j].c < l1.p) { dn = j; break; }
+    const ev = (dir, level, j) => ({ dir, level, barsAgo: n - 1 - j });
+    if (up != null && (dn == null || up >= dn)) {
+      if (res.state === "bear") res.choch = ev("up", h1.p, up); else res.bos = ev("up", h1.p, up);
+    } else if (dn != null) {
+      if (res.state === "bull") res.choch = ev("down", l1.p, dn); else res.bos = ev("down", l1.p, dn);
+    }
+    return res;
+  };
+
+  // واگرایی RSI بین دو سوینگ آخر
+  I.divergence = (cs, rsiArr, L = 3, R = 3, maxAge = 20) => {
+    const { highs, lows } = I.swings(cs, L, R), n = cs.length;
+    let bull = null, bear = null;
+    if (lows.length >= 2) {
+      const b = lows.at(-1), a = lows.at(-2);
+      if (n - 1 - b.i <= maxAge && b.i - a.i >= 5 && b.p < a.p && rsiArr[b.i] != null && rsiArr[a.i] != null && rsiArr[b.i] > rsiArr[a.i] + 1) bull = b.i;
+    }
+    if (highs.length >= 2) {
+      const b = highs.at(-1), a = highs.at(-2);
+      if (n - 1 - b.i <= maxAge && b.i - a.i >= 5 && b.p > a.p && rsiArr[b.i] != null && rsiArr[a.i] != null && rsiArr[b.i] < rsiArr[a.i] - 1) bear = b.i;
+    }
+    if (bull != null && bear != null) return bull > bear ? "bull" : "bear";
+    return bull != null ? "bull" : bear != null ? "bear" : null;
+  };
+
+  // الگوهای کندلی با شرط زمینه و اندازه (نسبت به ATR) تا الگوی بی‌اهمیت گزارش نشود
+  I.candlePatterns = (cs, atr) => {
+    const n = cs.length, out = [];
+    if (n < 8 || !atr) return out;
+    const x = cs[n - 1], p = cs[n - 2], q = cs[n - 3];
+    const body = (k) => Math.abs(k.c - k.o), range = (k) => k.h - k.l || 1e-12;
+    const up = (k) => k.h - Math.max(k.o, k.c), lo = (k) => Math.min(k.o, k.c) - k.l;
+    const downCtx = cs[n - 2].c < cs[n - 7].c, upCtx = cs[n - 2].c > cs[n - 7].c;
+    const big = range(x) >= 0.6 * atr;
+    if (body(x) / range(x) < 0.1 && big) out.push({ name: "doji", fa: "دوجی (تردید)", dir: 0, strength: 0.3 });
+    if (big && body(x) > 0 && lo(x) >= 2 * body(x) && up(x) <= 0.35 * body(x) + 0.1 * range(x) && downCtx) out.push({ name: "hammer", fa: "چکش صعودی", dir: 1, strength: 1 });
+    if (big && body(x) > 0 && up(x) >= 2 * body(x) && lo(x) <= 0.35 * body(x) + 0.1 * range(x) && upCtx) out.push({ name: "shooting_star", fa: "شوتینگ‌استار نزولی", dir: -1, strength: 1 });
+    if (big && p.c < p.o && x.c > x.o && x.o <= p.c && x.c >= p.o && body(x) > body(p) && downCtx) out.push({ name: "bull_engulf", fa: "پوشای صعودی", dir: 1, strength: 1.5 });
+    if (big && p.c > p.o && x.c < x.o && x.o >= p.c && x.c <= p.o && body(x) > body(p) && upCtx) out.push({ name: "bear_engulf", fa: "پوشای نزولی", dir: -1, strength: 1.5 });
+    const q0 = cs[n - 3], q1 = cs[n - 2];
+    if (q0.c < q0.o && body(q0) >= 0.6 * atr && body(q1) <= 0.3 * body(q0) && x.c > x.o && x.c > (q0.o + q0.c) / 2 && cs[n - 3].c < cs[n - 8].c) out.push({ name: "morning_star", fa: "ستاره صبحگاهی", dir: 1, strength: 2 });
+    if (q0.c > q0.o && body(q0) >= 0.6 * atr && body(q1) <= 0.3 * body(q0) && x.c < x.o && x.c < (q0.o + q0.c) / 2 && cs[n - 3].c > cs[n - 8].c) out.push({ name: "evening_star", fa: "ستاره عصرگاهی", dir: -1, strength: 2 });
+    return out;
+  };
+
+  // سطوح حمایت/مقاومت: خوشه‌بندی سوینگ‌ها با تلورانس 0.5 ATR
+  I.levels = (cs, atr, L = 3, R = 3, lookback = 220) => {
+    const sub = cs.slice(-lookback), { highs, lows } = I.swings(sub, L, R);
+    const pts = [...highs, ...lows].map((x) => ({ p: x.p, i: x.i })).sort((a, b) => a.p - b.p);
+    const tol = (atr || 0) * 0.5, out = [];
+    let cur = null;
+    for (const pt of pts) {
+      if (cur && pt.p - cur.max <= tol) { cur.ps.push(pt.p); cur.max = pt.p; cur.last = Math.max(cur.last, pt.i); }
+      else { if (cur) out.push(cur); cur = { ps: [pt.p], max: pt.p, last: pt.i }; }
+    }
+    if (cur) out.push(cur);
+    return out.map((c) => ({ price: c.ps.reduce((s, v) => s + v, 0) / c.ps.length, touches: c.ps.length, last: c.last }));
+  };
+  I.nearestAbove = (levels, price, minTouches = 1) => levels.filter((l) => l.price > price && l.touches >= minTouches).sort((a, b) => a.price - b.price)[0] || null;
+  I.nearestBelow = (levels, price, minTouches = 1) => levels.filter((l) => l.price < price && l.touches >= minTouches).sort((a, b) => b.price - a.price)[0] || null;
+
+  I.volumeRatio = (cs, p = 20) => {
+    const n = cs.length; if (n < p + 1) return null;
+    const avg = U_mean(cs.slice(n - 1 - p, n - 1).map((k) => k.v));
+    return avg ? cs[n - 1].v / avg : null;
+  };
+  function U_mean(a) { return a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0; }
+
+  TA.ind = I;
+  if (typeof module !== "undefined" && module.exports) module.exports = I;
+})(typeof self !== "undefined" ? self : globalThis);
+
+</script>
+<script>
+/* technical.js — تحلیل تکنیکال تک‌تایم‌فریم و ترکیب چندتایم‌فریمی
+   هیچ اندیکاتوری به‌تنهایی مجوز نیست: امتیاز از چند دسته‌ی مستقل ساخته می‌شود و
+   در signal.js حداقل ۳ دسته‌ی هم‌جهت لازم است. */
+(function (root) {
+  const TA = (root.TA = root.TA || {});
+  const I = () => TA.ind;
+  const T = {};
+
+  /** candles: کندل‌های «بسته‌شده»، قدیمی‌ترین اول. */
+  T.analyzeTF = (candles, tf) => {
+    const ind = I(), n = candles.length;
+    if (n < 60) return { tf, ok: false, reason: "کندل ناکافی (" + n + ")" };
+    const closes = candles.map((k) => k.c), last = candles[n - 1], price = last.c;
+    const e20a = ind.ema(closes, 20), e50a = ind.ema(closes, 50), e200a = ind.ema(closes, 200);
+    const e20 = e20a[n - 1], e50 = e50a[n - 1], e200 = e200a[n - 1];
+    const rsiA = ind.rsi(closes, 14), rsi = rsiA[n - 1];
+    const m = ind.macd(closes), hist = m.hist[n - 1], histPrev = m.hist[n - 2];
+    const atrA = ind.atr(candles, 14), atr = atrA[n - 1];
+    const bbA = ind.bollinger(closes, 20, 2), bbU = bbA.upper[n - 1], bbL = bbA.lower[n - 1], bbM = bbA.mid[n - 1];
+    const bbW = bbA.width[n - 1], widths = bbA.width.slice(-100).filter((x) => x != null);
+    const squeeze = widths.length > 30 && bbW <= widths.slice().sort((a, b) => a - b)[Math.floor(widths.length * 0.2)];
+    const ichi = ind.ichimoku(candles);
+    const st = ind.structure(candles);
+    const div = ind.divergence(candles, rsiA);
+    const patterns = ind.candlePatterns(candles, atr);
+    const levels = ind.levels(candles, atr);
+    const volRatio = ind.volumeRatio(candles, 20);
+    const reasons = [], pts = {};
+    const sgn = (x) => (x > 0 ? 1 : x < 0 ? -1 : 0);
+
+    // --- روند (±25)
+    let p = 0;
+    if (e200 != null) {
+      if (price > e20 && e20 > e50 && e50 > e200) { p = 25; reasons.push("EMA20>EMA50>EMA200 و قیمت بالای EMA20 (روند صعودی کامل)"); }
+      else if (price < e20 && e20 < e50 && e50 < e200) { p = -25; reasons.push("EMA20<EMA50<EMA200 و قیمت زیر EMA20 (روند نزولی کامل)"); }
+      else if (price > e50 && e50 > e200) { p = 14; reasons.push("قیمت و EMA50 بالای EMA200؛ روند صعودی با اصلاح"); }
+      else if (price < e50 && e50 < e200) { p = -14; reasons.push("قیمت و EMA50 زیر EMA200؛ روند نزولی با اصلاح"); }
+      else p = price > e200 ? 4 : -4;
+    } else {
+      if (price > e20 && e20 > e50) { p = 15; reasons.push("EMA20>EMA50 و قیمت بالاتر (EMA200 در دسترس نیست)"); }
+      else if (price < e20 && e20 < e50) { p = -15; reasons.push("EMA20<EMA50 و قیمت پایین‌تر (EMA200 در دسترس نیست)"); }
+    }
+    pts.trend = p;
+
+    // --- ساختار بازار (±20)
+    p = 0;
+    if (st.state === "bull") { p += 14; reasons.push("ساختار HH/HL"); }
+    else if (st.state === "bear") { p -= 14; reasons.push("ساختار LH/LL"); }
+    if (st.bos) { p += st.bos.dir === "up" ? 6 : -6; reasons.push(`BOS ${st.bos.dir === "up" ? "صعودی" : "نزولی"} (${st.bos.barsAgo} کندل پیش)`); }
+    if (st.choch) { p += st.choch.dir === "up" ? 8 : -8; reasons.push(`CHoCH ${st.choch.dir === "up" ? "صعودی" : "نزولی"} (${st.choch.barsAgo} کندل پیش)`); }
+    pts.structure = U().clamp(p, -20, 20);
+
+    // --- مومنتوم: RSI + MACD (±20)
+    p = 0;
+    if (rsi != null) {
+      if (rsi >= 50 && rsi <= 70) p += 8; else if (rsi > 70) p += 2; else if (rsi < 50 && rsi >= 30) p -= 8; else p -= 2;
+      if (rsi > 75) reasons.push("RSI اشباع خرید (" + rsi.toFixed(0) + ")"); else if (rsi < 25) reasons.push("RSI اشباع فروش (" + rsi.toFixed(0) + ")");
+    }
+    if (hist != null) {
+      const rising = histPrev != null && hist > histPrev;
+      if (hist > 0) p += rising ? 12 : 5; else p -= !rising ? 12 : 5;
+      reasons.push(`MACD هیستوگرام ${hist > 0 ? "مثبت" : "منفی"} و ${rising ? "در حال افزایش" : "در حال کاهش"}`);
+    }
+    pts.momentum = U().clamp(p, -20, 20);
+
+    // --- ایچیموکو (±12)
+    p = 0;
+    if (ichi) {
+      if (price > ichi.top) p += 6; else if (price < ichi.bot) p -= 6;
+      if (ichi.tenkan > ichi.kijun) p += 3; else if (ichi.tenkan < ichi.kijun) p -= 3;
+      if (ichi.chikouBull) p += 3; else if (ichi.chikouBear) p -= 3;
+      reasons.push(`ایچیموکو: قیمت ${price > ichi.top ? "بالای ابر" : price < ichi.bot ? "زیر ابر" : "داخل ابر"}`);
+    }
+    pts.ichimoku = p;
+
+    // --- حجم (±8): تأییدکننده‌ی جهت آخرین کندل
+    p = 0;
+    const cdir = sgn(last.c - last.o);
+    if (volRatio != null) {
+      if (volRatio >= 1.2) { p = 8 * cdir; reasons.push(`حجم ${volRatio.toFixed(1)}× میانگین، ${cdir > 0 ? "هم‌جهت با کندل صعودی" : cdir < 0 ? "هم‌جهت با کندل نزولی" : ""}`); }
+      else if (volRatio >= 0.9) p = 3 * cdir;
+    }
+    pts.volume = p;
+
+    // --- الگوهای کندلی (±8)
+    p = 0; patterns.forEach((x) => (p += x.dir * x.strength * 4)); pts.patterns = U().clamp(p, -8, 8);
+    patterns.filter((x) => x.dir !== 0).forEach((x) => reasons.push("الگوی کندلی: " + x.fa));
+
+    // --- واگرایی (±8)
+    pts.divergence = div === "bull" ? 8 : div === "bear" ? -8 : 0;
+    if (div) reasons.push(div === "bull" ? "واگرایی مثبت RSI" : "واگرایی منفی RSI");
+
+    // --- بولینگر (±4)
+    p = 0;
+    if (bbM != null) {
+      p += price > bbM ? 2 : -2;
+      if (squeeze) reasons.push("فشردگی باندهای بولینگر (احتمال حرکت انفجاری؛ جهت نامشخص)");
+      if (price > bbU) p += 2; else if (price < bbL) p -= 2;
+    }
+    pts.bollinger = p;
+
+    let score = Object.values(pts).reduce((s, x) => s + x, 0);
+    score = U().clamp(score, -100, 100);
+    const cats = { trend: sgn(pts.trend), structure: sgn(pts.structure), momentum: pts.momentum >= 4 ? 1 : pts.momentum <= -4 ? -1 : 0, ichimoku: sgn(pts.ichimoku) };
+    const trend = pts.trend > 0 ? "up" : pts.trend < 0 ? "down" : "flat";
+    // حمایت/مقاومت نزدیک
+    const sup = ind.nearestBelow(levels, price), res = ind.nearestAbove(levels, price);
+
+    const adxo = ind.adx(candles);
+    // رژیم: TREND (ADX≥22)، RANGE (ADX<18)، بین این دو MIXED؛ نوسان شدید = ATR٪ بسیار بالاتر از میانه‌ی اخیر
+    const regime = adxo.adx == null ? "UNKNOWN" : adxo.adx >= 22 ? "TREND" : adxo.adx < 18 ? "RANGE" : "MIXED";
+    return {
+      adx: adxo.adx, pdi: adxo.pdi, mdi: adxo.mdi, regime,
+      tf, ok: true, n, price, lastT: last.t, last: { o: last.o, h: last.h, l: last.l, c: last.c }, ema20: e20, ema50: e50, ema200: e200, rsi, macdHist: hist, macdHistPrev: histPrev,
+      atr, atrPct: atr / price, bb: { upper: bbU, lower: bbL, mid: bbM, width: bbW, squeeze }, ichi, volRatio,
+      structure: st, divergence: div, patterns, levels, support: sup, resistance: res, trend, pts, cats, score, reasons,
+    };
+  };
+  function U() { return TA.util; }
+
+  T.WEIGHTS = { "15m": 0.15, "1h": 0.30, "4h": 0.35, "1d": 0.20 };
+
+  /** ترکیب چندتایم‌فریمی. an = {'15m':..,'1h':..,'4h':..,'1d':..} */
+  T.multiTF = (an, opts = {}) => {
+    const minScore = opts.minScore ?? 30;
+    let sw = 0, sv = 0; const used = [];
+    for (const tf of Object.keys(T.WEIGHTS)) if (an[tf] && an[tf].ok) { sw += T.WEIGHTS[tf]; sv += T.WEIGHTS[tf] * an[tf].score; used.push(tf); }
+    const score = sw ? sv / sw : 0;
+    const dir = score >= minScore ? 1 : score <= -minScore ? -1 : 0;
+    const h1 = an["1h"], h4 = an["4h"], d1 = an["1d"], m15 = an["15m"];
+    const has = (a) => a && a.ok;
+    const confirm4h = has(h4) && dir !== 0 && dir * h4.score >= 15;
+    const dailyConflict = has(d1) && dir !== 0 && dir * d1.score <= -40;
+    const timingAgainst = has(m15) && dir !== 0 && dir * m15.score <= -40;
+    let catsAgree = 0;
+    if (has(h1) && dir !== 0) catsAgree = Object.values(h1.cats).filter((c) => c === dir).length;
+    const regime1h = has(h1) ? h1.regime : "UNKNOWN", regime4h = has(h4) ? h4.regime : "UNKNOWN";
+    return { regime1h, regime4h, score, dir, used, confirm4h, dailyConflict, timingAgainst, catsAgree, tfScores: Object.fromEntries(used.map((t) => [t, an[t].score])) };
+  };
+
+  TA.technical = T;
+  if (typeof module !== "undefined" && module.exports) module.exports = T;
+})(typeof self !== "undefined" ? self : globalThis);
+
+</script>
+<script>
+/* risk.js — تنظیمات پیش‌فرض، محاسبه حجم، کارمزد/لغزش، کنترل ریسک مجموع */
+(function (root) {
+  const TA = (root.TA = root.TA || {});
+  const U = () => TA.util;
+  const R = {};
+
+  R.DEFAULT_SETTINGS = {
+    exchange: "LBank", balance: 145, currency: "USDT",
+    enableSpot: true, enableFutures: true, leverage: 1, riskLevel: "medium",
+    riskPct: 0.5, maxRiskPct: 1, maxOpenRiskPct: 2, maxOpenTrades: 1,
+    minRR: 2, minTechScore: 30, minFinalScore: 60,
+    // وزن‌ها (قابل تنظیم؛ هنگام استفاده نرمال می‌شوند)
+    weights: { tech: 50, news: 25, calendar: 15, quality: 10 },
+    // کارمزد و لغزش (درصد) — تخمینی و قابل ویرایش؛ نرخ واقعی حساب LBank خودت را وارد کن
+    fees: { spotMaker: 0.10, spotTaker: 0.10, futMaker: 0.02, futTaker: 0.06 },
+    slippagePct: 0.05,
+    orderValidityHours: 8, marketOrderValidityMin: 15,
+    maxPriceAgeSec: 180, maxSignalAgeMin: 30, newsMaxAgeHours: 72, macroMaxAgeHours: 24,
+    // مشخصات قرارداد/سفارش به‌ازای هر نماد: { minQty, step, minNotional, verified }
+    specs: {},
+    scanTimes: ["08:30", "13:00", "18:00"], scheduleEnabled: false,
+    paperMode: true,
+  };
+
+  R.riskLevelAdjust = (level) => (level === "low" ? { scoreAdd: 8, riskMult: 0.8 } : level === "high" ? { scoreAdd: -5, riskMult: 1 } : { scoreAdd: 0, riskMult: 1 });
+
+  R.feeRate = (settings, market, kind) => {
+    const f = settings.fees || R.DEFAULT_SETTINGS.fees;
+    const v = market === "futures" ? (kind === "maker" ? f.futMaker : f.futTaker) : (kind === "maker" ? f.spotMaker : f.spotTaker);
+    return v / 100;
+  };
+
+  /** هزینه‌ی رفت‌وبرگشت به ازای هر واحد دارایی (کارمزد دو طرف + لغزش) — تقریب با قیمت ورود */
+  R.costPerUnit = ({ entry, market, orderType, settings }) => {
+    const entryKind = orderType === "LIMIT" ? "maker" : "taker";
+    const fee = R.feeRate(settings, market, entryKind) + R.feeRate(settings, market, "taker"); // خروج SL/Market همیشه taker
+    const slip = (settings.slippagePct / 100) * (orderType === "LIMIT" ? 1 : 2); // لغزش ورود فقط برای Market/Stop
+    return entry * (fee + slip);
+  };
+
+  /** حجم بر اساس ریسک: Qty = Risk / (فاصله SL + هزینه‌ها) */
+  R.calcPosition = ({ balance, riskPct, entry, sl, side, market, orderType, settings, spec }) => {
+    const out = { ok: false, reason: "" };
+    if (![balance, riskPct, entry, sl].every(U().isNum) || balance <= 0 || riskPct <= 0) { out.reason = "ورودی نامعتبر"; return out; }
+    const dist = Math.abs(entry - sl);
+    if (!(dist > 0)) { out.reason = "فاصله ورود تا حد ضرر صفر است"; return out; }
+    if ((side === "long" && sl >= entry) || (side === "short" && sl <= entry)) { out.reason = "جهت حد ضرر با جهت معامله سازگار نیست"; return out; }
+    const leverage = market === "futures" ? Math.max(1, settings.leverage || 1) : 1;
+    const riskAmount = balance * (riskPct / 100);
+    const cost = R.costPerUnit({ entry, market, orderType, settings });
+    const lossPerUnit = dist + cost;
+    let qty = riskAmount / lossPerUnit, capped = false;
+    const maxNotional = balance * leverage * 0.98; // ۲٪ حاشیه برای کارمزد
+    if (qty * entry > maxNotional) { qty = maxNotional / entry; capped = true; }
+    const sp = spec || {};
+    if (sp.step) qty = U().floorToStep(qty, sp.step); else qty = U().truncate(qty, 6);
+    const notional = qty * entry;
+    const specVerified = !!(sp.verified && sp.step);
+    if (!(qty > 0)) { out.reason = "حجم محاسبه‌شده صفر شد"; return out; }
+    if (sp.minQty && qty < sp.minQty) { out.reason = `حجم ${qty} کمتر از حداقل مجاز ${sp.minQty} است؛ با ریسک فعلی قابل اجرا نیست`; return out; }
+    if (sp.minNotional && notional < sp.minNotional) { out.reason = `ارزش سفارش ${notional.toFixed(2)} کمتر از حداقل ${sp.minNotional} USDT است`; return out; }
+    // در Futures: فاصله تا لیکوییدیشن (تقریبی، بدون مارجین نگهداری)
+    if (market === "futures" && leverage > 1 && dist >= (entry / leverage) * 0.8) { out.reason = "حد ضرر به قیمت لیکوییدیشن (با اهرم فعلی) خیلی نزدیک/عبورکرده است"; return out; }
+    const actualRisk = qty * lossPerUnit;
+    const feeEntry = qty * entry * R.feeRate(settings, market, orderType === "LIMIT" ? "maker" : "taker");
+    const feeExitSL = qty * sl * R.feeRate(settings, market, "taker");
+    return {
+      ok: true, qty, notional, margin: notional / leverage, leverage, riskAmount, actualRisk,
+      actualRiskPct: (actualRisk / balance) * 100, lossPerUnit, costPerUnit: cost, feeEstimate: feeEntry + feeExitSL,
+      capped, specVerified, riskWasReduced: actualRisk < riskAmount * 0.95,
+    };
+  };
+
+  /** نسبت سود به زیان خالص (پس از کارمزد و لغزش) */
+  R.rrNet = ({ entry, sl, tp, market, orderType, settings }) => {
+    const cost = R.costPerUnit({ entry, market, orderType, settings });
+    const risk = Math.abs(entry - sl) + cost, reward = Math.abs(tp - entry) - cost;
+    return { gross: Math.abs(tp - entry) / Math.abs(entry - sl), net: reward / risk, cost };
+  };
+  /** فاصله‌ی TP1 لازم تا RR خالص دقیقاً برابر minRR شود */
+  R.tp1Distance = ({ dist, entry, market, orderType, settings, minRR }) => {
+    const cost = R.costPerUnit({ entry, market, orderType, settings });
+    return minRR * (dist + cost) + cost;
+  };
+
+  /** کنترل ریسک مجموع: معاملات باز + سفارش‌های ثبت‌شده */
+  R.checkExposure = ({ openRisk, newRisk, balance, settings, openCount }) => {
+    const reasons = []; let ok = true;
+    const maxTrade = balance * (settings.maxRiskPct / 100), maxOpen = balance * (settings.maxOpenRiskPct / 100);
+    if (newRisk > maxTrade + 1e-9) { ok = false; reasons.push(`ریسک معامله (${newRisk.toFixed(3)}) از سقف ${maxTrade.toFixed(3)} بیشتر است`); }
+    if (openRisk + newRisk > maxOpen + 1e-9) { ok = false; reasons.push(`ریسک کل باز (${(openRisk + newRisk).toFixed(3)}) از سقف ${maxOpen.toFixed(3)} فراتر می‌رود`); }
+    const capacityFull = openCount >= settings.maxOpenTrades;
+    if (capacityFull) { ok = false; reasons.push(`سقف ${settings.maxOpenTrades} معامله/سفارش هم‌زمان پر است`); }
+    return { ok, reasons, capacityFull };
+  };
+
+  TA.risk = R;
+  if (typeof module !== "undefined" && module.exports) module.exports = R;
+})(typeof self !== "undefined" ? self : globalThis);
+
+</script>
+<script>
+/* macro.js — تحلیل خبر و تقویم اقتصادی
+   • طبقه‌بندی قاعده‌محور (کلیدواژه + شرط جهت)، نه مدل زبانی؛ برای تیتر خالی اطمینان محدود می‌شود.
+   • حذف خبر تکراری، علامت‌گذاری خبر قدیمی/بی‌تاریخ، تشخیص تناقض
+   • تقویم: ساعت تهران، زمان باقی‌مانده، ریسک رویداد برای هر دارایی */
+(function (root) {
+  const TA = (root.TA = root.TA || {});
+  const U = () => TA.util;
+  const M = {};
+
+  M.ASSET_CLASS = { BTC: "crypto", ETH: "crypto", SOL: "crypto", BNB: "crypto", XRP: "crypto", XAU: "gold", XAG: "silver", WTI: "oil", BRENT: "oil" };
+  const CRYPTO_ASSETS = ["BTC", "ETH", "SOL", "BNB", "XRP"];
+  const CLASS_ASSETS = { crypto: CRYPTO_ASSETS, gold: ["XAU"], silver: ["XAG"], oil: ["WTI", "BRENT"] };
+  const COIN_MENTION = { BTC: /bitcoin|\bbtc\b|بیت.?کوین/, ETH: /ethereum|\beth\b|ether\b|اتریوم/, SOL: /solana|\bsol\b/, XRP: /\bxrp\b|ripple/, BNB: /\bbnb\b|binance coin|bnb chain/ };
+  M.IMPORTANCE_LABEL = { 0: "—", 1: "کم", 2: "متوسط", 3: "زیاد", 4: "بسیار زیاد" };
+  const IMP_W = { 1: 0.4, 2: 1, 3: 2.2, 4: 3.5 };
+  const DIR_FA = { 1: "مثبت", [-1]: "منفی", 0: "خنثی" };
+  const CLASS_FA = { crypto: "رمزارز", gold: "طلا", silver: "نقره", oil: "نفت" };
+
+  const GEO = /(iran|israel|hormuz|middle east|houthi|red sea|gaza|lebanon|russia|ukraine|taiwan|north korea|ایران|اسرائیل|خاورمیانه|تنگه هرمز|حوثی)/;
+  const CRYPTO_T = /(bitcoin|\bbtc\b|ethereum|\beth\b|crypto|solana|\bxrp\b|ripple|binance|\bbnb\b|stablecoin|بیت.?کوین|اتریوم|رمزارز|کریپتو)/;
+  const INFL = /(inflation|\bcpi\b|\bppi\b|\bpce\b|consumer prices?|producer prices?|تورم|شاخص قیمت)/;
+  const JOBS = /(payrolls?|\bnfp\b|jobs report|jobless claims|unemployment|employment|اشتغال|بیکاری)/;
+  const OILT = /(crude|\boil\b|brent|\bwti\b|opec|\beia\b|petroleum|نفت|اوپک)/;
+
+  // هر قانون: همه‌ی شرط‌های all باید برقرار و unless نباید برقرار باشد
+  const RULES = [
+    { id: "fed_hawkish", fa: "سیاست پولی انقباضی", all: [/(rate hike|raises? (interest )?rates?|hawkish|higher for longer|tightening|افزایش نرخ بهره|سیاست انقباضی)/], imp: 4, hz: "ساعت تا روزها", fx: { crypto: -1, gold: -1, silver: -1 } },
+    { id: "fed_dovish", fa: "سیاست پولی انبساطی", all: [/(rate cuts?|cuts? (interest )?rates?|dovish|easing cycle|pivot|کاهش نرخ بهره|سیاست انبساطی)/], unless: /(oil|output|production|crude|opec)/, imp: 4, hz: "ساعت تا روزها", fx: { crypto: 1, gold: 1, silver: 1 } },
+    { id: "fed_event", fa: "رویداد/اظهارنظر بانک مرکزی آمریکا", all: [/(fomc|federal reserve|fed chair|powell|federal open market|فدرال رزرو)/], imp: 3, hz: "ساعت تا روزها", fx: {}, topicAssets: ["crypto", "gold", "silver"] },
+    { id: "inflation_hot", fa: "تورم بالاتر از انتظار", all: [INFL, /(hotter|higher than expected|above expectations|accelerat|rises?|jumps?|surges?|climbs?|increases?|بالاتر از انتظار|افزایش)/], unless: /(cooler|lower than expected|below expectations)/, imp: 3, hz: "ساعت تا روزها", fx: { crypto: -1, gold: -1, silver: -1 } },
+    { id: "inflation_cool", fa: "تورم کمتر از انتظار", all: [INFL, /(cooler|lower than expected|below expectations|eases|slows|falls?|declines?|drops?|softer|کمتر از انتظار|کاهش)/], imp: 3, hz: "ساعت تا روزها", fx: { crypto: 1, gold: 1, silver: 1 } },
+    { id: "jobs_strong", fa: "بازار کار قوی‌تر از انتظار", all: [JOBS, /(beats?|stronger than expected|surges?|jumps?|better than expected|unemployment (falls|drops)|بهتر از انتظار)/], imp: 3, hz: "ساعت تا روزها", fx: { crypto: -1, gold: -1, silver: -1 } },
+    { id: "jobs_weak", fa: "بازار کار ضعیف‌تر از انتظار", all: [JOBS, /(misses?|weaker than expected|worse than expected|unemployment (rises|climbs|jumps)|layoffs|ضعیف‌تر از انتظار)/], imp: 3, hz: "ساعت تا روزها", fx: { crypto: 1, gold: 1, silver: 1 } },
+    { id: "usd_up", fa: "تقویت دلار/افزایش بازده اوراق", all: [/(treasury yields? (rise|jump|surge|climb)|yields? (rise|jump|surge|climb)|dollar (rallies|strengthens|surges|gains)|dxy (rises|jumps))/], imp: 2, hz: "ساعت تا روزها", fx: { crypto: -1, gold: -1, silver: -1 } },
+    { id: "usd_down", fa: "تضعیف دلار/کاهش بازده اوراق", all: [/(treasury yields? (fall|drop|slide|tumble)|yields? (fall|drop|slide|tumble)|dollar (weakens|slides|falls|slumps)|dxy (falls|drops))/], imp: 2, hz: "ساعت تا روزها", fx: { crypto: 1, gold: 1, silver: 1 } },
+    { id: "oil_bearish", fa: "عرضه بیشتر/تقاضای ضعیف نفت", all: [OILT, /(inventor(y|ies) (build|rise|increase|jump)|stocks? (rise|build|increase)|(raises?|increases?|boosts?) (output|production)|output (increase|rise|hike)|supply glut|oversupply|demand (weak|falls?|drops?|slump)|production increase|ذخایر.*افزایش)/], imp: 3, hz: "ساعت تا هفته", fx: { oil: -1 } },
+    { id: "oil_bullish", fa: "کاهش عرضه/تقاضای قوی نفت", all: [OILT, /(inventor(y|ies) (draw|fall|drop|decline)|stocks? (fall|draw|drop)|cuts? (output|production)|production cuts?|supply (disruption|cut|shortage)|outage|demand (rises|jumps|strong)|کاهش تولید|کاهش ذخایر)/], imp: 3, hz: "ساعت تا هفته", fx: { oil: 1 } },
+    { id: "geo_deesc", fa: "کاهش تنش ژئوپلیتیک", all: [GEO, /(ceasefire|de-escalat|truce|peace (deal|talks)|agreement reached|آتش.?بس|کاهش تنش|توافق)/], imp: 3, hz: "روزها", fx: { oil: -1, gold: -1, silver: -1, crypto: 1 } },
+    { id: "geo_esc", fa: "تشدید تنش ژئوپلیتیک", all: [GEO, /(attack|strike|missile|escalat|\bwar\b|retaliat|tension|threat|blockade|sanction|drone|حمله|تشدید|جنگ|تنش|تحریم)/], unless: /(ceasefire|de-escalat|truce|peace|آتش.?بس|کاهش تنش)/, imp: 3, impBoost: /(\bwar\b|missile|hormuz|attack|strike|حمله|هرمز)/, hz: "روزها", fx: { oil: 1, gold: 1, silver: 1, crypto: -1 } },
+    { id: "sanctions_oil", fa: "تحریم/محدودیت انرژی", all: [/(sanctions?|embargo|تحریم)/, /(oil|crude|energy|petroleum|نفت|انرژی)/], imp: 3, hz: "روزها تا هفته", fx: { oil: 1 } },
+    { id: "crypto_bull", fa: "خبر مثبت رمزارزی", all: [CRYPTO_T, /(etf (inflows?|approval|approved)|record inflows?|institutional (buying|adoption|demand)|adopts?|approves?|all.time high|rallies|rally|surges?|treasury reserve|buys? (bitcoin|btc))/], unless: /(outflows?|\bban\b|hack|exploit|lawsuit|crackdown)/, imp: 3, hz: "ساعت تا روزها", fx: { crypto: 1 } },
+    { id: "crypto_bear", fa: "خبر منفی رمزارزی", all: [CRYPTO_T, /(outflows?|\bbans?\b|crackdown|hack(ed|s)?|exploit|stolen|lawsuit|sues|charges|bankrupt|insolven|delist|collapse|plunge|crash|liquidations?|بن|هک)/], imp: 3, hz: "ساعت تا روزها", fx: { crypto: -1 } },
+    { id: "gold_up", fa: "خبر صعودی فلزات گران‌بها", all: [/(gold|silver|bullion|طلا|نقره)/, /(record|rally|rallies|surges?|jumps?|safe.haven demand|central banks? (buying|purchases))/], imp: 2, hz: "ساعت تا روزها", fx: { gold: 1, silver: 1 } },
+    { id: "gold_down", fa: "خبر نزولی فلزات گران‌بها", all: [/(gold|silver|bullion|طلا|نقره)/, /(slumps?|falls?|drops?|tumbles?|sell.?off|slides?)/], imp: 2, hz: "ساعت تا روزها", fx: { gold: -1, silver: -1 } },
+  ];
+
+  const OFFICIAL = /(federalreserve|bls\.gov|eia\.gov|ecb\.europa|treasury\.gov|sec\.gov)/i;
+  const stripHtml = (s) => String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/\s+/g, " ").trim();
+  M.stripHtml = stripHtml;
+
+  /** پارس RSS/Atom بدون DOMParser (قابل تست در Node) */
+  M.parseFeed = (xml, feed = {}) => {
+    xml = String(xml || "");
+    if (!/<rss|<feed|<rdf:RDF/i.test(xml)) throw new Error("پاسخ، RSS/Atom معتبر نیست");
+    const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || xml.match(/<entry[\s>][\s\S]*?<\/entry>/gi) || [];
+    const tag = (b, t) => { const m = b.match(new RegExp("<" + t + "[^>]*>([\\s\\S]*?)</" + t + ">", "i")); return m ? stripHtml(m[1]) : ""; };
+    return blocks.slice(0, 25).map((b) => {
+      let link = tag(b, "link"); const lh = b.match(/<link[^>]*href=["']([^"']+)["']/i); if (!link && lh) link = lh[1];
+      const d = tag(b, "pubDate") || tag(b, "published") || tag(b, "updated") || tag(b, "dc:date");
+      const ts = d ? Date.parse(d) : NaN;
+      const src = tag(b, "source");
+      return { title: tag(b, "title"), summary: tag(b, "description") || tag(b, "summary") || tag(b, "content"), link, publishedAt: Number.isFinite(ts) ? ts : null, source: src || feed.name || "", feed: feed.name || "" };
+    }).filter((x) => x.title);
+  };
+
+  /** طبقه‌بندی یک خبر */
+  M.classifyNews = (item) => {
+    const text = (item.title + " " + (item.summary || "")).toLowerCase();
+    const hits = RULES.filter((r) => r.all.every((re) => re.test(text)) && !(r.unless && r.unless.test(text)));
+    const classes = {}; let imp = 1; const topicClasses = new Set();
+    for (const r of hits) {
+      let ri = r.imp; if (r.impBoost && r.impBoost.test(text)) ri = Math.min(4, ri + 1);
+      imp = Math.max(imp, ri);
+      Object.entries(r.fx).forEach(([c, d]) => { classes[c] = (classes[c] || 0) + d; });
+      (r.topicAssets || []).forEach((c) => topicClasses.add(c));
+    }
+    Object.keys(classes).forEach((c) => (classes[c] = Math.sign(classes[c])));
+    const official = OFFICIAL.test(item.link || "") || OFFICIAL.test(item.feed || "") || /federal reserve|bls|eia|ecb/i.test(item.feed || "");
+    if (official && hits.length) imp = Math.min(4, imp + 1);
+    const summaryLen = (item.summary || "").length;
+    const headlineOnly = summaryLen < 40;
+    let conf = hits.length ? Math.min(75, 55 + 8 * (hits.length - 1)) : 10;
+    if (official) conf += 10;
+    if (headlineOnly) conf = Math.min(conf, 50);
+    const mention = {}; CRYPTO_ASSETS.forEach((a) => (mention[a] = COIN_MENTION[a].test(text)));
+    const anyMention = Object.values(mention).some(Boolean);
+    const assetEffects = {};
+    for (const [cls, dir] of Object.entries(classes)) {
+      if (!dir) continue;
+      for (const a of CLASS_ASSETS[cls] || []) {
+        let w = 1;
+        if (cls === "crypto" && anyMention) w = mention[a] ? 1 : 0.5;
+        assetEffects[a] = dir * w * (headlineOnly ? 0.6 : 1);
+      }
+    }
+    const affected = new Set(Object.keys(assetEffects));
+    topicClasses.forEach((c) => (CLASS_ASSETS[c] || []).forEach((a) => affected.add(a)));
+    const dirLabel = Object.keys(classes).length ? Object.entries(classes).map(([c, d]) => `${CLASS_FA[c]}: ${DIR_FA[d]}`).join(" | ") : "خنثی/نامشخص";
+    const hz = hits.length ? hits[0].hz : "نامشخص";
+    return {
+      importance: imp, importanceLabel: M.IMPORTANCE_LABEL[imp], classes, assetEffects, assets: [...affected], directionLabel: dirLabel,
+      horizon: hz, confidence: conf, headlineOnly, official, rules: hits.map((r) => r.id), ruleLabels: hits.map((r) => r.fa),
+      note: headlineOnly ? "فقط تیتر/خلاصه کوتاه در دسترس است؛ جزئیات تأییدنشده و نتیجه قطعی نیست." : "",
+    };
+  };
+
+  /** نرمال‌سازی: حذف تکراری، سن خبر، قدیمی/بی‌تاریخ */
+  M.normalizeNews = (raw, now, opts = {}) => {
+    const maxAgeMs = (opts.maxAgeHours ?? 72) * 3600000;
+    const sorted = raw.slice().sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
+    const kept = [];
+    for (const it of sorted) {
+      const tk = U().tokens(it.title), nt = U().normTitle(it.title);
+      const dup = kept.find((k) => k._nt === nt || U().jaccard(k._tk, tk) >= 0.6);
+      if (dup) { dup.dupCount = (dup.dupCount || 0) + 1; if (!dup.alsoFrom.includes(it.source)) dup.alsoFrom.push(it.source); continue; }
+      const futureBad = it.publishedAt && it.publishedAt > now + 3600000;
+      const noDate = !it.publishedAt || futureBad;
+      const ageMs = noDate ? null : now - it.publishedAt;
+      const cl = M.classifyNews(it);
+      kept.push({
+        id: U().normTitle(it.title).slice(0, 60), title: it.title, summary: it.summary || "", source: it.source, feed: it.feed, link: it.link,
+        publishedAt: noDate ? null : it.publishedAt, fetchedAt: opts.fetchedAt ?? now, updatedAt: opts.fetchedAt ?? now,
+        ageMs, noDate, old: !noDate && ageMs > maxAgeMs, dupCount: 0, alsoFrom: [it.source], ...cl, _nt: nt, _tk: tk,
+      });
+    }
+    kept.forEach((k) => { delete k._nt; delete k._tk; });
+    return kept;
+  };
+
+  /** اثر اخبار بر یک دارایی: امتیاز در بازه -1..1، با وزن اهمیت × اطمینان × تازگی */
+  M.newsScoreFor = (items, assetId, now, opts = {}) => {
+    const maxAge = (opts.maxAgeHours ?? 72) * 3600000;
+    let pos = 0, neg = 0, n = 0; const used = [];
+    for (const it of items || []) {
+      if (it.old || it.noDate) continue;
+      const e = it.assetEffects && it.assetEffects[assetId];
+      if (!e) continue;
+      const age = now - it.publishedAt; if (age > maxAge || age < -3600000) continue;
+      const w = IMP_W[it.importance] * (it.confidence / 100) * Math.exp(-Math.max(0, age) / (24 * 3600000));
+      if (e > 0) pos += e * w; else neg += -e * w;
+      n++; used.push({ title: it.title, effect: e, w, importance: it.importance, link: it.link });
+    }
+    const total = pos + neg, net = pos - neg;
+    const score = Math.tanh(net / 2.5);
+    const conflict = total > 0 && pos >= 0.35 * total && neg >= 0.35 * total && Math.min(pos, neg) >= 0.8;
+    return { score, n, pos, neg, conflict, used: used.sort((a, b) => b.w - a.w).slice(0, 5) };
+  };
+
+  /** فهرست تناقض‌ها برای نمایش در UI */
+  M.findContradictions = (items, now) => {
+    const out = [];
+    for (const cls of Object.keys(CLASS_ASSETS)) {
+      const rel = (items || []).filter((x) => !x.old && !x.noDate && x.importance >= 2 && x.classes && x.classes[cls]);
+      const p = rel.filter((x) => x.classes[cls] > 0), q = rel.filter((x) => x.classes[cls] < 0);
+      if (p.length && q.length) out.push({ cls, clsFa: CLASS_FA[cls], positive: p.slice(0, 2).map((x) => x.title), negative: q.slice(0, 2).map((x) => x.title) });
+    }
+    return out;
+  };
+
+  // ------------------------- تقویم اقتصادی -------------------------
+  const KEY_EVENT = /(fomc|federal funds|interest rate decision|rate statement|monetary policy|\bcpi\b|core cpi|\bppi\b|\bpce\b|non.?farm|\bnfp\b|unemployment rate|\bgdp\b|retail sales|powell|fed chair|opec)/i;
+  M.normalizeCalendar = (raw, now) => {
+    const out = [];
+    for (const x of raw || []) {
+      const ts = Date.parse(x.date); if (!Number.isFinite(ts)) continue;
+      const title = String(x.title || x.event || "").trim(); if (!title) continue;
+      const impact = String(x.impact || "").toLowerCase();
+      let importance = impact === "high" ? 3 : impact === "medium" ? 2 : impact === "low" ? 1 : 0;
+      const country = String(x.country || "—").toUpperCase();
+      if (importance >= 3 && country === "USD" && KEY_EVENT.test(title)) importance = 4;
+      const assets = new Set();
+      if (country === "USD") { CRYPTO_ASSETS.forEach((a) => assets.add(a)); ["XAU", "XAG", "WTI", "BRENT", "DXY"].forEach((a) => assets.add(a)); }
+      else if (importance >= 3) { ["XAU", "XAG", "DXY"].forEach((a) => assets.add(a)); if (["CNY", "EUR"].includes(country)) assets.add("WTI"); }
+      if (/crude oil|opec|oil inventor/i.test(title)) { assets.add("WTI"); assets.add("BRENT"); }
+      const actual = x.actual === undefined || x.actual === null || x.actual === "" ? "" : String(x.actual);
+      out.push({
+        id: country + "|" + title + "|" + ts, ts, tehran: U().tehranStr(ts), country, title, impactRaw: impact, importance, importanceLabel: M.IMPORTANCE_LABEL[importance],
+        previous: x.previous ?? "", forecast: x.forecast ?? "", actual, assets: [...assets], released: ts <= now, remainingMs: ts - now,
+      });
+    }
+    return out.sort((a, b) => a.ts - b.ts);
+  };
+  M.calendarWindow = (events, hours, now) => events.filter((e) => e.ts >= now && e.ts <= now + hours * 3600000);
+
+  /** ریسک رویداد برای یک دارایی */
+  M.eventRisk = (events, assetId, now, opts = {}) => {
+    const fresh = opts.fresh !== false && Array.isArray(events);
+    if (!fresh) return { available: false, score: 40, riskMult: 0.75, block: false, preferLimit: false, notes: ["تقویم اقتصادی در دسترس/تازه نیست؛ نبود داده به معنی نبود ریسک نیست (حجم ۲۵٪ کاهش یافت)."], next: null, level: "نامشخص" };
+    const rel = events.filter((e) => e.importance >= 2 && e.assets.includes(assetId));
+    let block = false, riskMult = 1, preferLimit = false, score = 90, level = "عادی"; const notes = [];
+    const H = 3600000, MIN = 60000;
+    for (const e of rel) {
+      const dt = e.ts - now;
+      if (e.importance >= 3 && dt >= -30 * MIN && dt <= 2 * H) { block = true; score = 0; level = "بسیار بالا"; notes.push(`رویداد مهم «${e.title}» (${e.country}) ${dt >= 0 ? "تا " + U().humanDuration(dt) + " دیگر" : "همین اکنون منتشر شده"}؛ ورود جدید ممنوع.`); }
+      else if (e.importance === 4 && dt > 2 * H && dt <= 4 * H) { block = true; score = Math.min(score, 10); level = "بسیار بالا"; notes.push(`رویداد بسیار مهم «${e.title}» تا ${U().humanDuration(dt)} دیگر؛ ورود جدید ممنوع.`); }
+      else if (e.importance >= 3 && dt > 0 && dt <= 6 * H) { riskMult = Math.min(riskMult, 0.5); preferLimit = true; score = Math.min(score, 30); if (level !== "بسیار بالا") level = "بالا"; notes.push(`رویداد مهم «${e.title}» تا ${U().humanDuration(dt)} دیگر؛ حجم ۵۰٪ و فقط سفارش شرطی.`); }
+      else if (e.importance >= 3 && dt > 0 && dt <= 24 * H) { riskMult = Math.min(riskMult, 0.75); score = Math.min(score, 55); if (level === "عادی") level = "متوسط"; notes.push(`رویداد مهم «${e.title}» طی ۲۴ ساعت آینده؛ حجم ۲۵٪ کاهش یافت.`); }
+      else if (e.importance === 2 && dt > 0 && dt <= 2 * H) { riskMult = Math.min(riskMult, 0.75); score = Math.min(score, 70); notes.push(`رویداد با اهمیت متوسط «${e.title}» نزدیک است.`); }
+      else if (e.importance === 2 && dt > 0 && dt <= 24 * H) { score = Math.min(score, 80); }
+    }
+    const next = rel.filter((e) => e.ts > now).sort((a, b) => a.ts - b.ts)[0] || null;
+    if (!notes.length) notes.push("رویداد مهم مرتبطی در ۲۴ ساعت آینده در تقویم دریافتی وجود ندارد.");
+    return { available: true, score, riskMult, block, preferLimit, notes, next, level };
+  };
+
+  /** اثر انتشار واقعی در برابر پیش‌بینی (فقط اگر منبع «actual» بدهد) */
+  M.surpriseScore = (events, assetId, now) => {
+    const cls = M.ASSET_CLASS[assetId]; if (!cls) return 0;
+    const num = (v) => { const m = String(v ?? "").replace(/,/g, "").match(/[-+]?\d*\.?\d+/); return m ? Number(m[0]) : null; };
+    let s = 0;
+    for (const e of events || []) {
+      if (!e.released || now - e.ts > 8 * 3600000 || e.importance < 2 || !e.assets.includes(assetId)) continue;
+      const a = num(e.actual), f = num(e.forecast); if (a === null || f === null || a === f) continue;
+      const up = a > f, t = e.title.toLowerCase(); let d = 0;
+      if (/crude oil inventor/.test(t)) d = cls === "oil" ? (up ? -1 : 1) : 0;
+      else if (/cpi|ppi|pce|inflation/.test(t)) d = up ? -1 : 1;
+      else if (/non.?farm|payroll|employment change/.test(t)) d = up ? -1 : 1;
+      else if (/unemployment rate|jobless/.test(t)) d = up ? 1 : -1;
+      if (cls === "oil" && !/crude/.test(t)) d = 0;
+      s += d;
+    }
+    return U().clamp(s / 2, -1, 1);
+  };
+
+  TA.macro = M;
+  if (typeof module !== "undefined" && module.exports) module.exports = M;
+})(typeof self !== "undefined" ? self : globalThis);
+
+</script>
+<script>
+/* signal.js — ادغام تکنیکال + خبر + تقویم + کیفیت داده و صدور دستور معاملاتی
+   قانون اصلی: WAIT پیش‌فرض نیست. اگر شرایط مجاز باشد، BUY/SELL یا سفارش شرطی صادر می‌شود؛
+   اگر داده معتبر نباشد یا یکی از «دروازه‌ها» رد شود، دستور ساخته نمی‌شود. */
+(function (root) {
+  const TA = (root.TA = root.TA || {});
+  const U = () => TA.util, R = () => TA.risk, T = () => TA.technical, I = () => TA.ind, M = () => TA.macro;
+  const S = {};
+
+  const ACTION = {
+    long: { MARKET: "BUY NOW", LIMIT: "PLACE BUY LIMIT", STOP: "PLACE BUY STOP" },
+    short: { MARKET: "SELL NOW", LIMIT: "PLACE SELL LIMIT", STOP: "PLACE SELL STOP" },
+  };
+  S.ACTION_FA = {
+    "BUY NOW": "خرید در قیمت بازار", "SELL NOW": "فروش در قیمت بازار", "PLACE BUY LIMIT": "ثبت سفارش خرید محدود", "PLACE SELL LIMIT": "ثبت سفارش فروش محدود",
+    "PLACE BUY STOP": "ثبت سفارش خرید توقفی", "PLACE SELL STOP": "ثبت سفارش فروش توقفی", "HOLD POSITION": "نگهداری معامله", "MODIFY ORDER": "اصلاح سفارش",
+    "CANCEL ORDER": "لغو سفارش", "CLOSE POSITION": "بستن معامله", WAIT: "فعلاً عدم ورود", "HOLD ORDER": "حفظ سفارش",
+  };
+  const fmt = (n) => U().fmt(n);
+
+  // ---------------------------------------------------------------- برنامه ورود/حد ضرر/اهداف
+  S.planEntry = ({ side, price, a1h, a4h, mtf, settings, market, preferLimit }) => {
+    const s = side === "long" ? 1 : -1, atr = a1h.atr, px = price, st = a1h.structure;
+    const fail = (r) => ({ ok: false, blockReason: r });
+    if (!(atr > 0)) return fail("ATR نامعتبر");
+    const ema20 = a1h.ema20, ema50 = a1h.ema50;
+    const levels = [...(a1h.levels || []), ...((a4h && a4h.levels) || [])];
+    const sw = s > 0 ? st.lastLow : st.lastHigh;
+    const swP = sw && (s > 0 ? sw.p < px : sw.p > px) ? sw.p : null;
+    const inZone = s > 0 ? px <= ema20 + 0.35 * atr && px >= ema50 - 0.2 * atr : px >= ema20 - 0.35 * atr && px <= ema50 + 0.2 * atr;
+    const extended = s > 0 ? px - ema20 > 1.5 * atr || a1h.rsi > 75 : ema20 - px > 1.5 * atr || a1h.rsi < 25;
+    const turning = (a1h.macdHist - (a1h.macdHistPrev ?? a1h.macdHist)) * s >= 0;
+
+    // لنگرهای پولبک (نزدیک‌ترین به قیمت)
+    const anchors = [];
+    [[ema20, "EMA20 (۱ساعته)"], [ema50, "EMA50 (۱ساعته)"], [a1h.bb && a1h.bb.mid, "میانه بولینگر"]].forEach(([v, l]) => {
+      if (v && (s > 0 ? v < px - 0.25 * atr : v > px + 0.25 * atr)) anchors.push({ p: v, label: l });
+    });
+    levels.filter((l) => l.touches >= 2).forEach((l) => {
+      if (s > 0 ? l.price < px - 0.25 * atr : l.price > px + 0.25 * atr) anchors.push({ p: l.price, label: s > 0 ? "سطح حمایت" : "سطح مقاومت" });
+    });
+    const roomOk = (a) => (swP == null ? true : s > 0 ? a.p > swP + 0.5 * atr : a.p < swP - 0.5 * atr);
+    const anchor = anchors.filter((a) => roomOk(a) && Math.abs(px - a.p) <= 3 * atr).sort((a, b) => (s > 0 ? b.p - a.p : a.p - b.p))[0];
+    const brk = s > 0 ? I().nearestAbove(levels, px, 2) : I().nearestBelow(levels, px, 2);
+    const brkOk = brk && Math.abs(brk.price - px) <= 1.2 * atr && !extended && ((a1h.volRatio ?? 1) >= 1 || (a1h.bb && a1h.bb.squeeze));
+
+    let type, entry, why;
+    if (inZone && !extended && !preferLimit && !mtf.timingAgainst && turning) {
+      type = "MARKET"; entry = px; why = "قیمت داخل ناحیه ارزش (بین EMA20 و EMA50) است و مومنتوم ۱ساعته در جهت معامله چرخیده؛ ورود در قیمت بازار.";
+    } else if (inZone && !extended && !preferLimit && a1h.last) {
+      // پولبک هنوز تمام نشده: سفارش توقفی بالاتر/پایین‌تر از کندل آخر؛ فقط با ازسرگیری حرکت فعال می‌شود
+      type = "STOP"; entry = s > 0 ? a1h.last.h + 0.1 * atr : a1h.last.l - 0.1 * atr;
+      why = `قیمت در ناحیه ارزش است ولی مومنتوم هنوز برنگشته؛ سفارش توقفی ${s > 0 ? "بالای سقف" : "زیر کف"} کندل آخر تا فقط با ازسرگیری روند فعال شود.`;
+    } else if (brkOk && !preferLimit) {
+      type = "STOP"; entry = brk.price + s * 0.1 * atr; why = `شکست ${s > 0 ? "مقاومت" : "حمایت"} ${fmt(brk.price)} (${brk.touches} برخورد) با حجم/فشردگی مناسب؛ سفارش توقفی بالاتر/پایین‌تر از سطح.`;
+    } else if (anchor) {
+      type = "LIMIT"; entry = anchor.p;
+      why = extended ? `قیمت از میانگین‌ها دور شده (تعقیب قیمت ممنوع)؛ سفارش محدود روی ${anchor.label}.`
+        : preferLimit ? `به‌دلیل رویداد اقتصادی نزدیک، فقط سفارش شرطی روی ${anchor.label}.` : `منتظر پولبک به ${anchor.label}؛ سفارش محدود.`;
+    } else return fail("قیمت از ناحیه ورود دور است و سطح پولبک/شکست مناسبی پیدا نشد");
+
+    entry = U().roundPrice(entry);
+    const structStop = swP != null && (s > 0 ? swP < entry : swP > entry) ? swP : entry - s * 1.5 * atr;
+    const base = s > 0 ? Math.min(structStop, entry - 1.0 * atr) : Math.max(structStop, entry + 1.0 * atr);
+    let sl = U().roundPrice(base - s * 0.15 * atr), dist = Math.abs(entry - sl);
+    const planWarnings = [];
+    if (dist > 3.2 * atr) {
+      // ساختار خیلی دور است: حد ضرر مبتنی بر ATR (حجم خودکار کوچک‌تر می‌شود تا ریسک ثابت بماند)
+      planWarnings.push(`حد ضرر ساختاری ${(dist / atr).toFixed(1)} ATR دور بود؛ حد ضرر ۲.۵ATR جایگزین شد (نزدیک‌تر از ساختار؛ احتمال خورده‌شدن بیشتر).`);
+      sl = U().roundPrice(entry - s * 2.5 * atr); dist = Math.abs(entry - sl);
+    }
+    const minRR = settings.minRR;
+    const t1d = R().tp1Distance({ dist, entry, market, orderType: type, settings, minRR });
+    const tp1 = U().roundPrice(entry + s * t1d), tp2 = U().roundPrice(entry + s * (t1d + dist)), tp3 = U().roundPrice(entry + s * (t1d + 2 * dist));
+    // سطح مخالف قوی پیش از هدف اول
+    const warnings = planWarnings;
+    const opp = levels.filter((l) => l.touches >= 2 && (s > 0 ? l.price > entry && l.price < tp1 : l.price < entry && l.price > tp1)).sort((a, b) => (s > 0 ? a.price - b.price : b.price - a.price))[0];
+    if (opp) {
+      const room = (s * (opp.price - entry)) / dist;
+      if (room < 1.2) return fail(`${s > 0 ? "مقاومت" : "حمایت"} قوی ${fmt(opp.price)} فقط ${room.toFixed(1)}R از ورود فاصله دارد؛ فضای کافی برای ${minRR}R نیست`);
+      warnings.push(`سطح ${fmt(opp.price)} بین ورود و هدف اول است؛ احتمال واکنش قیمت پیش از TP1.`);
+    }
+    const rr = R().rrNet({ entry, sl, tp: tp1, market, orderType: type, settings });
+    if (rr.net < minRR - 0.05) return fail(`نسبت سود به زیان خالص ${rr.net.toFixed(2)} کمتر از ${minRR} است`);
+    const swTxt = swP != null ? fmt(swP) : fmt(sl);
+    const invalidation = s > 0
+      ? `کندل ۱ساعته زیر ${swTxt} بسته شود، یا قبل از فعال‌شدن سفارش قیمت به ${fmt(sl)} برسد، یا امتیاز تکنیکال چندتایم‌فریمی منفی شود`
+      : `کندل ۱ساعته بالای ${swTxt} بسته شود، یا قبل از فعال‌شدن سفارش قیمت به ${fmt(sl)} برسد، یا امتیاز تکنیکال چندتایم‌فریمی مثبت شود`;
+    return { ok: true, orderType: type, entry, sl, tps: [tp1, tp2, tp3], dist, atr, rr: rr.gross, rrNet: rr.net, why, invalidation, warnings, anchorUsed: anchor ? anchor.label : null };
+  };
+
+  // ---------------------------------------------------------------- ارزیابی یک دارایی
+  S.evaluateAsset = (ctx) => {
+    const { asset, analyses, price, news, calendar, settings, now } = ctx;
+    const portfolio = ctx.portfolio || { openCount: 0, openRisk: 0 };
+    const technicalOnly = !!ctx.technicalOnly, lbank = ctx.lbank || {};
+    const lv = R().riskLevelAdjust(settings.riskLevel);
+    const out = {
+      id: `${asset.id}-${now}`, asset: asset.id, symbol: asset.name, cls: asset.cls, status: "WAIT", action: "WAIT", blockers: [], warnings: [], queueReasons: [],
+      reasonsTech: [], newsEffect: [], calendarEffect: [], scores: {}, createdAt: now, dataTs: price ? price.ts : null, priceSource: price ? price.source : null,
+      price: price ? price.last : null, tf: "1h", newsInfluenced: false, meta: {},
+    };
+    const noData = (r) => { out.status = "NO_DATA"; out.blockers.push(r); out.explanation = "دستور صادر نشد: " + r; return out; };
+
+    // ---- ۱) اعتبار داده
+    if (!price || !U().isNum(price.last)) return noData("قیمت دریافت نشد");
+    if (!technicalOnly && now - price.ts > settings.maxPriceAgeSec * 1000) return noData(`قیمت کهنه است (${U().humanDuration(now - price.ts)} پیش)`);
+    const a1 = analyses["1h"], a4 = analyses["4h"], a15 = analyses["15m"], a1d = analyses["1d"];
+    if (!(a1 && a1.ok) || !(a4 && a4.ok)) return noData("کندل کافی برای تحلیل ۱ساعته/۴ساعته موجود نیست");
+    if (!technicalOnly) {
+      const age = now - (a1.lastT + U().TF_MS["1h"]);
+      if (age > 2 * U().TF_MS["1h"]) return noData(`آخرین کندل ۱ساعته قدیمی است (${U().humanDuration(age)} پیش)؛ بازار بسته یا داده قدیمی`);
+    }
+
+    // ---- ۲) تکنیکال چندتایم‌فریمی
+    const mtf = T().multiTF(analyses, { minScore: settings.minTechScore });
+    out.meta = { mtf, atr: a1.atr, price: price.last };
+    out.techScore = mtf.score; out.bias = mtf.dir;
+    out.reasonsTech = [...a1.reasons.slice(0, 6).map((r) => "۱ساعته: " + r), ...a4.reasons.slice(0, 3).map((r) => "۴ساعته: " + r)];
+    out.reasonsTech.unshift(`امتیاز ترکیبی تکنیکال ${mtf.score.toFixed(0)} (${Object.entries(mtf.tfScores).map(([k, v]) => k + ":" + v.toFixed(0)).join("، ")})`);
+    const dir = mtf.dir;
+    if (dir === 0) { out.blockers.push(`سیگنال تکنیکال قاطع نیست (امتیاز ${mtf.score.toFixed(0)}؛ حداقل ±${settings.minTechScore})`); out.explanation = out.blockers[0]; return out; }
+    const side = dir > 0 ? "long" : "short";
+    if (!mtf.confirm4h) out.blockers.push("تایم‌فریم ۴ساعته جهت را تأیید نمی‌کند");
+    if (mtf.dailyConflict) out.blockers.push("روند روزانه به‌شدت مخالف جهت معامله است");
+    if (mtf.catsAgree < 3) out.blockers.push(`فقط ${mtf.catsAgree} دسته‌ی مستقل (روند/ساختار/مومنتوم/ایچیموکو) هم‌جهت است؛ حداقل ۳ لازم است`);
+    // رژیم بازار: در بازار رنج، سیگنال‌های روندی بسیار بدعملکردند ⇒ آستانه بالاتر
+    if (mtf.regime1h === "RANGE" && mtf.regime4h === "RANGE") {
+      if (Math.abs(mtf.score) < settings.minTechScore + 20) out.blockers.push(`بازار رنج است (ADX پایین در ۱ساعته و ۴ساعته)؛ برای ورود روندی امتیاز ≥ ${settings.minTechScore + 20} لازم است`);
+      else out.warnings.push("بازار رنج است؛ ورود روندی پرریسک‌تر از معمول");
+    } else if (mtf.regime4h === "RANGE") out.warnings.push("۴ساعته در حالت رنج (ADX پایین)");
+    out.meta.regime = { h1: mtf.regime1h, h4: mtf.regime4h, adx1h: a1.adx, adx4h: a4.adx };
+    // فیلتر BTC برای آلت‌کوین‌ها
+    if (asset.cls === "crypto" && asset.id !== "BTC" && ctx.btc && ctx.btc.ok && dir * ctx.btc.score4h <= -25) out.blockers.push(`BTC در ۴ساعته خلاف جهت است (امتیاز ${ctx.btc.score4h.toFixed(0)})؛ آلت‌کوین‌ها معمولاً از BTC تبعیت می‌کنند`);
+    if (!a15 || !a15.ok) out.warnings.push("تایم‌فریم ۱۵دقیقه در دسترس نیست؛ زمان‌بندی ورود دقیق نیست");
+    if (!a1d || !a1d.ok) out.warnings.push("تایم‌فریم روزانه در دسترس نیست؛ تأیید روند کلان انجام نشد");
+
+    // ---- ۳) انتخاب بازار
+    const mk = asset.markets.filter((m) => (m === "spot" ? settings.enableSpot : settings.enableFutures));
+    let market = null;
+    if (side === "long") market = mk.includes("spot") ? "spot" : mk.includes("futures") ? "futures" : null;
+    else market = mk.includes("futures") ? "futures" : null;
+    if (!market) out.blockers.push(side === "short" ? "فروش/شورت فقط در Futures ممکن است (در Spot بدون دارایی شورت فرض نمی‌شود) و Futures برای این دارایی فعال/موجود نیست" : "بازار مناسب برای این دارایی فعال نیست");
+
+    // ---- ۴) خبر و تقویم
+    const macroMaxMs = settings.macroMaxAgeHours * 3600000;
+    const newsFresh = !technicalOnly && !!news && !!news.fetchedAt && now - news.fetchedAt <= macroMaxMs && Array.isArray(news.items);
+    const calFresh = !technicalOnly && !!calendar && !!calendar.fetchedAt && now - calendar.fetchedAt <= macroMaxMs && Array.isArray(calendar.events);
+    let ns = null, newsScore = 0;
+    if (newsFresh) {
+      ns = M().newsScoreFor(news.items, asset.id, now, { maxAgeHours: settings.newsMaxAgeHours });
+      const sur = calFresh ? M().surpriseScore(calendar.events, asset.id, now) : 0;
+      newsScore = U().clamp(ns.score + 0.5 * sur, -1, 1);
+      out.newsInfluenced = ns.n > 0 || sur !== 0;
+      if (ns.n) out.newsEffect.push(`${ns.n} خبر مرتبط و تازه؛ برایند ${newsScore >= 0 ? "+" : ""}${newsScore.toFixed(2)} (${dir * newsScore > 0.1 ? "هم‌جهت" : dir * newsScore < -0.1 ? "مخالف" : "خنثی نسبت به"} جهت معامله)`);
+      else out.newsEffect.push("خبر مرتبط و تازه‌ای یافت نشد (این به معنی نبود ریسک خبری نیست).");
+      ns.used.slice(0, 3).forEach((u) => out.newsEffect.push(`• ${u.title} [${u.effect > 0 ? "+" : "−"}]`));
+      if (ns.conflict) out.blockers.push("اخبار مرتبط متناقض‌اند (هم مثبت و هم منفی با وزن قابل‌توجه)");
+      if (dir * newsScore <= -0.35) out.blockers.push("تعارض جدی بین روند تکنیکال و خبر بنیادی");
+    } else if (!technicalOnly) out.newsEffect.push("خبر تازه در دسترس نیست؛ اثر خبر در تصمیم لحاظ نشد و از امتیاز کیفیت داده کم شد.");
+    const er = technicalOnly ? { available: true, score: 100, riskMult: 1, block: false, preferLimit: false, notes: [], next: null } : M().eventRisk(calFresh ? calendar.events : null, asset.id, now, { fresh: calFresh });
+    out.calendarEffect = er.notes.slice();
+    if (er.next) out.calendarEffect.push(`رویداد بعدی مرتبط: ${er.next.title} (${er.next.country}) — ${U().tehranStr(er.next.ts)} به وقت تهران`);
+    if (er.block) out.blockers.push("رویداد اقتصادی مهم بسیار نزدیک است؛ ورود جدید مجاز نیست");
+    out.meta.eventRisk = er; out.meta.newsScore = newsScore;
+
+    // ---- ۵) برنامه ورود
+    let plan = null;
+    if (market && !out.blockers.length) {
+      plan = S.planEntry({ side, price: price.last, a1h: a1, a4h: a4, mtf, settings, market, preferLimit: er.preferLimit });
+      if (!plan.ok) out.blockers.push(plan.blockReason);
+    }
+    out.meta.plan = plan;
+
+    // ---- ۶) حجم و ریسک
+    let calc = null;
+    if (plan && plan.ok) {
+      const riskPct = U().clamp(settings.riskPct * er.riskMult * lv.riskMult, 0.05, settings.maxRiskPct);
+      const spec = (settings.specs && settings.specs[asset.id]) || {};
+      calc = R().calcPosition({ balance: settings.balance, riskPct, entry: plan.entry, sl: plan.sl, side, market, orderType: plan.orderType, settings, spec });
+      if (!calc.ok) out.blockers.push("محاسبه حجم: " + calc.reason);
+      else {
+        const ex = R().checkExposure({ openRisk: portfolio.openRisk, newRisk: calc.actualRisk, balance: settings.balance, settings, openCount: portfolio.openCount });
+        ex.reasons.forEach((r) => out.queueReasons.push(r));
+        if (calc.capped) out.warnings.push("حجم به‌دلیل سقف موجودی/اهرم محدود شد؛ ریسک واقعی کمتر از هدف است");
+        if (!calc.specVerified) out.warnings.push("مشخصات سفارش LBank (حداقل حجم/گام) تأیید نشده؛ حجم نظری است — قبل از ثبت، گام و حداقل حجم را در LBank بررسی و در تنظیمات وارد کن");
+        if (er.riskMult < 1) out.warnings.push(`حجم به‌دلیل ریسک رویداد/نبود تقویم ضریب ${er.riskMult} گرفت`);
+      }
+    }
+
+    // ---- ۷) امتیازها
+    const dq = [];
+    let Q = 100;
+    if (!technicalOnly) {
+      if (!newsFresh) { Q -= 25; dq.push("خبر در دسترس نیست (−۲۵)"); }
+      if (!calFresh) { Q -= 25; dq.push("تقویم در دسترس نیست (−۲۵)"); }
+      if (!a15 || !a15.ok) { Q -= 10; dq.push("بدون ۱۵دقیقه (−۱۰)"); }
+      if (!a1d || !a1d.ok) { Q -= 10; dq.push("بدون روزانه (−۱۰)"); }
+      if (lbank.deviationPct != null && lbank.deviationPct > 0.3) { Q -= 25; dq.push(`اختلاف قیمت با LBank ${lbank.deviationPct.toFixed(2)}٪ (−۲۵)`); out.warnings.push(`قیمت مرجع با LBank ${lbank.deviationPct.toFixed(2)}٪ اختلاف دارد؛ قیمت‌ها را در LBank تطبیق بده`); }
+      else if (!lbank.verified) { Q -= 10; dq.push("قیمت LBank تأیید نشده (−۱۰)"); }
+      if (asset.proxy) { Q -= 15; dq.push("قیمت از نماد جایگزین/غیر LBank (−۱۵)"); out.warnings.push("منبع قیمت این دارایی نماد جایگزین است؛ وجود و قیمت همین نماد را در LBank تأیید کن"); }
+      if (price.nSources === 1) { Q -= 10; dq.push("قیمت فقط از یک منبع (−۱۰)"); }
+      if (price.spreadPct > 0.3) { Q -= 10; dq.push(`پراکندگی قیمت بین منابع ${price.spreadPct.toFixed(2)}٪ (−۱۰)`); out.warnings.push("منابع قیمت کمی با هم اختلاف دارند؛ قبل از ثبت، قیمت را در LBank ببین"); }
+      if (price.outliers && price.outliers.length) dq.push("منبع دورافتاده حذف شد: " + price.outliers.join("، "));
+      if (now - price.ts > 60000) { Q -= 10; dq.push("قیمت بیش از ۶۰ثانیه قدیمی (−۱۰)"); }
+      if (calc && calc.ok && !calc.specVerified) { Q -= 10; dq.push("مشخصات سفارش LBank تأییدنشده (−۱۰)"); }
+    }
+    Q = Math.max(0, Q);
+    const Tn = U().clamp(50 + 50 * dir * (mtf.score / 100), 0, 100);
+    const Nn = ns && ns.n > 0 ? U().clamp(50 + 50 * dir * newsScore, 0, 100) : 50;
+    const Cn = er.score;
+    const w = settings.weights, ws = w.tech + w.news + w.calendar + w.quality || 1;
+    let final = technicalOnly ? Tn : (w.tech * Tn + w.news * Nn + w.calendar * Cn + w.quality * Q) / ws;
+    // ضریب لبه: بک‌تست واقعی همین دارایی (۱ساعته، با کارمزد) — فقط وقتی نمونه کافی است
+    const eg = ctx.edge; out.meta.edge = eg || null;
+    if (!technicalOnly && eg && eg.n >= 15) {
+      if (eg.expectancy < 0) { final -= 10; dq.push(`بک‌تست این دارایی منفی بود: امید ریاضی ${eg.expectancy.toFixed(2)}R در ${eg.n} معامله (−۱۰ از امتیاز نهایی)`); out.warnings.push("بک‌تست تاریخی این دارایی با همین استراتژی سودده نبوده است"); }
+      else if (eg.expectancy > 0.15 && eg.profitFactor > 1.2) { final += 3; dq.push(`بک‌تست مثبت: ${eg.expectancy.toFixed(2)}R در ${eg.n} معامله (+۳)`); }
+    } else if (!technicalOnly) dq.push("بک‌تست این دارایی هنوز اجرا نشده/نمونه کم است");
+    out.scores = { tech: Tn, news: Nn, calendar: Cn, quality: Q, final, qualityNotes: dq };
+    const thr = settings.minFinalScore + lv.scoreAdd;
+    if (!technicalOnly && final < thr && !out.blockers.length) out.blockers.push(`امتیاز نهایی ${final.toFixed(1)} کمتر از حداقل ${thr} است`);
+
+    // ---- ۸) خروجی
+    out.side = side === "long" ? "Long" : "Short"; out.marketKey = market; out.market = market === "futures" ? "Futures" : market === "spot" ? "Spot" : null;
+    if (plan && plan.ok) {
+      Object.assign(out, { orderType: plan.orderType, entry: plan.entry, sl: plan.sl, tp: plan.tps, rr: plan.rr, rrNet: plan.rrNet, invalidation: plan.invalidation, atr: plan.atr, entryWhy: plan.why });
+      out.warnings.push(...plan.warnings);
+      out.validUntil = now + (plan.orderType === "MARKET" ? settings.marketOrderValidityMin * 60000 : settings.orderValidityHours * 3600000);
+    }
+    if (calc && calc.ok) Object.assign(out, { qty: calc.qty, notional: calc.notional, margin: calc.margin, leverage: calc.leverage, riskAmount: calc.actualRisk, riskPct: calc.actualRiskPct, feeEstimate: calc.feeEstimate, specVerified: calc.specVerified });
+    if (!out.blockers.length && plan && plan.ok && calc && calc.ok) {
+      out.action = ACTION[side][plan.orderType];
+      out.status = out.queueReasons.length ? "QUEUED" : "ACTIONABLE";
+      out.explanation = S.explain(out, mtf, dir);
+    } else {
+      out.action = "WAIT"; out.status = "WAIT";
+      out.explanation = "فعلاً عدم ورود: " + (out.blockers[0] || "شرایط کامل نیست");
+    }
+    return out;
+  };
+
+  S.explain = (o, mtf, dir) => {
+    const d = dir > 0 ? "صعودی" : "نزولی";
+    const parts = [`روند چندتایم‌فریمی ${d} است و ۴ساعته تأیید می‌کند (امتیاز تکنیکال ${mtf.score.toFixed(0)}).`, o.entryWhy,
+      `حد ضرر ${fmt(o.sl)} ، هدف‌ها ${o.tp.map(fmt).join(" / ")} ؛ نسبت سود به زیان خالص ${o.rrNet.toFixed(2)}.`,
+      `حجم ${fmt(o.qty)} با ریسک ${o.riskAmount.toFixed(3)} USDT (${o.riskPct.toFixed(2)}٪ موجودی).`];
+    if (o.newsEffect[0]) parts.push("خبر: " + o.newsEffect[0]);
+    if (o.calendarEffect[0]) parts.push("تقویم: " + o.calendarEffect[0]);
+    return parts.filter(Boolean).join(" ");
+  };
+
+  // ---------------------------------------------------------------- رتبه‌بندی و سقف ریسک پرتفو
+  S.rankAndLimit = (signals, portfolio, settings) => {
+    const balance = settings.balance;
+    const cands = signals.filter((s) => s.blockers.length === 0 && (s.status === "ACTIONABLE" || s.status === "QUEUED"));
+    const key = (s) => s.scores.final + Math.min(s.rrNet || 0, 4) * 2;
+    cands.sort((a, b) => key(b) - key(a));
+    let slots = settings.maxOpenTrades - portfolio.openCount, riskLeft = balance * (settings.maxOpenRiskPct / 100) - portfolio.openRisk;
+    cands.forEach((s, i) => {
+      s.rank = i + 1; s.queueReasons = [];
+      if (slots > 0 && s.riskAmount <= riskLeft + 1e-9) { s.status = "ACTIONABLE"; slots--; riskLeft -= s.riskAmount; }
+      else {
+        s.status = "QUEUED";
+        if (slots <= 0) s.queueReasons.push(`سقف ${settings.maxOpenTrades} معامله/سفارش هم‌زمان پر است`);
+        if (s.riskAmount > riskLeft + 1e-9) s.queueReasons.push(`ریسک باقی‌مانده (${Math.max(0, riskLeft).toFixed(3)} USDT) برای این معامله کافی نیست`);
+      }
+    });
+    signals.forEach((s) => { if (!cands.includes(s)) s.rank = null; });
+    return signals.slice().sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999) || (b.scores.final ?? 0) - (a.scores.final ?? 0));
+  };
+
+  S.portfolioFromOrders = (orders) => {
+    const live = (orders || []).filter((o) => o.status === "active" || o.status === "open");
+    return { openCount: live.length, openRisk: live.reduce((s, o) => s + (Number(o.riskAmount) || 0), 0) };
+  };
+  S.signalIsActive = (sig, now, settings) => !!sig && sig.status !== "NO_DATA" && sig.validUntil != null && now < sig.validUntil && now - (sig.dataTs || sig.createdAt) <= settings.maxSignalAgeMin * 60000;
+
+  // ---------------------------------------------------------------- بررسی مجدد سفارش‌ها و معاملات
+  /** evals: {assetId: خروجی evaluateAsset}. خروجی: لیست توصیه‌ها با دلیل. */
+  S.reviewOrders = (orders, evals, now, settings) => {
+    const out = [];
+    for (const o of orders || []) {
+      if (!["proposed", "active", "open"].includes(o.status)) continue;
+      const ev = evals[o.asset]; const dirO = o.side === "Long" ? 1 : -1, s = dirO;
+      const rec = (action, reason, extra = {}) => out.push({ orderId: o.id, asset: o.asset, status: o.status, action, reason, ...extra });
+      if (!ev || ev.status === "NO_DATA") { rec(o.status === "open" ? "HOLD POSITION" : "HOLD ORDER", "داده معتبر برای بازبینی دریافت نشد؛ وضعیت را دستی در LBank بررسی کن.", { degraded: true }); continue; }
+      const px = ev.price, mtf = ev.meta.mtf, er = ev.meta.eventRisk;
+      if (o.status === "proposed" || o.status === "active") {
+        if (o.validUntil && now > o.validUntil) { rec("CANCEL ORDER", "زمان اعتبار سفارش تمام شد."); continue; }
+        if (o.sl != null && (s > 0 ? px <= o.sl : px >= o.sl)) { rec("CANCEL ORDER", `قیمت (${fmt(px)}) پیش از فعال‌شدن به حد ضرر رسید؛ تحلیل باطل است.`); continue; }
+        if (mtf && dirO * mtf.score <= -settings.minTechScore) { rec("CANCEL ORDER", `جهت تحلیل برگشته است (امتیاز ${mtf.score.toFixed(0)}).`); continue; }
+        if (mtf && dirO * mtf.score < 10) { rec("CANCEL ORDER", `امتیاز تکنیکال تضعیف شد (${mtf.score.toFixed(0)}) و دیگر تأیید نمی‌شود.`); continue; }
+        if (er && er.block) { rec("CANCEL ORDER", "رویداد مهم اقتصادی بسیار نزدیک است؛ سفارش شرطی در معرض نوسان خبر است.", { optional: true }); continue; }
+        const np = ev.meta.plan;
+        if (np && np.ok && ev.bias === dirO && Math.abs(np.entry - o.entry) > 0.75 * (ev.atr || np.atr)) {
+          rec("MODIFY ORDER", `ناحیه ورود بهینه جابه‌جا شده است (از ${fmt(o.entry)} به ${fmt(np.entry)}).`, { suggested: { entry: np.entry, sl: np.sl, tp: np.tps, orderType: np.orderType } }); continue;
+        }
+        rec("HOLD ORDER", "شرایط تحلیل هنوز معتبر است؛ سفارش حفظ شود.");
+      } else {
+        const dist = Math.abs(o.entry - o.sl) || 1, rNow = (s * ((o.fillPrice || o.entry) ? px - (o.fillPrice || o.entry) : 0)) / dist;
+        const beSl = (s > 0 ? o.sl < (o.fillPrice || o.entry) : o.sl > (o.fillPrice || o.entry));
+        if (mtf && dirO * mtf.score <= -40) { rec("CLOSE POSITION", `تحلیل چندتایم‌فریمی کاملاً برعکس شده (امتیاز ${mtf.score.toFixed(0)}).`, { rNow }); continue; }
+        if (er && er.block && rNow > 0) { rec("CLOSE POSITION", `رویداد مهم نزدیک است و معامله در سود (${rNow.toFixed(2)}R) است؛ بستن یا انتقال حد ضرر به نقطه ورود.`, { rNow, optional: true }); continue; }
+        if (o.tp && o.tp[0] != null && (s > 0 ? px >= o.tp[0] : px <= o.tp[0])) { rec("MODIFY ORDER", "هدف اول رسید؛ بخشی را ببند و حد ضرر را به نقطه ورود ببر.", { rNow, suggested: { sl: o.fillPrice || o.entry } }); continue; }
+        if (rNow >= 1 && beSl) { rec("MODIFY ORDER", `معامله ${rNow.toFixed(2)}R در سود است؛ حد ضرر را به نقطه ورود (سر‌به‌سر) منتقل کن.`, { rNow, suggested: { sl: o.fillPrice || o.entry } }); continue; }
+        rec("HOLD POSITION", `ساختار هنوز معتبر است (${rNow.toFixed(2)}R).`, { rNow });
+      }
+    }
+    return out;
+  };
+
+  TA.signal = S;
+  if (typeof module !== "undefined" && module.exports) module.exports = S;
+})(typeof self !== "undefined" ? self : globalThis);
+
+</script>
+<script>
+/* backtest.js — بک‌تست گام‌به‌گام بدون Look-ahead + محاسبه شاخص‌های عملکرد
+   • در هر کندل i فقط کندل‌های ۱ساعته تا i و کندل‌های ۴ساعته/روزانه‌ای که تا آن لحظه «کامل بسته شده‌اند» دیده می‌شوند.
+   • خبر و تقویم تاریخی در دسترس نیست؛ بک‌تست فقط موتور تکنیکال + برنامه ورود/حد ضرر/حجم را می‌سنجد.
+   • فرض‌های محافظه‌کارانه: اگر در یک کندل هم حد ضرر و هم هدف لمس شود، حد ضرر مقدم است؛ کارمزد و لغزش کسر می‌شود. */
+(function (root) {
+  const TA = (root.TA = root.TA || {});
+  const U = () => TA.util, R = () => TA.risk, T = () => TA.technical;
+  const B = {};
+  const H1 = 3600000;
+
+  /** کندل‌هایی که تا زمان closeTs کامل بسته شده‌اند */
+  B.upTo = (cs, tfMs, closeTs) => {
+    let lo = 0, hi = cs.length - 1, ans = -1;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (cs[mid].t + tfMs <= closeTs) { ans = mid; lo = mid + 1; } else hi = mid - 1; }
+    return ans + 1; // تعداد
+  };
+
+  /** سیگنال تکنیکی در لحظه‌ی بسته‌شدن کندل i (فقط داده‌ی گذشته) */
+  B.signalAt = ({ asset, c1h, c4h, c1d, i, settings, cache = {} }) => {
+    const closeTs = c1h[i].t + H1;
+    const win = (cs, tfMs, tf) => {
+      const n = B.upTo(cs, tfMs, closeTs); if (n < 60) return { tf, ok: false };
+      const key = tf + ":" + cs[n - 1].t;
+      if (!cache[key]) cache[key] = T().analyzeTF(cs.slice(Math.max(0, n - 300), n), tf);
+      return cache[key];
+    };
+    const a1 = T().analyzeTF(c1h.slice(Math.max(0, i - 299), i + 1), "1h");
+    const analyses = { "1h": a1, "4h": win(c4h, 14400000, "4h"), "1d": win(c1d, 86400000, "1d") };
+    return TA.signal.evaluateAsset({ asset, analyses, price: { last: c1h[i].c, ts: closeTs, source: "backtest" }, news: null, calendar: null, settings, now: closeTs, technicalOnly: true });
+  };
+
+  B.simulate = (sig, bars, i, settings, maxHold = 72) => {
+    const s = sig.side === "Long" ? 1 : -1, validBars = sig.orderType === "MARKET" ? 1 : Math.max(1, Math.ceil(settings.orderValidityHours));
+    let fillIdx = -1, fillPx = null;
+    for (let k = i + 1; k <= Math.min(bars.length - 1, i + validBars); k++) {
+      const b = bars[k];
+      if (sig.orderType === "MARKET") { fillIdx = k; fillPx = b.o; break; }
+      if (sig.orderType === "LIMIT" && (s > 0 ? b.l <= sig.entry : b.h >= sig.entry)) { fillIdx = k; fillPx = s > 0 ? Math.min(b.o, sig.entry) : Math.max(b.o, sig.entry); break; }
+      if (sig.orderType === "STOP" && (s > 0 ? b.h >= sig.entry : b.l <= sig.entry)) { fillIdx = k; fillPx = s > 0 ? Math.max(b.o, sig.entry) : Math.min(b.o, sig.entry); break; }
+      if (s > 0 ? b.l <= sig.sl : b.h >= sig.sl) return { cancelled: true, until: k };
+    }
+    if (fillIdx < 0) return { cancelled: true, until: Math.min(bars.length - 1, i + validBars) };
+    const dist = s * (fillPx - sig.sl);
+    if (!(dist > 0)) return { cancelled: true, until: fillIdx };
+    const tp1 = sig.tp[0], tp2 = sig.tp[1];
+    let stop = sig.sl, leg1 = null, exitIdx = fillIdx, exitPx = null, reason = "";
+    for (let k = fillIdx; k < bars.length; k++) {
+      const b = bars[k];
+      if (s > 0 ? b.l <= stop : b.h >= stop) { exitPx = s > 0 ? Math.min(b.o, stop) : Math.max(b.o, stop); exitIdx = k; reason = leg1 != null ? "breakeven" : "stop"; break; }
+      if (k > fillIdx) {
+        if (leg1 == null && (s > 0 ? b.h >= tp1 : b.l <= tp1)) { leg1 = tp1; stop = fillPx; continue; }
+        if (leg1 != null && (s > 0 ? b.h >= tp2 : b.l <= tp2)) { exitPx = tp2; exitIdx = k; reason = "tp2"; break; }
+      }
+      if (k - fillIdx >= maxHold) { exitPx = b.c; exitIdx = k; reason = "timeout"; break; }
+      if (k === bars.length - 1) return { open: true, until: k };
+    }
+    if (exitPx == null) return { open: true, until: bars.length - 1 };
+    const g = (px) => (s * (px - fillPx)) / dist;
+    const gross = leg1 != null ? 0.5 * g(leg1) + 0.5 * g(exitPx) : g(exitPx);
+    const cost = R().costPerUnit({ entry: fillPx, market: sig.marketKey, orderType: sig.orderType, settings }) / dist;
+    const Rnet = gross - cost;
+    return {
+      trade: { asset: sig.asset, symbol: sig.symbol, side: sig.side, market: sig.market, orderType: sig.orderType, tf: "1h", signalIdx: i, fillIdx, exitIdx, entry: fillPx, sl: sig.sl, tp: sig.tp, exitPx, reason,
+        R: Rnet, grossR: gross, pnl: Rnet * (sig.riskAmount || 0), riskAmount: sig.riskAmount, openedAt: bars[fillIdx].t, closedAt: bars[exitIdx].t, newsInfluenced: false, mode: "backtest" },
+      until: exitIdx,
+    };
+  };
+
+  B.run = ({ asset, c1h, c4h, c1d, settings, warmup = 300, maxHold = 72, onProgress }) => {
+    const trades = [], cache = {}; let signals = 0, cancelled = 0;
+    let i = Math.max(warmup, 0);
+    while (i < c1h.length - 2) {
+      const sig = B.signalAt({ asset, c1h, c4h, c1d, i, settings, cache });
+      if (sig.status === "ACTIONABLE" || sig.status === "QUEUED") {
+        signals++;
+        const r = B.simulate(sig, c1h, i, settings, maxHold);
+        if (r.trade) { trades.push(r.trade); i = r.until + 1; continue; }
+        if (r.cancelled) cancelled++;
+        i = (r.until ?? i) + 1; continue;
+      }
+      i++;
+      if (onProgress && i % 100 === 0) onProgress(i / c1h.length);
+    }
+    return { trades, signals, cancelled, bars: c1h.length - warmup, metrics: B.metrics(trades, settings) };
+  };
+
+  // ---------------------------------------------------------------- شاخص‌های عملکرد
+  /** items: [{R, pnl, symbol, market, tf, newsInfluenced, closedAt}] */
+  B.metrics = (items, settings) => {
+    const bal = (settings && settings.balance) || 145;
+    const arr = items.slice().sort((a, b) => (a.closedAt || 0) - (b.closedAt || 0));
+    const m = { n: arr.length, wins: 0, losses: 0, be: 0, winRate: null, profitFactor: null, expectancy: null, avgR: null, avgWinR: null, avgLossR: null, totalR: 0, pnl: 0, maxDrawdownR: 0, maxDrawdownPct: 0 };
+    if (!arr.length) return Object.assign(m, { bySymbol: {}, byTimeframe: {}, byMarket: {}, byNews: {} });
+    let gw = 0, gl = 0, cum = 0, peak = 0, eq = bal, eqPeak = bal, ddPct = 0;
+    for (const t of arr) {
+      const r = t.R; m.totalR += r; m.pnl += t.pnl || 0;
+      if (r > 0.02) { m.wins++; gw += r; } else if (r < -0.02) { m.losses++; gl += -r; } else m.be++;
+      cum += r; if (cum > peak) peak = cum; m.maxDrawdownR = Math.max(m.maxDrawdownR, peak - cum);
+      eq += t.pnl || 0; if (eq > eqPeak) eqPeak = eq; ddPct = Math.max(ddPct, ((eqPeak - eq) / eqPeak) * 100);
+    }
+    m.maxDrawdownPct = ddPct;
+    m.winRate = (m.wins / m.n) * 100; m.profitFactor = gl > 0 ? gw / gl : gw > 0 ? Infinity : null;
+    m.expectancy = m.totalR / m.n; m.avgR = m.expectancy; m.avgWinR = m.wins ? gw / m.wins : null; m.avgLossR = m.losses ? -gl / m.losses : null;
+    const grp = (keyFn) => {
+      const g = {};
+      arr.forEach((t) => { const k = keyFn(t) || "—"; (g[k] = g[k] || []).push(t); });
+      return Object.fromEntries(Object.entries(g).map(([k, v]) => [k, { n: v.length, winRate: (v.filter((x) => x.R > 0.02).length / v.length) * 100, totalR: v.reduce((s, x) => s + x.R, 0), pnl: v.reduce((s, x) => s + (x.pnl || 0), 0) }]));
+    };
+    m.bySymbol = grp((t) => t.symbol || t.asset); m.byTimeframe = grp((t) => t.tf); m.byMarket = grp((t) => t.market);
+    m.byNews = grp((t) => (t.newsInfluenced ? "مبتنی بر خبر" : "فقط تکنیکال"));
+    return m;
+  };
+
+  TA.backtest = B;
+  if (typeof module !== "undefined" && module.exports) module.exports = B;
+})(typeof self !== "undefined" ? self : globalThis);
+
+</script>
+<script>
+/* data.js — دریافت داده‌ی قیمت/کندل، خبر، تقویم و (اختیاری) تطبیق با LBank
+   • همه‌ی منابع عمومی و بدون کلیدند. هیچ کلید API یا رمزی ذخیره/ارسال نمی‌شود.
+   • هر منبع با fallback امتحان می‌شود؛ پاسخ نامعتبر رد می‌شود؛ کندلِ در حال تشکیل حذف می‌شود.
+   • قیمت منبع مرجع (مثلاً Binance) «قیمت قطعی قابل معامله در LBank» نیست و همین‌طور برچسب می‌خورد. */
+(function (root) {
+  const TA = (root.TA = root.TA || {});
+  const U = () => TA.util;
+  const D = {};
+
+  D.ASSETS = [
+    ...[["BTC", "BTC/USDT", "BTCUSDT", "BTC-USDT", "btc_usdt"], ["ETH", "ETH/USDT", "ETHUSDT", "ETH-USDT", "eth_usdt"], ["SOL", "SOL/USDT", "SOLUSDT", "SOL-USDT", "sol_usdt"],
+      ["BNB", "BNB/USDT", "BNBUSDT", "BNB-USDT", "bnb_usdt"], ["XRP", "XRP/USDT", "XRPUSDT", "XRP-USDT", "xrp_usdt"]]
+      .map(([id, name, sym, okx, lbank]) => ({ id, name, cls: "crypto", group: "crypto", markets: ["spot", "futures"], sym, okx, lbank,
+        sources: [{ k: "binance", sym }, { k: "binance-vision", sym }, { k: "bybit-spot", sym }, { k: "okx", sym: okx }] })),
+    // کالاها: فقط از طریق قراردادهای دائمی/توکنی صرافی‌ها (آزمایشی). اگر نماد یا پاسخ معتبر نبود «فاقد داده اجرایی» می‌شود.
+    { id: "XAU", name: "XAU/USD (طلا)", cls: "gold", group: "commodities", markets: ["futures"], proxy: true, sources: [{ k: "bybit-linear", sym: "XAUUSDT" }, { k: "binance-fut", sym: "XAUUSDT" }, { k: "binance", sym: "PAXGUSDT", note: "توکن طلا PAXG؛ جایگزین قیمت اونس" }] },
+    { id: "XAG", name: "XAG/USD (نقره)", cls: "silver", group: "commodities", markets: ["futures"], proxy: true, sources: [{ k: "bybit-linear", sym: "XAGUSDT" }, { k: "binance-fut", sym: "XAGUSDT" }] },
+    { id: "WTI", name: "نفت WTI", cls: "oil", group: "commodities", markets: ["futures"], proxy: true, sources: [{ k: "binance-fut", sym: "CLUSDT" }, { k: "bybit-linear", sym: "WTIUSDT" }] },
+    { id: "BRENT", name: "نفت Brent", cls: "oil", group: "commodities", markets: ["futures"], proxy: true, sources: [{ k: "binance-fut", sym: "BZUSDT" }, { k: "bybit-linear", sym: "BRENTUSDT" }] },
+  ];
+  // دارایی‌هایی که منبع رایگان/معتبر متصل ندارند: سیگنال اجرایی صادر نمی‌شود
+  D.NODATA_ASSETS = [
+    { id: "DXY", name: "شاخص دلار DXY", reason: "منبع رایگان با CORS و داده کندلی پایدار متصل نیست" },
+    { id: "FX", name: "جفت‌ارزهای اصلی (EURUSD و …)", reason: "منبع رایگان با CORS و داده کندلی پایدار متصل نیست" },
+    { id: "IR_GOLD18", name: "طلای ۱۸ عیار (ایران)", reason: "API رایگان و قابل‌اتکا متصل نیست" },
+    { id: "IR_COIN", name: "سکه امامی (ایران)", reason: "API رایگان و قابل‌اتکا متصل نیست" },
+    { id: "IR_USD", name: "دلار آزاد (ایران)", reason: "API رایگان و قابل‌اتکا متصل نیست" },
+    { id: "IR_USDT", name: "تتر (بازار ایران)", reason: "API رایگان و قابل‌اتکا متصل نشده است" },
+  ];
+  D.assetById = (id) => D.ASSETS.find((a) => a.id === id);
+
+  // ------------------------------------------------------------ آداپتورهای منبع
+  const BYBIT_IV = { "15m": "15", "1h": "60", "4h": "240", "1d": "D" };
+  const OKX_IV = { "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D" };
+  const num = (x) => Number(x);
+  D.ADAPTERS = {
+    binance: { name: "Binance Spot", kUrl: (s, tf, lim, end) => `https://api.binance.com/api/v3/klines?symbol=${s}&interval=${tf}&limit=${lim}${end ? "&endTime=" + end : ""}`, kParse: (j) => parseBinance(j), pUrl: (s) => `https://api.binance.com/api/v3/ticker/24hr?symbol=${s}`, pParse: (j) => ({ last: num(j.lastPrice), change: num(j.priceChangePercent), ts: num(j.closeTime) || null }) },
+    "binance-vision": { name: "Binance Data API", kUrl: (s, tf, lim, end) => `https://data-api.binance.vision/api/v3/klines?symbol=${s}&interval=${tf}&limit=${lim}${end ? "&endTime=" + end : ""}`, kParse: (j) => parseBinance(j), pUrl: (s) => `https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${s}`, pParse: (j) => ({ last: num(j.lastPrice), change: num(j.priceChangePercent), ts: num(j.closeTime) || null }) },
+    "binance-fut": { name: "Binance Futures", kUrl: (s, tf, lim, end) => `https://fapi.binance.com/fapi/v1/klines?symbol=${s}&interval=${tf}&limit=${lim}${end ? "&endTime=" + end : ""}`, kParse: (j) => parseBinance(j), pUrl: (s) => `https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=${s}`, pParse: (j) => ({ last: num(j.lastPrice), change: num(j.priceChangePercent), ts: num(j.closeTime) || null }) },
+    "bybit-spot": { name: "Bybit Spot", kUrl: (s, tf, lim) => `https://api.bybit.com/v5/market/kline?category=spot&symbol=${s}&interval=${BYBIT_IV[tf]}&limit=${lim}`, kParse: (j) => parseBybit(j), pUrl: (s) => `https://api.bybit.com/v5/market/tickers?category=spot&symbol=${s}`, pParse: (j) => parseBybitTicker(j) },
+    "bybit-linear": { name: "Bybit Linear", kUrl: (s, tf, lim) => `https://api.bybit.com/v5/market/kline?category=linear&symbol=${s}&interval=${BYBIT_IV[tf]}&limit=${lim}`, kParse: (j) => parseBybit(j), pUrl: (s) => `https://api.bybit.com/v5/market/tickers?category=linear&symbol=${s}`, pParse: (j) => parseBybitTicker(j) },
+    okx: { name: "OKX", kUrl: (s, tf, lim) => `https://www.okx.com/api/v5/market/candles?instId=${s}&bar=${OKX_IV[tf]}&limit=${Math.min(lim, 300)}`, kParse: (j) => parseOkx(j), pUrl: (s) => `https://www.okx.com/api/v5/market/ticker?instId=${s}`, pParse: (j) => { const d = j && j.data && j.data[0]; if (!d) throw new Error("پاسخ OKX خالی"); return { last: num(d.last), change: d.open24h ? ((num(d.last) - num(d.open24h)) / num(d.open24h)) * 100 : null, ts: num(d.ts) || null }; } },
+  };
+  function parseBinance(j) { if (!Array.isArray(j)) throw new Error((j && (j.msg || j.message)) || "پاسخ نامعتبر"); return j.map((x) => ({ t: num(x[0]), o: num(x[1]), h: num(x[2]), l: num(x[3]), c: num(x[4]), v: num(x[5]) })); }
+  function parseBybit(j) { if (!j || j.retCode !== 0 || !j.result || !Array.isArray(j.result.list)) throw new Error((j && j.retMsg) || "پاسخ Bybit نامعتبر"); return j.result.list.map((x) => ({ t: num(x[0]), o: num(x[1]), h: num(x[2]), l: num(x[3]), c: num(x[4]), v: num(x[5]) })).reverse(); }
+  function parseBybitTicker(j) { const d = j && j.result && j.result.list && j.result.list[0]; if (!d) throw new Error("نماد در Bybit نیست"); return { last: num(d.lastPrice), change: d.price24hPcnt != null ? num(d.price24hPcnt) * 100 : null, ts: num(j.time) || null }; }
+  function parseOkx(j) { if (!j || j.code !== "0" || !Array.isArray(j.data)) throw new Error((j && j.msg) || "پاسخ OKX نامعتبر"); return j.data.map((x) => ({ t: num(x[0]), o: num(x[1]), h: num(x[2]), l: num(x[3]), c: num(x[4]), v: num(x[5]) })).reverse(); }
+  D._parsers = { parseBinance, parseBybit, parseOkx };
+
+  /** اعتبارسنجی کندل‌ها + حذف کندل در حال تشکیل */
+  D.cleanCandles = (raw, tfMs, now) => {
+    const out = []; let prev = -Infinity;
+    for (const k of raw) {
+      if (![k.t, k.o, k.h, k.l, k.c, k.v].every(Number.isFinite) || k.o <= 0 || k.c <= 0) continue;
+      if (k.h < Math.max(k.o, k.c) - 1e-12 || k.l > Math.min(k.o, k.c) + 1e-12 || k.h < k.l) continue;
+      if (k.t <= prev) continue; // تکراری یا نامرتب
+      prev = k.t; out.push(k);
+    }
+    return out.filter((k) => k.t + tfMs <= now);
+  };
+
+  /** کیفیت سری کندل: حفره‌ها (gap) و عقب‌ماندگی آخرین کندل بسته‌شده */
+  D.candleQuality = (candles, tfMs, now) => {
+    if (!candles.length) return { gaps: 0, gapRatio: 1, lagBars: Infinity };
+    let gaps = 0;
+    for (let i = 1; i < candles.length; i++) { const d = Math.round((candles[i].t - candles[i - 1].t) / tfMs); if (d > 1) gaps += d - 1; }
+    const lagBars = Math.max(0, Math.floor((now - (candles.at(-1).t + tfMs)) / tfMs));
+    return { gaps, gapRatio: gaps / (candles.length + gaps), lagBars };
+  };
+  /** میانه و پراکندگی */
+  D.median = (a) => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  /** اجماع قیمت: میانه‌ی منابع؛ منابعِ دورافتاده (بیش از tol٪ از میانه) کنار گذاشته می‌شوند */
+  D.consensus = (quotes, tolPct) => {
+    if (!quotes.length) return null;
+    let med = D.median(quotes.map((q) => q.last));
+    if (quotes.length === 2 && (Math.abs(quotes[0].last - quotes[1].last) / med) * 100 > tolPct * 2) return { conflict: true, quotes, med };
+    const inl = quotes.filter((q) => (Math.abs(q.last - med) / med) * 100 <= tolPct), out = quotes.filter((q) => !inl.includes(q));
+    if (!inl.length) return null;
+    // با دو منبع متناقض، میانگین بی‌معناست ⇒ اجماع ناموفق
+    if (quotes.length === 2 && out.length) return { conflict: true, quotes, med };
+    med = D.median(inl.map((q) => q.last));
+    const spread = inl.length > 1 ? ((Math.max(...inl.map((q) => q.last)) - Math.min(...inl.map((q) => q.last))) / med) * 100 : 0;
+    return { last: med, used: inl, outliers: out, spreadPct: spread };
+  };
+
+  // ------------------------------------------------------------ کلاینت
+  D.FEEDS = [
+    { name: "Federal Reserve", url: "https://www.federalreserve.gov/feeds/press_all.xml" },
+    { name: "BLS", url: "https://www.bls.gov/feed/bls_latest.rss" },
+    { name: "EIA", url: "https://www.eia.gov/rss/press_rss.xml" },
+    { name: "ECB", url: "https://www.ecb.europa.eu/rss/press.html" },
+    { name: "CoinDesk", url: "https://www.coindesk.com/arc/outboundfeeds/rss/" },
+    { name: "Cointelegraph", url: "https://cointelegraph.com/rss" },
+    { name: "OilPrice", url: "https://oilprice.com/rss/main" },
+    { name: "Google News — ژئوپلیتیک", url: "https://news.google.com/rss/search?q=Iran+Israel+Hormuz+oil+sanctions+when:2d&hl=en-US&gl=US&ceid=US:en" },
+    { name: "Google News — بازارها", url: "https://news.google.com/rss/search?q=Federal+Reserve+inflation+bitcoin+gold+oil+when:2d&hl=en-US&gl=US&ceid=US:en" },
+  ];
+  D.PROXIES = [
+    (u) => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+    (u) => "https://corsproxy.io/?url=" + encodeURIComponent(u),
+    (u) => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u),
+  ];
+  D.CALENDAR_URLS = ["https://nfs.faireconomy.media/ff_calendar_thisweek.json", "https://nfs.faireconomy.media/ff_calendar_nextweek.json"];
+
+  D.createClient = ({ fetchImpl, now = () => Date.now(), timeoutMs = 9000 } = {}) => {
+    const f = fetchImpl || ((...a) => fetch(...a));
+    const status = {};
+    const mark = (name, ok, err) => { status[name] = { ok, at: now(), error: ok ? null : String((err && err.message) || err) }; };
+    async function req(url, kind = "json") {
+      const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
+      try {
+        const r = await f(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return kind === "json" ? await r.json() : await r.text();
+      } finally { if (timer) clearTimeout(timer); }
+    }
+    const okText = (t) => { if (!/<rss|<feed|<rdf:RDF|<\?xml/i.test(t)) throw new Error("پاسخ XML نیست"); return t; };
+    /** اول مستقیم؛ اگر نشد همه‌ی پروکسی‌ها هم‌زمان و اولین پاسخ معتبر برنده است */
+    async function viaProxies(url, kind) {
+      const errs = [], chk = (t) => (kind === "text" ? okText(t) : t);
+      try { return chk(await req(url, kind)); } catch (e) { errs.push(e.message); }
+      try { return await anyOf(D.PROXIES.map((make) => async () => chk(await req(make(url), kind)))); } catch (e) { errs.push(...(e.errors || [e]).map((x) => x.message)); }
+      throw new Error(errs.join(" | "));
+    }
+    const anyOf = (fns) => new Promise((res, rej) => { let n = fns.length, errs = []; if (!n) return rej(Object.assign(new Error("بدون منبع"), { errors: [] })); fns.forEach((fn) => fn().then(res, (e) => { errs.push(e); if (--n === 0) rej(Object.assign(new Error("همه شکست خوردند"), { errors: errs })); })); });
+    const tfMs = (tf) => U().TF_MS[tf];
+
+    async function oneCandles(asset, src, tf, limit) {
+      const ad = D.ADAPTERS[src.k];
+      const raw = ad.kParse(await req(ad.kUrl(src.sym, tf, limit + 1)));
+      const candles = D.cleanCandles(raw, tfMs(tf), now());
+      if (candles.length < 60) throw new Error("کندل معتبر ناکافی (" + candles.length + ")");
+      const q = D.candleQuality(candles.slice(-300), tfMs(tf), now());
+      if (q.gapRatio > 0.05) throw new Error("حفره‌ی زیاد در داده (" + (q.gapRatio * 100).toFixed(1) + "٪)");
+      mark(ad.name, true);
+      return { candles, source: ad.name + (src.note ? " — " + src.note : ""), sourceKey: src.k, fetchedAt: now(), lastT: candles.at(-1).t, quality: q };
+    }
+    /** منبع اول فوراً؛ اگر تا hedgeMs جواب نداد (یا خطا داد) منبع بعدی هم‌زمان شروع می‌شود؛ اولین نتیجه‌ی معتبر برنده است */
+    async function getCandles(asset, tf, limit = 300, hedgeMs = 2500) {
+      const srcs = (asset.sources || []).filter((x) => D.ADAPTERS[x.k]), errs = [];
+      if (!srcs.length) throw new Error("منبعی تعریف نشده");
+      return new Promise((resolve, reject) => {
+        let pending = 0, started = 0, done = false, timer = null;
+        const finishFail = () => { if (!done && pending === 0 && started >= srcs.length) { done = true; reject(new Error("هیچ منبع کندلی پاسخ معتبر نداد — " + errs.join(" ; "))); } };
+        const next = () => {
+          if (done || started >= srcs.length) return; const src = srcs[started++]; pending++;
+          if (started < srcs.length) timer = setTimeout(next, hedgeMs);
+          oneCandles(asset, src, tf, limit).then((r) => { if (!done) { done = true; clearTimeout(timer); resolve(r); } },
+            (e) => { const ad = D.ADAPTERS[src.k]; errs.push(`${ad.name}: ${e.message}`); mark(ad.name, false, e); pending--; if (!done) { clearTimeout(timer); if (started < srcs.length) next(); else finishFail(); } });
+        };
+        next();
+      });
+    }
+    /** تاریخچه‌ی بلند برای بک‌تست (صفحه‌بندی فقط برای Binance) */
+    async function getHistory(asset, tf, total = 2000) {
+      const first = await getCandles(asset, tf, Math.min(1000, total));
+      if (!/^binance/.test(first.sourceKey) || total <= 1000) return first;
+      const ad = D.ADAPTERS[first.sourceKey], sym = asset.sources.find((s) => s.k === first.sourceKey).sym;
+      let all = first.candles.slice();
+      try {
+        while (all.length < total) {
+          const raw = ad.kParse(await req(ad.kUrl(sym, tf, 1000, all[0].t - 1)));
+          const page = D.cleanCandles(raw, tfMs(tf), now()); if (!page.length) break;
+          all = page.concat(all);
+        }
+      } catch (e) { /* ادامه با آنچه گرفته شد */ }
+      return { ...first, candles: all, lastT: all.at(-1).t };
+    }
+    /** قیمت لحظه‌ای = میانه‌ی همه‌ی منابع در دسترس (هم‌زمان). دورافتاده‌ها حذف و پراکندگی گزارش می‌شود. */
+    async function getPrice(asset) {
+      const errs = [], tol = asset.proxy ? 1.0 : 0.5;
+      const res = await Promise.all((asset.sources || []).filter((x) => D.ADAPTERS[x.k]).map(async (src) => {
+        const ad = D.ADAPTERS[src.k];
+        try {
+          const p = ad.pParse(await req(ad.pUrl(src.sym)));
+          if (!Number.isFinite(p.last) || p.last <= 0) throw new Error("قیمت نامعتبر");
+          mark(ad.name + " (قیمت)", true);
+          return { last: p.last, change: p.change, ts: p.ts, name: ad.name + (src.note ? " — " + src.note : ""), key: src.k };
+        } catch (e) { errs.push(`${ad.name}: ${e.message}`); mark(ad.name + " (قیمت)", false, e); return null; }
+      }));
+      const quotes = res.filter(Boolean);
+      if (!quotes.length) throw new Error("قیمت از هیچ منبعی دریافت نشد — " + errs.join(" ; "));
+      const c = D.consensus(quotes, tol);
+      if (!c || c.conflict) throw new Error("منابع قیمت با هم تناقض دارند (" + quotes.map((q) => q.name + "=" + q.last).join("، ") + ") — برای ایمنی سیگنال صادر نمی‌شود");
+      const t = now(), first = c.used[0], tsOk = first.ts && Math.abs(t - first.ts) < 3600000 * 6 ? Math.min(first.ts, t) : t;
+      const names = c.used.map((q) => q.name).join(" + ");
+      return { last: c.last, change24h: first.change, ts: tsOk, source: c.used.length > 1 ? `میانه‌ی ${c.used.length} منبع: ${names}` : first.name, sourceKey: first.key,
+        nSources: c.used.length, spreadPct: c.spreadPct, outliers: c.outliers.map((q) => q.name), quotes: c.used.map((q) => ({ name: q.name, last: q.last })) };
+    }
+    async function feedItems(feed) {
+      try { const xml = await viaProxies(feed.url, "text"); return TA.macro.parseFeed(xml, feed); }
+      catch (e1) {
+        try {
+          const j = await req("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feed.url));
+          if (!j || j.status !== "ok" || !Array.isArray(j.items)) throw new Error("rss2json نامعتبر");
+          return j.items.slice(0, 25).map((x) => { const ts = Date.parse(String(x.pubDate || "").replace(" ", "T") + "Z"); return { title: String(x.title || "").trim(), summary: String(x.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(), link: x.link || "", publishedAt: Number.isFinite(ts) ? ts : null, source: feed.name, feed: feed.name }; }).filter((x) => x.title);
+        } catch (e2) { throw new Error(e1.message + " | " + e2.message); }
+      }
+    }
+    async function getNews() {
+      const raw = [], failed = [];
+      await Promise.all(D.FEEDS.map(async (feed) => {
+        try { const items = await feedItems(feed); if (!items.length) throw new Error("بدون آیتم"); raw.push(...items); mark("RSS " + feed.name, true); }
+        catch (e) { failed.push(feed.name); mark("RSS " + feed.name, false, e); }
+      }));
+      return { raw, failed, fetchedAt: now(), okFeeds: D.FEEDS.length - failed.length };
+    }
+    async function getCalendar() {
+      const raw = []; let okAny = false; const errs = [];
+      for (const [i, u] of D.CALENDAR_URLS.entries()) {
+        try { const j = await viaProxies(u, "json"); if (!Array.isArray(j)) throw new Error("ساختار نامعتبر"); raw.push(...j); okAny = true; mark("تقویم " + (i ? "هفته بعد" : "این هفته"), true); }
+        catch (e) { errs.push(e.message); mark("تقویم " + (i ? "هفته بعد" : "این هفته"), false, e); if (i === 0) break; }
+      }
+      if (!okAny) throw new Error("تقویم دریافت نشد — " + errs.join(" ; "));
+      return { raw, fetchedAt: now() };
+    }
+    /** تطبیق قیمت با LBank (اختیاری؛ ممکن است به‌دلیل CORS/شبکه در دسترس نباشد) */
+    async function getLbankPrice(asset) {
+      if (!asset.lbank) throw new Error("نماد LBank تعریف نشده");
+      const j = await req(`https://api.lbkex.com/v2/ticker/24hr.do?symbol=${asset.lbank}`);
+      const d = j && j.data && j.data[0] && j.data[0].ticker;
+      const p = d ? Number(d.latest) : NaN;
+      if (!Number.isFinite(p) || p <= 0) throw new Error("پاسخ LBank نامعتبر");
+      mark("LBank (قیمت)", true);
+      return { last: p, ts: now() };
+    }
+    async function getLbankSpecs() {
+      const j = await req("https://api.lbkex.com/v2/accuracy.do");
+      const list = j && j.data; if (!Array.isArray(list)) throw new Error("ساختار پاسخ LBank نامعتبر");
+      const out = {};
+      for (const a of D.ASSETS) {
+        if (!a.lbank) continue; const r = list.find((x) => x.symbol === a.lbank); if (!r) continue;
+        const qa = Number(r.quantityAccuracy), mq = Number(r.minTranQua);
+        if (!Number.isInteger(qa) || qa < 0 || !Number.isFinite(mq)) continue;
+        out[a.id] = { step: Number((1 / Math.pow(10, qa)).toFixed(qa)), minQty: mq, minNotional: null, pricePrecision: Number(r.priceAccuracy), verified: true, source: "LBank API (Spot)" };
+      }
+      if (!Object.keys(out).length) throw new Error("نماد مطابق در پاسخ LBank پیدا نشد");
+      mark("LBank (مشخصات)", true);
+      return out;
+    }
+    /** تست اتصال منابع (برای صفحه‌ی «تست منابع»): هر منبع قیمت/کندل با BTC یا نماد نمونه‌ی خودش */
+    async function diagnose(onRow) {
+      const rows = [];
+      const push = (r) => { rows.push(r); if (onRow) onRow(r, rows); };
+      const timed = async (name, kind, fn) => { const t0 = Date.now(); try { const sample = await fn(); push({ name, kind, ok: true, ms: Date.now() - t0, sample }); } catch (e) { push({ name, kind, ok: false, ms: Date.now() - t0, error: String(e.message || e).slice(0, 160) }); } };
+      const jobs = [];
+      const samples = { binance: "BTCUSDT", "binance-vision": "BTCUSDT", "bybit-spot": "BTCUSDT", okx: "BTC-USDT", "bybit-linear": "XAUUSDT", "binance-fut": "XAUUSDT" };
+      for (const [k, ad] of Object.entries(D.ADAPTERS)) {
+        const sym = samples[k];
+        jobs.push(timed(ad.name + " — قیمت (" + sym + ")", "price", async () => { const p = ad.pParse(await req(ad.pUrl(sym))); if (!(p.last > 0)) throw new Error("قیمت نامعتبر"); return String(p.last); }));
+        jobs.push(timed(ad.name + " — کندل ۱ساعته", "candles", async () => { const c = D.cleanCandles(ad.kParse(await req(ad.kUrl(sym, "1h", 100))), 3600000, now()); if (c.length < 50) throw new Error("کندل کم: " + c.length); const q = D.candleQuality(c, 3600000, now()); return c.length + " کندل، عقب‌ماندگی " + q.lagBars + " کندل، حفره " + q.gaps; }));
+      }
+      for (const a of D.ASSETS.filter((x) => x.proxy)) jobs.push(timed("کالا " + a.id + " — اجماع قیمت", "price", async () => { const p = await getPrice(a); return p.last + " از " + p.nSources + " منبع (پراکندگی " + p.spreadPct.toFixed(2) + "٪)"; }));
+      jobs.push(timed("RSS (Federal Reserve) — مستقیم/پروکسی", "news", async () => { const it = await feedItems(D.FEEDS[0]); if (!it.length) throw new Error("بدون آیتم"); return it.length + " خبر"; }));
+      jobs.push(timed("تقویم Forex Factory", "calendar", async () => { const j = await viaProxies(D.CALENDAR_URLS[0], "json"); if (!Array.isArray(j)) throw new Error("ساختار نامعتبر"); return j.length + " رویداد"; }));
+      jobs.push(timed("LBank — مشخصات", "lbank", async () => { const j = await req("https://api.lbkex.com/v2/accuracy.do"); if (!j || !Array.isArray(j.data)) throw new Error("ساختار نامعتبر"); return j.data.length + " نماد"; }));
+      await Promise.all(jobs);
+      return rows;
+    }
+    return { getCandles, getHistory, getPrice, getNews, getCalendar, getLbankPrice, getLbankSpecs, diagnose, status };
+  };
+
+  TA.data = D;
+  if (typeof module !== "undefined" && module.exports) module.exports = D;
+})(typeof self !== "undefined" ? self : globalThis);
+
+</script>
+<script>
+/* db.js — ذخیره‌سازی در IndexedDB (با جایگزین حافظه‌ای اگر IndexedDB در دسترس نباشد) */
+(function (root) {
+  const TA = (root.TA = root.TA || {});
+  const DB = { backend: "none" };
+  const STORES = { kv: "k", orders: "id", signals: "id", journal: "id", cache: "k" };
+  let db = null; const mem = {}; Object.keys(STORES).forEach((s) => (mem[s] = new Map()));
+
+  DB.open = () => new Promise((resolve) => {
+    if (typeof indexedDB === "undefined") { DB.backend = "memory"; return resolve(DB); }
+    let req; try { req = indexedDB.open("ai_trading_analyst_v5", 1); } catch (e) { DB.backend = "memory"; return resolve(DB); }
+    req.onupgradeneeded = () => { const d = req.result; for (const [s, kp] of Object.entries(STORES)) if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: kp }); };
+    req.onsuccess = () => { db = req.result; DB.backend = "indexeddb"; resolve(DB); };
+    req.onerror = req.onblocked = () => { DB.backend = "memory"; resolve(DB); };
+  });
+  const tx = (store, mode, fn) => new Promise((resolve, reject) => {
+    const t = db.transaction(store, mode), os = t.objectStore(store); let res;
+    const r = fn(os); if (r) r.onsuccess = () => (res = r.result);
+    t.oncomplete = () => resolve(res); t.onerror = t.onabort = () => reject(t.error);
+  });
+  const key = (store, v) => v[STORES[store]];
+
+  DB.get = (store, k) => (DB.backend === "indexeddb" ? tx(store, "readonly", (os) => os.get(k)) : Promise.resolve(mem[store].get(k)));
+  DB.put = (store, v) => { if (DB.backend === "indexeddb") return tx(store, "readwrite", (os) => os.put(v)); mem[store].set(key(store, v), JSON.parse(JSON.stringify(v))); return Promise.resolve(); };
+  DB.all = (store) => (DB.backend === "indexeddb" ? tx(store, "readonly", (os) => os.getAll()) : Promise.resolve([...mem[store].values()].map((x) => JSON.parse(JSON.stringify(x)))));
+  DB.delete = (store, k) => (DB.backend === "indexeddb" ? tx(store, "readwrite", (os) => os.delete(k)) : (mem[store].delete(k), Promise.resolve()));
+  DB.clear = (store) => (DB.backend === "indexeddb" ? tx(store, "readwrite", (os) => os.clear()) : (mem[store].clear(), Promise.resolve()));
+  DB.kvGet = async (k, def = null) => { const r = await DB.get("kv", k); return r ? r.v : def; };
+  DB.kvSet = (k, v) => DB.put("kv", { k, v });
+  DB.cacheGet = async (k) => { const r = await DB.get("cache", k); return r ? r.v : null; };
+  DB.cacheSet = (k, v) => DB.put("cache", { k, v, at: Date.now() });
+
+  /** پشتیبان کامل (بدون هیچ کلید یا رمزی) */
+  DB.exportAll = async () => {
+    const out = { app: "ai_trading_analyst", version: 5, exportedAt: new Date().toISOString(), data: {} };
+    for (const s of ["kv", "orders", "signals", "journal"]) out.data[s] = await DB.all(s);
+    return out;
+  };
+  DB.importAll = async (obj) => {
+    if (!obj || obj.app !== "ai_trading_analyst" || !obj.data) throw new Error("فایل پشتیبان معتبر نیست");
+    for (const s of ["kv", "orders", "signals", "journal"]) { if (!Array.isArray(obj.data[s])) continue; await DB.clear(s); for (const v of obj.data[s]) await DB.put(s, v); }
+  };
+
+  TA.db = DB;
+  if (typeof module !== "undefined" && module.exports) module.exports = DB;
+})(typeof self !== "undefined" ? self : globalThis);
+
+</script>
+<script>
+/* app.js — رابط کاربری، اسکن، دفتر سفارش‌ها، گزارش، تنظیمات، زمان‌بندی درون‌برنامه‌ای */
+(function () {
+  const TA = window.TA, U = TA.util, D = TA.data, S = TA.signal, M = TA.macro, R = TA.risk, B = TA.backtest, DB = TA.db;
+  const $ = (id) => document.getElementById(id), esc = U.escapeHTML, fmt = U.fmt;
+  const state = { settings: null, orders: [], signals: [], reviews: [], prices: {}, news: null, calendar: null, alerts: [], scanning: false, lastScanAt: null, lastScanScope: null, view: "dashboard", calHours: 24, perfMode: "all", backtest: null, nodata: [], lastTop: null };
+  const client = D.createClient();
+  const STATUS_FA = { proposed: "پیشنهادی", active: "ثبت‌شده در LBank (منتظر فعال‌شدن)", open: "معامله باز", closed: "بسته‌شده", cancelled: "لغو شده" };
+  const toast = (msg, err) => { const t = $("toast"); t.textContent = msg; t.className = "toast" + (err ? " err" : ""); t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), err ? 6000 : 3000); };
+  const num = (v) => { const n = Number(String(v).replace(/,/g, "")); return Number.isFinite(n) ? n : null; };
+  const askNum = (msg, def) => { const r = prompt(msg, def ?? ""); if (r === null) return null; const n = num(r); if (n === null || n <= 0) { toast("عدد معتبر وارد کن", true); return null; } return n; };
+  const timeFa = (ts) => (ts ? U.tehranStr(ts) : "—");
+  const ago = (ts) => (ts ? U.humanDuration(Date.now() - ts) + " پیش" : "—");
+  const clsOf = (n) => (n > 0 ? "positive" : n < 0 ? "negative" : "");
+  const saveSettings = () => DB.kvSet("settings", state.settings);
+  const saveOrder = (o) => DB.put("orders", o);
+
+  // ------------------------------------------------------------------ راه‌اندازی
+  async function init() {
+    await DB.open();
+    const saved = await DB.kvGet("settings", null);
+    state.settings = Object.assign({}, JSON.parse(JSON.stringify(R.DEFAULT_SETTINGS)), saved || {});
+    state.settings.weights = Object.assign({}, R.DEFAULT_SETTINGS.weights, state.settings.weights || {});
+    state.settings.fees = Object.assign({}, R.DEFAULT_SETTINGS.fees, state.settings.fees || {});
+    state.orders = (await DB.all("orders")).sort((a, b) => b.createdAt - a.createdAt);
+    state.lastScanAt = await DB.kvGet("lastScanAt", null); state.lastScanScope = await DB.kvGet("lastScanScope", null);
+    state.alerts = await DB.kvGet("alerts", []); state.prices = await DB.kvGet("prices", {}); state.reviews = await DB.kvGet("reviews", []);
+    state.news = await DB.kvGet("news", null); state.calendar = await DB.kvGet("calendar", null); state.edge = await DB.kvGet("edge", {});
+    if (state.lastScanAt) state.signals = (await DB.all("signals")).filter((s) => s.createdAt === state.lastScanAt);
+    await migrateV4();
+    bind(); show("dashboard"); schedulerStart();
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) Promise.resolve().catch(() => {});
+    window.__ready = true;
+  }
+  async function migrateV4() {
+    try {
+      if (await DB.kvGet("v4migrated", false)) return;
+      const old = JSON.parse(localStorage.getItem("trading_analyst_orders_v1") || "[]");
+      for (const o of old) {
+        const sym = String(o.symbol || "").replace("USDT", ""), s = o.side === "SELL" ? "Short" : "Long";
+        const n = { id: U.uid("ord"), signalId: null, asset: sym, symbol: o.symbol, market: o.market || "Spot", side: s, orderType: "—", entry: o.entry, sl: o.stop, tp: [o.target], qty: o.quantity || null, riskAmount: null,
+          status: o.status === "بسته شده" ? "closed" : o.status === "باز" ? "open" : o.status === "لغو شده" ? "cancelled" : "proposed", mode: "real", createdAt: o.created || Date.now(), fillPrice: o.entry,
+          pnl: o.pnl ?? null, realizedR: o.realizedR ?? null, closedAt: o.closed || null, reason: "منتقل‌شده از نسخه ۴", tf: "—", newsInfluenced: false };
+        await saveOrder(n); state.orders.push(n);
+      }
+      await DB.kvSet("v4migrated", true);
+    } catch (e) { /* بدون داده‌ی قدیمی */ }
+  }
+
+  // ------------------------------------------------------------------ ناوبری
+  function show(view) {
+    state.view = view;
+    document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== "v-" + view));
+    document.querySelectorAll(".navbtn").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+    renderView(view); window.scrollTo(0, 0);
+  }
+  const renderView = (v) => ({ dashboard: renderDashboard, signals: renderSignals, news: renderNews, calendar: renderCalendar, positions: renderPositions, tracker: renderTracker, history: renderHistory, doctor: renderDoctor, risk: renderRisk, settings: renderSettings }[v] || (() => {}))();
+  const back = (to = "dashboard") => `<div><button class="btn secondary sm" data-act="view" data-view="${to}">← بازگشت به داشبورد</button></div>`;
+
+  // ------------------------------------------------------------------ داشبورد
+  const portfolio = () => S.portfolioFromOrders(state.orders);
+  function renderDashboard() {
+    const st = state.settings, pf = portfolio(), now = Date.now();
+    const maxOpen = st.balance * (st.maxOpenRiskPct / 100), free = Math.max(0, maxOpen - pf.openRisk);
+    const sigs = state.signals.filter((s) => (s.status === "ACTIONABLE" || s.status === "QUEUED") && S.signalIsActive(s, now, st));
+    const best = sigs.find((s) => s.status === "ACTIONABLE") || null;
+    const proposed = state.orders.filter((o) => o.status === "proposed").length;
+    const bias = state.signals.filter((s) => s.cls === "crypto" && s.status !== "NO_DATA" && s.bias != null);
+    const up = bias.filter((s) => s.bias > 0).length, dn = bias.filter((s) => s.bias < 0).length;
+    const mkt = !bias.length ? "اسکن اجرا نشده" : up > dn ? `رمزارزها: گرایش صعودی (${up} از ${bias.length})` : dn > up ? `رمزارزها: گرایش نزولی (${dn} از ${bias.length})` : "رمزارزها: مختلط/بدون جهت";
+    const nws = state.news ? (now - state.news.fetchedAt > st.macroMaxAgeHours * 3600000 ? `کهنه (${ago(state.news.fetchedAt)})` : `${state.news.items.filter((x) => !x.old && !x.noDate).length} خبر تازه • ${ago(state.news.fetchedAt)}`) : "دریافت نشده";
+    const evs = state.calendar && Array.isArray(state.calendar.events) ? M.calendarWindow(state.calendar.events.map((e) => ({ ...e, remainingMs: e.ts - now })), 72, now).filter((e) => e.importance >= 3).slice(0, 4) : [];
+    const stat = Object.entries(client.status);
+    $("v-dashboard").innerHTML = `
+    ${state.alerts.length ? `<div class="panel"><div class="sectionhead"><h2>هشدارهای داخل برنامه</h2><button class="btn secondary sm" data-act="clearAlerts">پاک‌کردن</button></div><div class="alerts">${state.alerts.slice(0, 6).map((a) => `<div class="alert"><b>${timeFa(a.at)}</b> — ${esc(a.text)}</div>`).join("")}</div></div>` : ""}
+    <div class="stats">
+      <article><small>موجودی (قابل ویرایش)</small><strong>${fmt(st.balance, 2)}</strong> <em>${esc(st.currency)}</em></article>
+      <article><small>ریسک آزاد</small><strong>${free.toFixed(3)}</strong> <em>از ${maxOpen.toFixed(2)}</em></article>
+      <article><small>ریسک معاملات باز</small><strong>${pf.openRisk.toFixed(3)}</strong> <em>${pf.openCount} مورد</em></article>
+      <article><small>سیگنال‌های فعال</small><strong>${sigs.length}</strong></article>
+      <article><small>سفارش‌های پیشنهادی</small><strong>${proposed}</strong></article>
+      <article><small>وضعیت کلی بازار</small><strong style="font-size:13px;direction:rtl">${esc(mkt)}</strong></article>
+      <article><small>وضعیت اخبار</small><strong style="font-size:13px;direction:rtl">${esc(nws)}</strong></article>
+      <article><small>آخرین اسکن</small><strong style="font-size:13px;direction:rtl">${state.lastScanAt ? timeFa(state.lastScanAt) : "—"}</strong></article>
+    </div>
+    <div class="panel"><div class="sectionhead"><h2>بهترین فرصت معاملاتی</h2><button class="btn secondary sm" data-act="view" data-view="signals">همه نتایج اسکن</button></div>
+      ${best ? signalCard(best, true) : `<div class="empty">${state.lastScanAt ? "فعلاً فرصت معتبر و اجرایی وجود ندارد؛ WAIT تصمیم صحیح است. دلیل هر دارایی در «همه نتایج اسکن» آمده است." : "هنوز اسکنی اجرا نشده. «SCAN ALL MARKETS» را بزن."}</div>`}</div>
+    <div class="panel"><h2>ویرایش سریع حساب و ریسک</h2>
+      <div class="formgrid"><label>موجودی (USDT)<input id="qBal" type="number" step="any" value="${st.balance}"></label><label>ریسک هر معامله ٪<input id="qRisk" type="number" step="any" value="${st.riskPct}"></label><label>سقف ریسک هر معامله ٪<input id="qMax" type="number" step="any" value="${st.maxRiskPct}"></label><label>سقف ریسک باز ٪<input id="qOpen" type="number" step="any" value="${st.maxOpenRiskPct}"></label><button class="btn primary" data-act="quickSave">ذخیره</button></div></div>
+    <div class="panel"><h2>رویدادهای مهم اقتصادی پیش‌رو (۷۲ ساعت)</h2>
+      ${evs.length ? `<div class="orders">${evs.map((e) => `<div class="order"><b>${esc(e.title)}</b> <span class="pill ${e.importance >= 4 ? "negative" : "warn"}">${e.importanceLabel}</span> — ${esc(e.country)}<br>${e.tehran} به وقت تهران • ${U.humanDuration(e.ts - now)} دیگر</div>`).join("")}</div>` : `<div class="empty">${state.calendar ? "رویداد مهمی در ۷۲ ساعت آینده نیست." : "تقویم هنوز دریافت نشده است."}</div>`}</div>
+    <div class="panel"><h2>بازارهای تحت پوشش</h2><div class="chips">${D.ASSETS.map((a) => `<span class="chip">${esc(a.name)}</span>`).join("")}${D.NODATA_ASSETS.map((a) => `<span class="chip off" title="${esc(a.reason)}">${esc(a.name)}</span>`).join("")}</div>
+      <p>خط‌خورده‌ها «فاقد داده اجرایی» هستند: برای آن‌ها سیگنال صادر نمی‌شود.</p></div>
+    <div class="panel"><h2>وضعیت اتصال منابع داده</h2>${stat.length ? `<div class="tablewrap"><table><thead><tr><th>منبع</th><th>وضعیت</th><th>زمان</th><th>خطا</th></tr></thead><tbody>${stat.map(([k, v]) => `<tr><td>${esc(k)}</td><td><span class="pill ${v.ok ? "positive" : "negative"}">${v.ok ? "متصل" : "خطا"}</span></td><td>${timeFa(v.at)}</td><td>${esc((v.error || "").slice(0, 80))}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">هنوز اتصالی آزمایش نشده است.</div>'}
+      <p>ذخیره‌سازی: ${esc(DB.backend)} • آخرین دریافت داده: ${state.lastScanAt ? timeFa(state.lastScanAt) : "—"}</p></div>`;
+  }
+
+  // ------------------------------------------------------------------ کارت سیگنال
+  function signalCard(s, best) {
+    const buy = s.side === "Long", cls = s.action === "WAIT" ? "wait" : buy ? "buy" : "sell", now = Date.now();
+    const cp = (v) => `<b class="copy" data-act="copy" data-v="${v}" title="لمس برای کپی">${fmt(v)}</b>`;
+    return `<article class="signal ${best ? "best" : ""}">
+      <div class="orderhead"><h3>${esc(s.symbol)} • ${esc(s.market)} • ${esc(s.side)}</h3><span class="pill ${s.status === "QUEUED" ? "warn" : "positive"}">${s.status === "QUEUED" ? "در صف (سقف ریسک/تعداد)" : "اجرایی"}${s.rank ? " • رتبه " + s.rank : ""}</span></div>
+      <div class="decision ${cls}">${esc(s.action)} <small style="font-size:12px;color:#aab8ca">${esc(S.ACTION_FA[s.action] || "")}</small></div>
+      <p>${esc(s.explanation)}</p>
+      <div class="kv">
+        <span>نوع سفارش</span><b>${esc(s.orderType)}</b>
+        <span>قیمت فعلی (مرجع)</span><b>${fmt(s.price)}</b>
+        <span>قیمت ورود پیشنهادی</span>${cp(s.entry)}
+        <span>حد ضرر</span>${cp(s.sl)}
+        <span>حد سود ۱ / ۲ / ۳</span><b>${s.tp.map((t) => `<span class="copy" data-act="copy" data-v="${t}">${fmt(t)}</span>`).join(" / ")}</b>
+        <span>نسبت سود به زیان (ناخالص / خالص)</span><b>1:${s.rr.toFixed(2)} / 1:${s.rrNet.toFixed(2)}</b>
+        <span>حجم پیشنهادی</span>${cp(s.qty)}
+        <span>ارزش موقعیت</span><b>${fmt(s.notional, 2)} USDT</b>
+        <span>مارجین موردنیاز</span><b>${fmt(s.margin, 2)} USDT${s.market === "Futures" ? " (اهرم " + s.leverage + ")" : ""}</b>
+        <span>ریسک (USDT / ٪ موجودی)</span><b>${s.riskAmount.toFixed(3)} / ${s.riskPct.toFixed(2)}٪</b>
+        <span>کارمزد تخمینی</span><b>${s.feeEstimate.toFixed(3)} USDT</b>
+        <span>انقضای سفارش (تهران)</span><b>${timeFa(s.validUntil)}</b>
+        <span>آخرین داده</span><b>${timeFa(s.dataTs)} — ${esc(s.priceSource)}</b>
+        <span>امتیاز نهایی</span><b>${s.scores.final.toFixed(1)} (تکنیکال ${s.scores.tech.toFixed(0)} • خبر ${s.scores.news.toFixed(0)} • تقویم ${s.scores.calendar.toFixed(0)} • کیفیت ${s.scores.quality.toFixed(0)})</b>
+      </div>
+      ${s.warnings.length ? `<ul class="warnbox">${s.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
+      <div class="reason"><b>دلیل تکنیکال:</b><ul>${s.reasonsTech.slice(0, 7).map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>
+      <div class="reason"><b>اثر اخبار:</b><ul>${s.newsEffect.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>
+      <div class="reason"><b>اثر تقویم اقتصادی:</b><ul>${s.calendarEffect.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>
+      <div class="reason"><b>شرط ابطال:</b> ${esc(s.invalidation)}</div>
+      ${s.meta && s.meta.regime ? `<div class="reason">رژیم بازار: ۱ساعته ${esc(s.meta.regime.h1)} (ADX ${s.meta.regime.adx1h != null ? s.meta.regime.adx1h.toFixed(0) : "—"}) • ۴ساعته ${esc(s.meta.regime.h4)} (ADX ${s.meta.regime.adx4h != null ? s.meta.regime.adx4h.toFixed(0) : "—"})${s.meta.edge && s.meta.edge.n ? ` • بک‌تست ${esc(s.symbol)}: ${s.meta.edge.n} معامله، امید ریاضی ${s.meta.edge.expectancy.toFixed(2)}R، PF ${Number.isFinite(s.meta.edge.profitFactor) ? s.meta.edge.profitFactor.toFixed(2) : "∞"}` : ""}${s.priceInfo && s.priceInfo.nSources ? ` • قیمت از ${s.priceInfo.nSources} منبع (پراکندگی ${s.priceInfo.spreadPct.toFixed(2)}٪)` : ""}</div>` : ""}
+      ${s.scores.qualityNotes && s.scores.qualityNotes.length ? `<details><summary>جزئیات کیفیت داده</summary><div class="reason">${s.scores.qualityNotes.map(esc).join("؛ ")}</div></details>` : ""}
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn primary sm" data-act="place" data-id="${esc(s.id)}">در LBank ثبت کردم</button>
+        <button class="btn secondary sm" data-act="propose" data-id="${esc(s.id)}">ذخیره در دفتر (هنوز ثبت نکرده‌ام)</button></div>
+      <p>قیمت‌ها از «${esc(s.priceSource)}» است و قیمت قطعی قابل معامله در LBank نیست؛ قبل از ثبت، قیمت و حداقل حجم را در LBank تطبیق بده.</p>
+    </article>`;
+  }
+  function renderSignals() {
+    const st = state.settings, now = Date.now(), all = state.signals;
+    const act = all.filter((s) => (s.status === "ACTIONABLE" || s.status === "QUEUED"));
+    const live = act.filter((s) => S.signalIsActive(s, now, st)), stale = act.filter((s) => !S.signalIsActive(s, now, st));
+    const waits = all.filter((s) => s.status === "WAIT"), nod = all.filter((s) => s.status === "NO_DATA");
+    $("v-signals").innerHTML = `${back()}
+    <div class="panel"><div class="sectionhead"><div><h2>نتیجه اسکن (${state.lastScanScope || "—"})</h2><p>${state.lastScanAt ? timeFa(state.lastScanAt) + " به وقت تهران" : "اسکنی اجرا نشده"}</p></div></div>
+    ${state.reviews.length ? `<h3>بازبینی سفارش‌ها و معاملات ثبت‌شده</h3><div class="orders">${state.reviews.map(reviewHTML).join("")}</div>` : ""}
+    <div class="subhead"><h3>دستورهای اجرایی (${live.length})</h3></div>
+    ${live.length ? `<div class="signalgrid">${live.map((s, i) => signalCard(s, i === 0 && s.status === "ACTIONABLE")).join("")}</div>` : '<div class="empty">هیچ دستور اجرایی فعالی وجود ندارد. تا زمانی که شرایط معتبر نشود، ورود نکن.</div>'}
+    ${stale.length ? `<div class="notice" style="margin-top:8px">${stale.length} سیگنال منقضی یا مبتنی بر داده قدیمی از نمایش فعال حذف شد؛ اسکن جدید بزن.</div>` : ""}
+    <div class="subhead"><h3>بدون دستور (WAIT) — با دلیل</h3></div>
+    <div class="tablewrap"><table><thead><tr><th>دارایی</th><th>امتیاز تکنیکال</th><th>دلیل عدم ورود</th></tr></thead><tbody>${waits.map((s) => `<tr><td>${esc(s.symbol)}</td><td class="ltr">${s.techScore != null ? s.techScore.toFixed(0) : "—"}</td><td style="white-space:normal">${esc(s.blockers.join(" • "))}</td></tr>`).join("") || '<tr><td colspan="3">—</td></tr>'}</tbody></table></div>
+    <div class="subhead"><h3>فاقد داده اجرایی</h3></div>
+    <div class="tablewrap"><table><tbody>${nod.map((s) => `<tr><td>${esc(s.symbol)}</td><td style="white-space:normal">${esc(s.blockers.join(" • "))}</td></tr>`).join("")}${D.NODATA_ASSETS.map((a) => `<tr><td>${esc(a.name)}</td><td style="white-space:normal">${esc(a.reason)}</td></tr>`).join("")}</tbody></table></div></div>`;
+  }
+  function reviewHTML(r) {
+    const o = state.orders.find((x) => x.id === r.orderId);
+    return `<div class="order"><b>${esc(o ? o.symbol + " • " + o.side : r.asset)}</b> — <span class="pill ${/CANCEL|CLOSE/.test(r.action) ? "negative" : /MODIFY/.test(r.action) ? "warn" : "positive"}">${esc(r.action)} (${esc(S.ACTION_FA[r.action] || "")})</span><div class="reason">${esc(r.reason)}${r.suggested ? " — پیشنهاد: " + Object.entries(r.suggested).map(([k, v]) => `${k}=${Array.isArray(v) ? v.map(fmt).join("/") : typeof v === "number" ? fmt(v) : esc(v)}`).join("، ") : ""}${r.optional ? " (اختیاری)" : ""}</div></div>`;
+  }
+
+  // ------------------------------------------------------------------ دریافت داده‌ی کلان
+  async function refreshNews() {
+    const now = Date.now(), r = await client.getNews();
+    if (!r.raw.length) { state.news = state.news ? { ...state.news, failed: r.failed, lastError: "همه فیدها ناموفق" } : null; if (!state.news) toast("هیچ خبری دریافت نشد", true); return false; }
+    state.news = { items: M.normalizeNews(r.raw, now, { maxAgeHours: state.settings.newsMaxAgeHours, fetchedAt: r.fetchedAt }), fetchedAt: r.fetchedAt, failed: r.failed };
+    await DB.kvSet("news", state.news); return true;
+  }
+  async function refreshCalendar(force) {
+    const now = Date.now();
+    if (!force && state.calendar && now - state.calendar.fetchedAt < 10 * 60000) return true;
+    try { const r = await client.getCalendar(); state.calendar = { events: M.normalizeCalendar(r.raw, now), fetchedAt: r.fetchedAt }; await DB.kvSet("calendar", state.calendar); return true; }
+    catch (e) { state.calendarError = e.message; return false; }
+  }
+  const macroStale = (m, min) => !m || Date.now() - m.fetchedAt > min * 60000;
+
+  // ------------------------------------------------------------------ اسکن
+  const withDeadline = (pr, ms, msg) => { let t; return Promise.race([pr, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg || "مهلت تمام شد")), ms); })]).finally(() => clearTimeout(t)); };
+  /** مرحله ۱: فقط دریافت داده (هم‌زمان برای همه‌ی دارایی‌ها) */
+  async function fetchAsset(asset) {
+    const tfs = ["15m", "1h", "4h", "1d"];
+    const [p, ...cs] = await Promise.allSettled([client.getPrice(asset), ...tfs.map((tf) => client.getCandles(asset, tf, 300))]);
+    if (p.status !== "fulfilled") return { asset, error: p.reason.message };
+    const analyses = {}, errs = [];
+    tfs.forEach((tf, i) => { const r = cs[i]; if (r.status === "fulfilled") analyses[tf] = TA.technical.analyzeTF(r.value.candles, tf); else { analyses[tf] = { ok: false }; errs.push(tf + ": " + r.reason.message); } });
+    let lbank = { verified: false };
+    if (asset.lbank) { try { const l = await withDeadline(client.getLbankPrice(asset), 6000, "LBank timeout"); lbank = { verified: true, deviationPct: (Math.abs(p.value.last - l.last) / l.last) * 100, price: l.last }; } catch (e) { /* تأیید نشد */ } }
+    return { asset, price: p.value, analyses, errs, lbank };
+  }
+  /** مرحله ۲: ارزیابی با زمینه‌ی BTC و ضریب لبه‌ی بک‌تست */
+  function evalFetched(f, now, btc) {
+    const { asset } = f;
+    if (f.error) return noData(asset, now, f.error);
+    state.prices[asset.id] = { last: f.price.last, ts: f.price.ts, source: f.price.source, change24h: f.price.change24h, nSources: f.price.nSources, spreadPct: f.price.spreadPct };
+    const ev = S.evaluateAsset({ asset, analyses: f.analyses, price: f.price, news: state.news, calendar: state.calendar, settings: state.settings, portfolio: portfolio(), now, lbank: f.lbank, btc, edge: (state.edge || {})[asset.id] });
+    if (f.errs.length && ev.status !== "NO_DATA") ev.warnings.push("برخی تایم‌فریم‌ها دریافت نشد: " + f.errs.join(" ; ").slice(0, 200));
+    ev.change24h = f.price.change24h; ev.lbank = f.lbank; ev.priceInfo = { nSources: f.price.nSources, spreadPct: f.price.spreadPct, quotes: f.price.quotes, outliers: f.price.outliers };
+    return ev;
+  }
+  const noData = (asset, now, msg) => ({ id: `${asset.id}-${now}`, asset: asset.id, symbol: asset.name, cls: asset.cls, status: "NO_DATA", action: "WAIT", blockers: [msg], warnings: [], queueReasons: [], scores: { final: 0 }, createdAt: now, meta: {}, explanation: msg });
+
+  async function scan(scope) {
+    if (state.scanning) return; state.scanning = true;
+    document.querySelectorAll(".navbtn").forEach((b) => (b.disabled = true)); $("net").textContent = "در حال اسکن…"; $("net").className = "pill muted";
+    try {
+      const now = Date.now(), assets = D.ASSETS.filter((a) => scope === "all" || a.group === scope);
+      toast("در حال دریافت خبر، تقویم و کندل‌ها…");
+      const macro = [];
+      if (scope === "all" || macroStale(state.news, 30)) macro.push(withDeadline(refreshNews(), 14000, "مهلت خبر").catch(() => false));
+      macro.push(withDeadline(refreshCalendar(scope === "all"), 12000, "مهلت تقویم").catch(() => false));
+      let done = 0; const tick = () => { done++; $("net").textContent = `اسکن… ${done}/${assets.length + 1}`; };
+      const macroP = Promise.all(macro).then(tick);
+      const fetched = await Promise.all(assets.map((a) => withDeadline(fetchAsset(a), 40000, "مهلت دریافت داده تمام شد").catch((e) => ({ asset: a, error: e.message })).then((r) => { tick(); return r; })));
+      await macroP;
+      const btcF = fetched.find((f) => f.asset.id === "BTC" && !f.error), btcA = btcF && btcF.analyses["4h"];
+      const btc = btcA && btcA.ok ? { ok: true, score4h: btcA.score } : null;
+      const evals = fetched.map((f) => { try { return evalFetched(f, now, btc); } catch (e) { return noData(f.asset, now, "خطای داخلی: " + e.message); } });
+      const keep = state.signals.filter((s) => !assets.some((a) => a.id === s.asset) && S.signalIsActive(s, now, state.settings)); // اسکن‌های جزئی، نتایج دیگر دارایی‌ها را نگه می‌دارند اگر هنوز معتبرند
+      const ranked = S.rankAndLimit(evals, portfolio(), state.settings);
+      const merged = scope === "all" ? ranked : [...ranked, ...keep].map((s) => ({ ...s, createdAt: now }));
+      state.signals = merged; state.lastScanAt = now; state.lastScanScope = { all: "همه بازارها", crypto: "رمزارزها", commodities: "کالاها" }[scope];
+      await DB.clear("signals"); for (const s of merged) await DB.put("signals", s);
+      const byId = Object.fromEntries(evals.map((e) => [e.asset, e]));
+      state.reviews = S.reviewOrders(state.orders, byId, now, state.settings);
+      await DB.kvSet("lastScanAt", now); await DB.kvSet("lastScanScope", state.lastScanScope); await DB.kvSet("prices", state.prices); await DB.kvSet("reviews", state.reviews);
+      await makeAlerts(merged, now);
+      const nOk = evals.filter((e) => e.status !== "NO_DATA").length;
+      $("net").textContent = nOk ? "داده دریافت شد" : "بدون داده"; $("net").className = "pill " + (nOk ? "positive" : "negative");
+      toast(`اسکن کامل شد: ${nOk} از ${evals.length} دارایی داده معتبر داشتند.`, !nOk);
+      show("signals");
+      edgeInBackground(assets);
+    } catch (e) { toast("خطا در اسکن: " + e.message, true); }
+    finally { state.scanning = false; document.querySelectorAll(".navbtn").forEach((b) => (b.disabled = false)); }
+  }
+  /** بک‌تست هر دارایی روی کندل واقعی (۲۴ساعت کش)؛ در پس‌زمینه و یکی‌یکی. نتیجه در اسکن بعدی اعمال می‌شود. */
+  async function edgeInBackground(assets) {
+    if (state.edgeBusy) return; state.edgeBusy = true; state.edge = state.edge || {};
+    try {
+      for (const a of assets) {
+        const e = state.edge[a.id]; if (e && Date.now() - e.at < 24 * 3600000) continue;
+        try {
+          const [h1, h4, d1] = await Promise.all([client.getHistory(a, "1h", 2000), client.getHistory(a, "4h", 1000), client.getHistory(a, "1d", 1000)]);
+          await new Promise((r) => setTimeout(r, 30));
+          const r = B.run({ asset: a, c1h: h1.candles, c4h: h4.candles, c1d: d1.candles, settings: state.settings }), m = r.metrics;
+          state.edge[a.id] = { n: m.n, expectancy: m.expectancy ?? 0, profitFactor: m.profitFactor ?? 0, winRate: m.winRate, at: Date.now(), maxDrawdownR: m.maxDrawdownR };
+          await DB.kvSet("edge", state.edge);
+        } catch (err) { /* بدون لبه برای این دارایی */ }
+      }
+    } finally { state.edgeBusy = false; }
+  }
+  function renderDoctor() {
+    const rows = state.doctor || [];
+    const ok = rows.filter((r) => r.ok).length;
+    $("v-doctor").innerHTML = `${back()}<div class="panel"><div class="sectionhead"><div><h2>تست اتصال منابع</h2><p>هر منبع قیمت/کندل/خبر/تقویم جداگانه آزمایش می‌شود. اگر بدون VPN قرمز بود، VPN روشن کن و دوباره بزن.</p></div><button class="btn primary" data-act="doctor" ${state.doctorBusy ? "disabled" : ""}>${state.doctorBusy ? "در حال تست…" : "اجرای تست"}</button></div>
+      ${rows.length ? `<div class="info">${ok} از ${rows.length} مورد موفق</div>` : '<div class="empty">هنوز تست اجرا نشده</div>'}
+      <div class="tablewrap"><table><thead><tr><th>منبع</th><th>وضعیت</th><th>تأخیر</th><th>نمونه / خطا</th></tr></thead><tbody>${rows.map((r) => `<tr><td style="direction:ltr;text-align:left">${esc(r.name)}</td><td><span class="pill ${r.ok ? "positive" : "negative"}">${r.ok ? "OK" : "خطا"}</span></td><td>${r.ms}ms</td><td style="direction:ltr;text-align:left">${esc(r.ok ? r.sample : r.error)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="info">اگر برای یک دارایی کالا همه‌ی منابع قرمز باشند، آن دارایی «بدون داده» می‌ماند و سیگنال صادر نمی‌شود (قیمت ساخته نمی‌شود).</div></div>`;
+  }
+  async function pushAlert(text) { state.alerts.unshift({ at: Date.now(), text }); state.alerts = state.alerts.slice(0, 30); await DB.kvSet("alerts", state.alerts); }
+  async function makeAlerts(signals, now) {
+    const top = signals.find((s) => s.status === "ACTIONABLE"), key = top ? top.asset + top.action : null;
+    if (top && key !== state.lastTop) await pushAlert(`فرصت جدید: ${top.symbol} — ${top.action} (امتیاز ${top.scores.final.toFixed(0)})`);
+    state.lastTop = key;
+    for (const r of state.reviews) if (!/HOLD/.test(r.action)) await pushAlert(`تغییر در ${r.asset}: ${r.action} — ${r.reason}`);
+  }
+
+  // ------------------------------------------------------------------ خبر و تقویم
+  function renderNews() {
+    const n = state.news, st = state.settings;
+    const items = n ? n.items : [], fresh = items.filter((x) => !x.old && !x.noDate), old = items.filter((x) => x.old || x.noDate);
+    const card = (x) => `<div class="order"><div class="orderhead"><b>${esc(x.title)}</b><span class="pill ${x.importance >= 3 ? "warn" : "muted"}">${esc(x.importanceLabel)}</span></div>
+      ${x.summary ? `<div class="reason">${esc(x.summary.slice(0, 220))}${x.summary.length > 220 ? "…" : ""}</div>` : ""}
+      <div class="kv"><span>منبع</span><b style="direction:rtl">${esc(x.source)}${x.dupCount ? " (+" + x.dupCount + " تکراری حذف شد)" : ""}</b><span>انتشار (تهران)</span><b>${x.publishedAt ? timeFa(x.publishedAt) : "تاریخ نامشخص"}</b><span>آخرین به‌روزرسانی</span><b>${timeFa(x.updatedAt)}</b>
+      <span>دارایی‌های تحت تأثیر</span><b style="direction:rtl">${esc(x.assets.join("، ") || "—")}</b><span>جهت اثر احتمالی</span><b style="direction:rtl">${esc(x.directionLabel)}</b><span>افق اثر</span><b style="direction:rtl">${esc(x.horizon)}</b><span>اطمینان تحلیل</span><b>${x.confidence}٪</b></div>
+      ${x.note ? `<div class="warnbox">${esc(x.note)}</div>` : ""}${x.link && /^https?:\/\//i.test(x.link) ? `<a href="${esc(x.link)}" target="_blank" rel="noopener" style="color:#61d8bf;font-size:12px">باز کردن منبع ↗</a>` : "<span class='pill muted'>لینک ندارد</span>"}</div>`;
+    const contra = n ? M.findContradictions(items, Date.now()) : [];
+    $("v-news").innerHTML = `${back()}<div class="panel"><div class="sectionhead"><div><h2>اخبار اقتصاد کلان، انرژی، ژئوپلیتیک و رمزارز</h2><p>${n ? `آخرین دریافت: ${timeFa(n.fetchedAt)} • فیدهای ناموفق: ${esc((n.failed || []).join("، ") || "هیچ‌کدام")}` : "هنوز دریافت نشده"}</p></div><button class="btn primary" data-act="news">دریافت و تحلیل خبرها</button></div>
+      <div class="info">تحلیل قاعده‌محور (کلیدواژه + شرط جهت) است، نه مدل زبانی. تیترهای بدون خلاصه نتیجه‌ی قطعی نمی‌دهند. خبر قدیمی‌تر از ${st.newsMaxAgeHours} ساعت یا بدون تاریخ در تصمیم استفاده نمی‌شود. دریافت RSS از مرورگر از پروکسی‌های عمومی CORS استفاده می‌کند که ممکن است پاسخ ندهند.</div>
+      ${contra.length ? `<div class="notice" style="margin-top:8px"><b>اخبار متناقض:</b> ${contra.map((c) => `${esc(c.clsFa)}: هم خبر مثبت هم منفی وجود دارد`).join("؛ ")}</div>` : ""}
+      <div class="subhead"><h3>اخبار تازه (${fresh.length})</h3></div><div class="orders">${fresh.map(card).join("") || '<div class="empty">خبر تازه‌ای نیست. اگر دریافت ناموفق بود، خبرها بررسی‌شده محسوب نمی‌شوند.</div>'}</div>
+      ${old.length ? `<details><summary>قدیمی / بدون تاریخ (${old.length}) — در تصمیم استفاده نمی‌شوند</summary><div class="orders">${old.map(card).join("")}</div></details>` : ""}</div>`;
+  }
+  function renderCalendar() {
+    const c = state.calendar, now = Date.now();
+    const evs = c && c.events ? M.calendarWindow(c.events, state.calHours, now) : [];
+    $("v-calendar").innerHTML = `${back()}<div class="panel"><div class="sectionhead"><div><h2>تقویم اقتصادی</h2><p>${c ? "آخرین دریافت: " + timeFa(c.fetchedAt) : "هنوز دریافت نشده"} • ساعت‌ها به وقت تهران</p></div><div style="display:flex;gap:6px;flex-wrap:wrap">${[24, 48, 72, 168].map((h) => `<button class="btn ${state.calHours === h ? "primary" : "secondary"} sm" data-act="calwin" data-h="${h}">${h === 168 ? "۷ روز" : h + " ساعت"}</button>`).join("")}<button class="btn primary sm" data-act="calendar">دریافت تقویم</button></div></div>
+      <div class="info">منبع: فید عمومی Forex Factory (از طریق پروکسی CORS). این فید «مقدار واقعی» منتشر نمی‌کند؛ ستون واقعی خالی می‌ماند و چیزی حدس زده نمی‌شود. محدودیت نرخ درخواست دارد؛ دریافت مکرر پشت سر هم نکن.${state.calendarError && !c ? "<br><b>خطا:</b> " + esc(state.calendarError) : ""}</div>
+      <div class="tablewrap"><table><thead><tr><th>زمان تهران</th><th>باقی‌مانده</th><th>کشور</th><th>رویداد</th><th>اهمیت</th><th>قبلی</th><th>پیش‌بینی</th><th>واقعی</th><th>دارایی‌ها</th></tr></thead><tbody>${evs.map((e) => `<tr><td class="ltr">${e.tehran}</td><td>${U.humanDuration(e.ts - now)}</td><td>${esc(e.country)}</td><td style="white-space:normal">${esc(e.title)}</td><td><span class="pill ${e.importance >= 4 ? "negative" : e.importance === 3 ? "warn" : "muted"}">${e.importanceLabel}</span></td><td>${esc(e.previous)}</td><td>${esc(e.forecast)}</td><td>${esc(e.actual)}</td><td>${esc(e.assets.slice(0, 6).join("، "))}</td></tr>`).join("") || `<tr><td colspan="9">${c ? "رویدادی در این بازه نیست." : "برای دریافت، دکمه را بزن."}</td></tr>`}</tbody></table></div></div>`;
+  }
+
+  // ------------------------------------------------------------------ سفارش‌ها
+  function orderFromSignal(s, status, fillPrice) {
+    return { id: U.uid("ord"), signalId: s.id, asset: s.asset, symbol: s.symbol, market: s.market, side: s.side, orderType: s.orderType, entry: s.entry, sl: s.sl, tp: s.tp, qty: s.qty, riskAmount: s.riskAmount, plannedRiskPct: s.riskPct, margin: s.margin,
+      status, mode: state.settings.paperMode ? "paper" : "real", createdAt: Date.now(), placedAt: status === "proposed" ? null : Date.now(), validUntil: s.validUntil, fillPrice: fillPrice ?? null, openedAt: fillPrice ? Date.now() : null,
+      reason: s.explanation, tf: s.tf, newsInfluenced: !!s.newsInfluenced, rrNet: s.rrNet, side1: s.side, leverage: s.leverage };
+  }
+  const pnlOf = (o, exit) => { const s = o.side === "Long" ? 1 : -1, mk = o.market === "Futures" ? "futures" : "spot", fill = o.fillPrice ?? o.entry; const fr = (k) => R.feeRate(state.settings, mk, k); return s * (exit - fill) * o.qty - o.qty * (fill * fr(o.orderType === "LIMIT" ? "maker" : "taker") + exit * fr("taker")); };
+  async function placeSignal(id, placed) {
+    const s = state.signals.find((x) => x.id === id); if (!s) return;
+    let o;
+    if (!placed) o = orderFromSignal(s, "proposed");
+    else if (s.orderType === "MARKET") { const f = askNum("سفارش بازار در LBank با چه قیمتی پر شد؟", s.price); if (f === null) return; o = orderFromSignal(s, "open", f); }
+    else o = orderFromSignal(s, "active");
+    state.orders.unshift(o); await saveOrder(o); toast(placed ? "در دفتر ثبت شد و در محاسبه ریسک لحاظ می‌شود." : "به‌عنوان سفارش پیشنهادی ذخیره شد."); show("tracker");
+  }
+  async function setStatus(id, status) {
+    const o = state.orders.find((x) => x.id === id); if (!o) return;
+    if (status === "open") { const f = askNum("قیمت واقعی پر شدن سفارش:", o.entry); if (f === null) return; o.fillPrice = f; o.openedAt = Date.now(); }
+    if (status === "active") o.placedAt = Date.now();
+    o.status = status; await saveOrder(o); renderView(state.view);
+  }
+  async function closeOrder(id) {
+    const o = state.orders.find((x) => x.id === id); if (!o) return;
+    const px = state.prices[o.asset] ? state.prices[o.asset].last : o.entry, exit = askNum("قیمت خروج واقعی:", px); if (exit === null) return;
+    o.exitPrice = exit; o.pnl = pnlOf(o, exit); const dist = Math.abs((o.fillPrice ?? o.entry) - o.sl) * o.qty; o.realizedR = dist > 0 ? o.pnl / dist : null;
+    o.outcome = o.pnl > 0 ? "برد" : o.pnl < 0 ? "باخت" : "سربه‌سر"; o.status = "closed"; o.closedAt = Date.now(); await saveOrder(o); toast(`معامله بسته شد: ${fmt(o.pnl, 3)} USDT`); renderView(state.view);
+  }
+  async function modifySL(id) { const o = state.orders.find((x) => x.id === id); if (!o) return; const v = askNum("حد ضرر جدید:", o.sl); if (v === null) return; o.sl = v; await saveOrder(o); renderView(state.view); }
+  async function deleteOrder(id) { if (!confirm("این سفارش از دفتر حذف شود؟")) return; state.orders = state.orders.filter((x) => x.id !== id); await DB.delete("orders", id); renderView(state.view); }
+  function orderCard(o, withActions = true) {
+    const px = state.prices[o.asset], s = o.side === "Long" ? 1 : -1, fill = o.fillPrice ?? o.entry;
+    const upnl = o.status === "open" && px && o.qty ? s * (px.last - fill) * o.qty : null, dist = Math.abs(fill - o.sl) * (o.qty || 0), r = upnl !== null && dist ? upnl / dist : null;
+    const rev = state.reviews.find((x) => x.orderId === o.id);
+    return `<div class="order"><div class="orderhead"><b>${esc(o.symbol)} • ${esc(o.market)} • ${esc(o.side)} • ${esc(o.orderType)}</b><span class="pill ${o.status === "open" ? "positive" : o.status === "closed" ? "muted" : "warn"}">${esc(STATUS_FA[o.status])}</span></div>
+      <div class="kv"><span>ورود</span><b>${fmt(o.entry)}</b>${o.fillPrice ? `<span>قیمت پر شدن</span><b>${fmt(o.fillPrice)}</b>` : ""}<span>حد ضرر</span><b>${fmt(o.sl)}</b><span>اهداف</span><b>${(o.tp || []).map((t) => fmt(t)).join(" / ")}</b><span>حجم</span><b>${o.qty ? fmt(o.qty) : "—"}</b><span>ریسک</span><b>${o.riskAmount != null ? o.riskAmount.toFixed(3) + " USDT" : "—"}</b>
+      <span>نوع</span><b style="direction:rtl">${o.mode === "paper" ? "آزمایشی (Paper)" : "واقعی"}</b><span>ثبت</span><b>${timeFa(o.createdAt)}</b>
+      ${upnl !== null ? `<span>سود/زیان تحقق‌نیافته</span><b class="${clsOf(upnl)}">${fmt(upnl, 3)} USDT${r !== null ? " (" + r.toFixed(2) + "R)" : ""} — قیمت ${timeFa(px.ts)}</b>` : ""}
+      ${o.status === "closed" ? `<span>سود/زیان تحقق‌یافته</span><b class="${clsOf(o.pnl)}">${fmt(o.pnl, 3)} USDT${Number.isFinite(o.realizedR) ? " (" + o.realizedR.toFixed(2) + "R)" : ""}</b><span>خروج</span><b>${fmt(o.exitPrice)} • ${esc(o.outcome || "")}</b>` : ""}</div>
+      ${o.reason ? `<details><summary>دلیل ورود</summary><div class="reason">${esc(o.reason)}</div></details>` : ""}
+      ${rev ? reviewHTML(rev) : ""}
+      ${withActions ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${o.status === "proposed" ? `<span class="pill warn">آیا این سفارش را در LBank ثبت کرده‌ای؟</span><button class="btn primary sm" data-act="setStatus" data-id="${o.id}" data-s="${o.orderType === "MARKET" ? "open" : "active"}">بله، ثبت کردم</button>` : ""}${o.status === "active" ? `<button class="btn primary sm" data-act="setStatus" data-id="${o.id}" data-s="open">فعال/پر شد</button>` : ""}${o.status === "open" ? `<button class="btn primary sm" data-act="close" data-id="${o.id}">بستن و ثبت نتیجه</button><button class="btn secondary sm" data-act="modsl" data-id="${o.id}">اصلاح حد ضرر</button>` : ""}${["proposed", "active"].includes(o.status) ? `<button class="btn secondary sm" data-act="setStatus" data-id="${o.id}" data-s="cancelled">لغو</button>` : ""}<button class="btn danger sm" data-act="delOrder" data-id="${o.id}">حذف</button></div>` : ""}
+      <p>وضعیت از LBank تأیید نشده؛ فقط ثبت دستی شماست.</p></div>`;
+  }
+  function renderPositions() {
+    const open = state.orders.filter((o) => o.status === "open"), pf = portfolio();
+    $("v-positions").innerHTML = `${back()}<div class="panel"><h2>معاملات باز (${open.length})</h2><p>ریسک باز: ${pf.openRisk.toFixed(3)} USDT • قیمت‌ها از آخرین اسکن است؛ برای سود/زیان به‌روز، اسکن بزن.</p><div class="orders">${open.map((o) => orderCard(o)).join("") || '<div class="empty">معامله بازی ثبت نشده است.</div>'}</div></div>`;
+  }
+  function renderTracker() {
+    const grp = (st) => state.orders.filter((o) => st.includes(o.status));
+    const sec = (t, l) => `<div class="subhead"><h3>${t} (${l.length})</h3></div><div class="orders">${l.map((o) => orderCard(o)).join("") || '<div class="empty">—</div>'}</div>`;
+    $("v-tracker").innerHTML = `${back()}<div class="panel"><div class="sectionhead"><div><h2>دفتر سفارش‌ها</h2><p>ثبت دستی؛ بدون اتصال به LBank</p></div></div>
+      ${sec("سفارش‌های پیشنهادی", grp(["proposed"]))}${sec("سفارش‌های فعال (ثبت‌شده توسط تو)", grp(["active"]))}${sec("معاملات باز", grp(["open"]))}
+      <div class="subhead"><h3>ثبت دستی سفارش</h3></div>
+      <form id="manualForm" class="formgrid"><label>نماد<input id="mSym" placeholder="BTC" required></label><label>بازار<select id="mMkt"><option>Spot</option><option>Futures</option></select></label><label>جهت<select id="mSide"><option>Long</option><option>Short</option></select></label><label>وضعیت<select id="mSt"><option value="active">فعال (ثبت‌شده)</option><option value="open">باز</option><option value="proposed">پیشنهادی</option></select></label>
+      <label>ورود<input id="mEntry" type="number" step="any" required></label><label>حد ضرر<input id="mSl" type="number" step="any" required></label><label>هدف اول<input id="mTp" type="number" step="any" required></label><label>حجم<input id="mQty" type="number" step="any" required></label><button class="btn primary" type="submit">ذخیره</button></form></div>`;
+    $("manualForm").onsubmit = async (e) => {
+      e.preventDefault(); const sym = $("mSym").value.trim().toUpperCase().replace(/USDT$/, ""), entry = +$("mEntry").value, sl = +$("mSl").value, tp = +$("mTp").value, qty = +$("mQty").value, side = $("mSide").value;
+      if ((side === "Long" && !(sl < entry && tp > entry)) || (side === "Short" && !(sl > entry && tp < entry))) return toast("ترتیب ورود/حد ضرر/هدف با جهت سازگار نیست", true);
+      const o = { id: U.uid("ord"), signalId: null, asset: sym, symbol: sym + "/USDT", market: $("mMkt").value, side, orderType: "MANUAL", entry, sl, tp: [tp], qty, riskAmount: Math.abs(entry - sl) * qty, status: $("mSt").value, mode: state.settings.paperMode ? "paper" : "real", createdAt: Date.now(), fillPrice: $("mSt").value === "open" ? entry : null, reason: "ثبت دستی", tf: "—", newsInfluenced: false };
+      state.orders.unshift(o); await saveOrder(o); renderTracker(); toast("ذخیره شد");
+    };
+  }
+  function perfItems() { return state.orders.filter((o) => o.status === "closed" && Number.isFinite(o.pnl) && (state.perfMode === "all" || o.mode === state.perfMode)).map((o) => ({ R: Number.isFinite(o.realizedR) ? o.realizedR : (o.riskAmount ? o.pnl / o.riskAmount : 0), pnl: o.pnl, symbol: o.symbol, market: o.market, tf: o.tf, newsInfluenced: o.newsInfluenced, closedAt: o.closedAt })); }
+  const metricsHTML = (m) => `<div class="stats">
+    <article><small>تعداد معاملات</small><strong>${m.n}</strong></article><article><small>درصد موفق</small><strong>${m.winRate == null ? "—" : m.winRate.toFixed(1) + "٪"}</strong></article>
+    <article><small>Profit Factor</small><strong>${m.profitFactor == null ? "—" : m.profitFactor === Infinity ? "∞" : m.profitFactor.toFixed(2)}</strong></article><article><small>Expectancy (R)</small><strong>${m.expectancy == null ? "—" : m.expectancy.toFixed(2)}</strong></article>
+    <article><small>میانگین R</small><strong>${m.avgR == null ? "—" : m.avgR.toFixed(2)}</strong></article><article><small>بیشترین افت سرمایه</small><strong>${m.n ? m.maxDrawdownPct.toFixed(1) + "٪ / " + m.maxDrawdownR.toFixed(1) + "R" : "—"}</strong></article>
+    <article><small>سود/زیان کل</small><strong class="${clsOf(m.pnl)}">${fmt(m.pnl, 3)}</strong> <em>USDT</em></article><article><small>مجموع R</small><strong>${m.totalR.toFixed(2)}</strong></article></div>
+    ${m.n ? ["bySymbol:عملکرد هر نماد", "byTimeframe:عملکرد هر تایم‌فریم", "byMarket:Spot در برابر Futures", "byNews:سیگنال‌های مبتنی بر خبر"].map((x) => { const [k, t] = x.split(":"); return `<details><summary>${t}</summary><div class="tablewrap"><table><thead><tr><th>گروه</th><th>تعداد</th><th>درصد موفق</th><th>مجموع R</th><th>سود/زیان</th></tr></thead><tbody>${Object.entries(m[k]).map(([g, v]) => `<tr><td>${esc(g)}</td><td>${v.n}</td><td>${v.winRate.toFixed(0)}٪</td><td class="${clsOf(v.totalR)}">${v.totalR.toFixed(2)}</td><td>${fmt(v.pnl, 3)}</td></tr>`).join("")}</tbody></table></div></details>`; }).join("") : ""}`;
+  function renderHistory() {
+    const m = B.metrics(perfItems(), state.settings), closed = state.orders.filter((o) => o.status === "closed" || o.status === "cancelled");
+    const bt = state.backtest;
+    $("v-history").innerHTML = `${back()}<div class="panel"><div class="sectionhead"><h2>گزارش عملکرد معاملات ثبت‌شده</h2><div style="display:flex;gap:6px">${[["all", "همه"], ["paper", "آزمایشی"], ["real", "واقعی"]].map(([k, l]) => `<button class="btn ${state.perfMode === k ? "primary" : "secondary"} sm" data-act="perf" data-m="${k}">${l}</button>`).join("")}</div></div>
+      <div class="info">معاملات آزمایشی و واقعی جدا نگه داشته می‌شوند. آمار فقط از نتایجی است که خودت ثبت می‌کنی.</div>${metricsHTML(m)}
+      <div class="subhead"><h3>تاریخچه (${closed.length})</h3></div><div class="orders">${closed.map((o) => orderCard(o, false)).join("") || '<div class="empty">هنوز معامله بسته‌شده‌ای نیست.</div>'}</div></div>
+    <div class="panel"><div class="sectionhead"><div><h2>بک‌تست تکنیکال</h2><p>بدون Look-ahead؛ خبر و تقویم تاریخی در آن نیست</p></div></div>
+      <div class="formgrid"><label>دارایی<select id="btAsset">${D.ASSETS.map((a) => `<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select></label><button class="btn primary" data-act="backtest" id="btRun">اجرای بک‌تست (حدود ۲۰۰۰ کندل ۱ساعته)</button></div>
+      <div id="btOut">${bt ? `<div class="info">${esc(bt.note)}</div>${metricsHTML(bt.metrics)}` : '<div class="empty">اجرا نشده. داده‌ی کندلی از همان منابع عمومی گرفته می‌شود.</div>'}</div></div>`;
+  }
+  async function runBacktest() {
+    const id = $("btAsset").value, asset = D.assetById(id), btn = $("btRun"); btn.disabled = true; $("btOut").innerHTML = '<div class="empty">در حال دریافت تاریخچه و اجرا…</div>';
+    try {
+      const [h1, h4, d1] = await Promise.all([client.getHistory(asset, "1h", 2000), client.getHistory(asset, "4h", 1000), client.getHistory(asset, "1d", 1000)]);
+      const r = B.run({ asset, c1h: h1.candles, c4h: h4.candles, c1d: d1.candles, settings: state.settings });
+      const span = ((h1.candles.at(-1).t - h1.candles[300].t) / 86400000).toFixed(0);
+      state.backtest = { metrics: r.metrics, note: `${asset.name} • ${r.metrics.n} معامله از ${r.signals} سیگنال (${r.cancelled} سفارش بدون فعال‌شدن) • حدود ${span} روز • منبع ${h1.source}. نتیجه‌ی گذشته تضمین آینده نیست؛ کارمزد و لغزش کسر شده؛ در کندلی که SL و TP هر دو لمس شوند SL مقدم است.` };
+    } catch (e) { state.backtest = null; toast("بک‌تست ناموفق: " + e.message, true); }
+    renderHistory();
+  }
+
+  // ------------------------------------------------------------------ ریسک
+  function renderRisk() {
+    const st = state.settings, pf = portfolio(), b = st.balance;
+    $("v-risk").innerHTML = `${back()}<div class="panel"><h2>مدیریت ریسک</h2><div class="stats">
+      <article><small>ریسک پایه هر معامله</small><strong>${(b * st.riskPct / 100).toFixed(3)}</strong> <em>${st.riskPct}٪</em></article><article><small>سقف هر معامله</small><strong>${(b * st.maxRiskPct / 100).toFixed(3)}</strong> <em>${st.maxRiskPct}٪</em></article>
+      <article><small>سقف ریسک باز</small><strong>${(b * st.maxOpenRiskPct / 100).toFixed(3)}</strong> <em>${st.maxOpenRiskPct}٪</em></article><article><small>ریسک باز فعلی</small><strong>${pf.openRisk.toFixed(3)}</strong> <em>${pf.openCount}/${st.maxOpenTrades} معامله</em></article></div>
+      <ul class="reason"><li>حجم = ریسک ÷ (فاصله ورود تا حد ضرر + کارمزد دو طرف + لغزش)، نه درصدی از کل موجودی.</li><li>اهرم ${st.leverage}؛ سطح ریسک: ${esc(st.riskLevel)} • حداقل RR خالص ${st.minRR}.</li><li>رویداد مهم نزدیک حجم را ۵۰٪ یا ۲۵٪ کم یا ورود را متوقف می‌کند؛ نبود تقویم هم ۲۵٪ حجم را کم می‌کند.</li></ul></div>
+    <div class="panel"><h2>ماشین‌حساب حجم</h2><form id="calcForm" class="formgrid"><label>جهت<select id="cSide"><option value="long">Long</option><option value="short">Short</option></select></label><label>بازار<select id="cMkt"><option value="spot">Spot</option><option value="futures">Futures</option></select></label><label>نوع سفارش<select id="cType"><option>LIMIT</option><option>MARKET</option><option>STOP</option></select></label><label>ریسک ٪<input id="cRisk" type="number" step="any" value="${st.riskPct}"></label><label>ورود<input id="cEntry" type="number" step="any" required></label><label>حد ضرر<input id="cSl" type="number" step="any" required></label><button class="btn primary" type="submit">محاسبه</button></form><div id="calcOut"></div></div>`;
+    $("calcForm").onsubmit = (e) => {
+      e.preventDefault(); const c = R.calcPosition({ balance: st.balance, riskPct: +$("cRisk").value, entry: +$("cEntry").value, sl: +$("cSl").value, side: $("cSide").value, market: $("cMkt").value, orderType: $("cType").value, settings: st, spec: null });
+      $("calcOut").innerHTML = c.ok ? `<div class="kv"><span>حجم</span><b>${fmt(c.qty)}</b><span>ارزش موقعیت</span><b>${fmt(c.notional, 2)} USDT</b><span>مارجین</span><b>${fmt(c.margin, 2)} USDT</b><span>ریسک واقعی</span><b>${c.actualRisk.toFixed(3)} USDT (${c.actualRiskPct.toFixed(2)}٪)</b><span>هزینه هر واحد</span><b>${fmt(c.costPerUnit)}</b><span>کارمزد تخمینی</span><b>${c.feeEstimate.toFixed(3)}</b></div>${c.capped ? '<div class="warnbox">حجم به‌دلیل سقف موجودی/اهرم کاهش یافت.</div>' : ""}${c.specVerified ? "" : '<div class="warnbox">گام/حداقل حجم LBank تأیید نشده؛ حجم نظری است.</div>'}` : `<div class="warnbox">${esc(c.reason)}</div>`;
+    };
+  }
+
+  // ------------------------------------------------------------------ تنظیمات
+  const FIELDS = [["balance", "موجودی (USDT)"], ["riskPct", "ریسک پایه هر معامله ٪"], ["maxRiskPct", "حداکثر ریسک هر معامله ٪"], ["maxOpenRiskPct", "حداکثر ریسک باز ٪"], ["maxOpenTrades", "حداکثر معاملات هم‌زمان"], ["leverage", "اهرم (Futures)"], ["minRR", "حداقل RR خالص"], ["minFinalScore", "حداقل امتیاز نهایی"], ["minTechScore", "حداقل امتیاز تکنیکال"], ["slippagePct", "لغزش تخمینی ٪"], ["orderValidityHours", "اعتبار سفارش شرطی (ساعت)"], ["marketOrderValidityMin", "اعتبار سفارش بازار (دقیقه)"], ["maxPriceAgeSec", "حداکثر عمر قیمت (ثانیه)"], ["maxSignalAgeMin", "حداکثر عمر سیگنال (دقیقه)"], ["newsMaxAgeHours", "حداکثر عمر خبر (ساعت)"]];
+  function renderSettings() {
+    const st = state.settings, f = (k, l, v) => `<label>${l}<input data-k="${k}" type="number" step="any" value="${v}"></label>`;
+    const assetsSpec = D.ASSETS.map((a) => { const sp = st.specs[a.id] || {}; return `<tr><td>${esc(a.name)}</td><td><input data-sp="${a.id}.step" type="number" step="any" value="${sp.step ?? ""}" style="width:90px"></td><td><input data-sp="${a.id}.minQty" type="number" step="any" value="${sp.minQty ?? ""}" style="width:90px"></td><td><input data-sp="${a.id}.minNotional" type="number" step="any" value="${sp.minNotional ?? ""}" style="width:90px"></td><td>${sp.verified ? '<span class="pill positive">تأییدشده</span>' : '<span class="pill muted">تأییدنشده</span>'}</td></tr>`; }).join("");
+    $("v-settings").innerHTML = `${back()}<div class="panel"><h2>تنظیمات</h2><p>صرافی: ${esc(st.exchange)} • ارز حساب: ${esc(st.currency)} • ثبت سفارش: دستی توسط خودت</p>
+      <form id="setForm"><div class="formgrid">${FIELDS.map(([k, l]) => f(k, l, st[k])).join("")}
+      <label>سطح ریسک<select data-k="riskLevel">${["low", "medium", "high"].map((x) => `<option value="${x}" ${st.riskLevel === x ? "selected" : ""}>${{ low: "کم", medium: "متوسط", high: "زیاد" }[x]}</option>`).join("")}</select></label>
+      <label class="chk"><input data-c="enableSpot" type="checkbox" ${st.enableSpot ? "checked" : ""}> Spot فعال</label><label class="chk"><input data-c="enableFutures" type="checkbox" ${st.enableFutures ? "checked" : ""}> Futures فعال</label><label class="chk"><input data-c="paperMode" type="checkbox" ${st.paperMode ? "checked" : ""}> حالت آزمایشی (Paper)</label></div>
+      <h3>وزن امتیاز نهایی (نرمال می‌شود)</h3><div class="formgrid">${[["tech", "تکنیکال"], ["news", "اخبار"], ["calendar", "تقویم"], ["quality", "کیفیت داده"]].map(([k, l]) => `<label>${l}<input data-w="${k}" type="number" step="any" value="${st.weights[k]}"></label>`).join("")}</div>
+      <h3>کارمزد (٪) — نرخ واقعی حساب LBank خودت را وارد کن</h3><div class="formgrid">${[["spotMaker", "Spot Maker"], ["spotTaker", "Spot Taker"], ["futMaker", "Futures Maker"], ["futTaker", "Futures Taker"]].map(([k, l]) => `<label>${l}<input data-fee="${k}" type="number" step="any" value="${st.fees[k]}"></label>`).join("")}</div>
+      <h3>زمان‌بندی اسکن (ساعت تهران، فقط وقتی برنامه باز است)</h3><div class="formgrid"><label class="chk"><input data-c="scheduleEnabled" type="checkbox" ${st.scheduleEnabled ? "checked" : ""}> فعال</label><label>ساعت‌ها (با ویرگول)<input data-times type="text" value="${esc(st.scanTimes.join(","))}" dir="ltr"></label></div>
+      <div class="info">PWA وقتی بسته است نمی‌تواند بازار را پایش کند. زمان‌بندی فقط در زمانی کار می‌کند که برنامه باز باشد (در iOS با قفل‌شدن صفحه یا رفتن به پس‌زمینه متوقف می‌شود). اعلان Push/تلگرام پیاده‌سازی نشده است؛ هشدارها فقط داخل برنامه‌اند.</div>
+      <h3 style="margin-top:12px">مشخصات سفارش LBank برای هر نماد</h3><p>گام حجم، حداقل حجم و حداقل ارزش سفارش را از LBank بخوان. با وارد کردن «گام»، مشخصات تأییدشده فرض می‌شود.</p>
+      <div class="tablewrap"><table><thead><tr><th>نماد</th><th>گام حجم</th><th>حداقل حجم</th><th>حداقل ارزش</th><th>وضعیت</th></tr></thead><tbody>${assetsSpec}</tbody></table></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" type="submit">ذخیره تنظیمات</button><button class="btn secondary" type="button" data-act="lbankSpecs">دریافت مشخصات Spot از LBank</button><button class="btn danger" type="button" data-act="resetSettings">بازنشانی پیش‌فرض</button></div></form></div>
+    <div class="panel"><h2>پشتیبان‌گیری</h2><p>پشتیبان شامل سفارش‌ها، تنظیمات و سیگنال‌هاست؛ هیچ کلید API یا رمزی در آن نیست. پاک‌شدن داده مرورگر باعث حذف داده‌ها می‌شود؛ مرتب پشتیبان بگیر.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="export">خروجی پشتیبان (JSON)</button><label class="btn secondary" style="display:inline-block">بازیابی پشتیبان<input id="importFile" type="file" accept="application/json" hidden></label></div></div>`;
+    $("setForm").onsubmit = async (e) => {
+      e.preventDefault(); const s = JSON.parse(JSON.stringify(state.settings)); let bad = null;
+      document.querySelectorAll("#setForm [data-k]").forEach((el) => { if (el.tagName === "SELECT") s[el.dataset.k] = el.value; else { const n = num(el.value); if (n === null || n < 0) bad = el.dataset.k; else s[el.dataset.k] = n; } });
+      document.querySelectorAll("#setForm [data-c]").forEach((el) => (s[el.dataset.c] = el.checked));
+      document.querySelectorAll("#setForm [data-w]").forEach((el) => (s.weights[el.dataset.w] = num(el.value) ?? 0));
+      document.querySelectorAll("#setForm [data-fee]").forEach((el) => (s.fees[el.dataset.fee] = num(el.value) ?? 0));
+      s.scanTimes = $("setForm").querySelector("[data-times]").value.split(",").map((x) => x.trim()).filter((x) => /^([01]?\d|2[0-3]):[0-5]\d$/.test(x));
+      const sp = {}; document.querySelectorAll("#setForm [data-sp]").forEach((el) => { const [id, k] = el.dataset.sp.split("."); const v = num(el.value); if (v !== null) (sp[id] = sp[id] || {})[k] = v; });
+      Object.keys(sp).forEach((id) => (sp[id].verified = !!sp[id].step)); s.specs = sp;
+      if (bad) return toast("مقدار نامعتبر: " + bad, true);
+      if (s.maxRiskPct < s.riskPct) return toast("سقف ریسک هر معامله نباید کمتر از ریسک پایه باشد", true);
+      if (s.maxOpenRiskPct < s.maxRiskPct) return toast("سقف ریسک باز نباید کمتر از سقف هر معامله باشد", true);
+      state.settings = s; await saveSettings(); toast("تنظیمات ذخیره شد"); renderSettings();
+    };
+    $("importFile").onchange = async (e) => { try { const t = await e.target.files[0].text(); await DB.importAll(JSON.parse(t)); toast("بازیابی شد؛ صفحه دوباره بارگذاری می‌شود"); setTimeout(() => location.reload(), 900); } catch (err) { toast("بازیابی ناموفق: " + err.message, true); } };
+  }
+
+  // ------------------------------------------------------------------ زمان‌بندی درون‌برنامه‌ای
+  let lastSlot = null; const alertedEvents = new Set();
+  function schedulerStart() {
+    setInterval(async () => {
+      const st = state.settings, now = Date.now(), p = U.tehranParts(now), hhmm = `${p.hh}:${String(p.mm).padStart(2, "0")}`;
+      if (st.scheduleEnabled && !state.scanning) {
+        const slot = U.tehranDayKey(now) + " " + hhmm;
+        if (st.scanTimes.some((t) => { const [h, m] = t.split(":").map(Number); return h === p.hh && m === p.mm; }) && slot !== lastSlot) { lastSlot = slot; await pushAlert("اسکن زمان‌بندی‌شده اجرا شد (" + hhmm + ")"); scan("all"); }
+      }
+      if (state.calendar && state.calendar.events) for (const e of state.calendar.events) {
+        const dt = e.ts - now;
+        if (e.importance >= 3 && dt > 0 && dt <= 30 * 60000 && !alertedEvents.has(e.id)) { alertedEvents.add(e.id); await pushAlert(`رویداد مهم نزدیک است: ${e.title} (${e.country}) تا ${U.humanDuration(dt)} دیگر`); if (state.view === "dashboard") renderDashboard(); }
+      }
+    }, 20000);
+  }
+
+  // ------------------------------------------------------------------ رویدادها
+  function bind() {
+    document.addEventListener("click", async (ev) => {
+      const el = ev.target.closest("[data-act]"); if (!el) return; const d = el.dataset;
+      try {
+        switch (d.act) {
+          case "scan": return scan(d.scope);
+          case "view": return show(d.view);
+          case "news": show("news"); toast("در حال دریافت خبرها…"); await refreshNews().catch(() => false); return renderNews();
+          case "calendar": show("calendar"); await refreshCalendar(true).catch(() => false); if (!state.calendar) toast("تقویم دریافت نشد: " + (state.calendarError || ""), true); return renderCalendar();
+          case "calwin": state.calHours = +d.h; return renderCalendar();
+          case "copy": try { await navigator.clipboard.writeText(String(d.v)); toast("کپی شد: " + d.v); } catch (e) { toast(d.v); } return;
+          case "place": return placeSignal(d.id, true);
+          case "propose": return placeSignal(d.id, false);
+          case "setStatus": return setStatus(d.id, d.s);
+          case "close": return closeOrder(d.id);
+          case "modsl": return modifySL(d.id);
+          case "delOrder": return deleteOrder(d.id);
+          case "perf": state.perfMode = d.m; return renderHistory();
+          case "backtest": return runBacktest();
+          case "doctor": if (state.doctorBusy) return; state.doctorBusy = true; state.doctor = []; renderDoctor(); try { await client.diagnose((r, all) => { state.doctor = all.slice(); renderDoctor(); }); } finally { state.doctorBusy = false; renderDoctor(); } return;
+          case "clearAlerts": state.alerts = []; await DB.kvSet("alerts", []); return renderDashboard();
+          case "quickSave": { const s = state.settings, b = num($("qBal").value), r = num($("qRisk").value), m = num($("qMax").value), o = num($("qOpen").value);
+            if ([b, r, m, o].some((x) => x === null || x <= 0) || r > m || m > o) return toast("مقادیر نامعتبر (باید ریسک پایه ≤ سقف معامله ≤ سقف ریسک باز باشد)", true);
+            s.balance = b; s.riskPct = r; s.maxRiskPct = m; s.maxOpenRiskPct = o; await saveSettings(); toast("ذخیره شد"); return renderDashboard(); }
+          case "lbankSpecs": try { const sp = await client.getLbankSpecs(); Object.assign(state.settings.specs, sp); await saveSettings(); toast("مشخصات Spot از LBank دریافت شد (حداقل ارزش سفارش را دستی وارد کن)"); } catch (e) { toast("دریافت از LBank ناموفق (CORS/شبکه یا تغییر API): " + e.message + " — دستی وارد کن", true); } return renderSettings();
+          case "resetSettings": if (confirm("همه تنظیمات به پیش‌فرض برگردد؟")) { state.settings = JSON.parse(JSON.stringify(R.DEFAULT_SETTINGS)); await saveSettings(); renderSettings(); } return;
+          case "export": { const bk = await DB.exportAll(), a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(bk, null, 2)], { type: "application/json" })); a.download = "trading-analyst-v5-backup-" + U.tehranStr(Date.now()).replace(/[: ]/g, "-") + ".json"; document.body.appendChild(a); a.click(); a.remove(); return toast("پشتیبان ساخته شد"); }
+        }
+      } catch (e) { toast("خطا: " + e.message, true); }
+    });
+    document.querySelector("header h1").style.cursor = "pointer"; document.querySelector("header h1").onclick = () => show("dashboard");
+  }
+
+  window.__app = { state, scan, show, client, DB };
+  init().catch((e) => { document.body.insertAdjacentHTML("afterbegin", `<div class="notice">خطا در راه‌اندازی: ${esc(e.message)}</div>`); });
+})();
+
+</script>
+</body>
+</html>
