@@ -719,7 +719,7 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
   const OILT = /(crude|\boil\b|brent|\bwti\b|opec|\beia\b|petroleum|نفت|اوپک)/;
 
   // مقاله‌ی تحلیلی/توضیحی/قیمت‌نامه رویداد تازه نیست ⇒ بدون جهت
-  const NONEVENT = /(what happens next|need to know|\bexplain(ed|er)\b|\b\d+ days of\b|\btimeline\b|\bopinion\b|price today|price forecast|price prediction|week ahead|\brecap\b)/;
+  const NONEVENT = /(what happens next|need to know|\bexplain(ed|er)\b|\b\d+ days of\b|\btimeline\b|\bopinion\b|price today|price forecast|price prediction|week ahead|\brecap\b|questions this year|\b\d+ of the biggest|year in review)/;
   const DENIAL = /(rejects?|den(y|ies|ied)|dismiss(es|ed)?|accusations?)/;
   const OIL_PRICE_DOWN = /(\b(oil|crude|brent|wti)( prices?| futures)? (gives? back|pares|erases|loses|falls|slides|drops|tumbles|sinks|declines|retreats)|(war|risk) premium (fades|evaporates))/;
 
@@ -728,8 +728,8 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
     { id: "fed_hawkish", fa: "سیاست پولی انقباضی", all: [/(rate hike|raises? (interest )?rates?|hawkish|higher for longer|tightening|افزایش نرخ بهره|سیاست انقباضی)/], imp: 4, hz: "ساعت تا روزها", fx: { crypto: -1, gold: -1, silver: -1 } },
     { id: "fed_dovish", fa: "سیاست پولی انبساطی", all: [/(rate cuts?|cuts? (interest )?rates?|dovish|easing cycle|pivot|کاهش نرخ بهره|سیاست انبساطی)/], unless: /(oil|output|production|crude|opec)/, imp: 4, hz: "ساعت تا روزها", fx: { crypto: 1, gold: 1, silver: 1 } },
     { id: "fed_event", fa: "رویداد/اظهارنظر بانک مرکزی آمریکا", all: [/(fomc|federal reserve|fed chair|powell|federal open market|فدرال رزرو)/], imp: 3, hz: "ساعت تا روزها", fx: {}, topicAssets: ["crypto", "gold", "silver"] },
-    { id: "inflation_hot", fa: "تورم بالاتر از انتظار", all: [INFL, /(hotter|higher than expected|above expectations|accelerat|rises?|jumps?|surges?|climbs?|increases?|بالاتر از انتظار|افزایش)/], unless: /(cooler|lower than expected|below expectations)/, imp: 3, hz: "ساعت تا روزها", fx: { crypto: -1, gold: -1, silver: -1 } },
-    { id: "inflation_cool", fa: "تورم کمتر از انتظار", all: [INFL, /(cooler|lower than expected|below expectations|eases|slows|falls?|declines?|drops?|softer|کمتر از انتظار|کاهش)/], imp: 3, hz: "ساعت تا روزها", fx: { crypto: 1, gold: 1, silver: 1 } },
+    { id: "inflation_hot", fa: "تورم بالاتر از انتظار", all: [INFL, /(hotter|higher than expected|above expectations|(tops?|above|beats?) (forecasts?|estimates?)|accelerat|rises?|jumps?|surges?|climbs?|increases?|بالاتر از انتظار|افزایش)/], unless: /(cooler|lower than expected|below expectations)/, imp: 3, hz: "ساعت تا روزها", fx: { crypto: -1, gold: -1, silver: -1 } },
+    { id: "inflation_cool", fa: "تورم کمتر از انتظار", unless: /(hotter|(tops?|above|beats?) (forecasts?|estimates?|expectations))/, all: [INFL, /(cooler|lower than expected|below expectations|eases|slows|falls?|declines?|drops?|softer|کمتر از انتظار|کاهش)/], imp: 3, hz: "ساعت تا روزها", fx: { crypto: 1, gold: 1, silver: 1 } },
     { id: "jobs_strong", fa: "بازار کار قوی‌تر از انتظار", all: [JOBS, /(beats?|stronger than expected|surges?|jumps?|better than expected|unemployment (falls|drops)|بهتر از انتظار)/], imp: 3, hz: "ساعت تا روزها", fx: { crypto: -1, gold: -1, silver: -1 } },
     { id: "jobs_weak", fa: "بازار کار ضعیف‌تر از انتظار", all: [JOBS, /(misses?|weaker than expected|worse than expected|unemployment (rises|climbs|jumps)|layoffs|ضعیف‌تر از انتظار)/], imp: 3, hz: "ساعت تا روزها", fx: { crypto: 1, gold: 1, silver: 1 } },
     { id: "usd_up", fa: "تقویت دلار/افزایش بازده اوراق", all: [/(treasury yields? (rise|jump|surge|climb)|yields? (rise|jump|surge|climb)|dollar (rallies|strengthens|surges|gains)|dxy (rises|jumps))/], imp: 2, hz: "ساعت تا روزها", fx: { crypto: -1, gold: -1, silver: -1 } },
@@ -772,6 +772,10 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
     const text = (item.title + " " + (item.summary || "")).toLowerCase();
     const title = String(item.title || "").toLowerCase();
     let hits = NONEVENT.test(title) || DENIAL.test(title) ? [] : RULES.filter((r) => r.all.every((re) => re.test(text)) && !(r.unless && r.unless.test(text)));
+    // «تشدید تنش» باید در خود تیتر دیده شود، نه فقط جایی در متن خلاصه
+    hits = hits.filter((r) => r.id !== "geo_esc" || (r.all.every((re) => re.test(title)) && !/(\blng\b|investment|oversupply|glut)/.test(title)));
+    // بازیابی دارایی سرقتی خبر منفی نیست
+    if (/(recover(s|ed|y)?\b.*(stolen|crypto)|(stolen|hacked).*recover)/.test(title)) hits = hits.filter((r) => r.id !== "crypto_bear");
     // اگر خود تیتر می‌گوید نفت افت کرده، «تشدید تنش» نباید آن را صعودی کند
     if (hits.some((r) => r.id === "oil_price_down")) hits = hits.filter((r) => r.id !== "geo_esc" && r.id !== "oil_bullish");
     const classes = {}; let imp = 1; const topicClasses = new Set();
@@ -799,6 +803,8 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
         if (cls === "crypto" && anyMention) w = mention[a] ? 1 : 0.5;
         // اثر ژئوپلیتیک بر رمزارز غیرمستقیم است ⇒ وزن کمتر
         if (cls === "crypto" && hits.every((r) => !r.fx.crypto || r.id === "geo_esc" || r.id === "geo_deesc")) w *= 0.4;
+        // هک/سوءاستفاده در یک پروژه‌ی کوچک، کل بازار را تکان نمی‌دهد
+        if (cls === "crypto" && !anyMention && /(exploit|hack|stolen|revoke)/.test(title) && !/(exchange|binance|coinbase|billion)/.test(title)) w *= 0.3;
         assetEffects[a] = dir * w * (headlineOnly ? 0.6 : 1);
       }
     }
@@ -1594,7 +1600,23 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
       }));
       return { raw, failed, fetchedAt: now(), okFeeds: D.FEEDS.length - failed.length };
     }
+    /** اولویت با calendar.json مخزن خود برنامه (GitHub Action آن را تازه می‌کند) — بدون مشکل CORS و پروکسی */
+    async function repoCalendar() {
+      const urls = [], loc = typeof location !== "undefined" ? location : null;
+      if (loc && /\.github\.io$/.test(loc.hostname)) { const repo = loc.pathname.split("/").filter(Boolean)[0]; if (repo) urls.push("https://raw.githubusercontent.com/" + loc.hostname.split(".")[0] + "/" + repo + "/main/calendar.json"); }
+      urls.push("calendar.json");
+      for (const u of urls) {
+        try {
+          const j = await req(u + "?h=" + Math.floor(now() / 3600000));
+          // فایل هفته‌ی قبل پذیرفته نمی‌شود
+          if (Array.isArray(j) && j.some((e) => Date.parse(e.date) > now() - 36 * 3600000)) return j;
+        } catch (e) { /* فایل هنوز ساخته نشده */ }
+      }
+      return null;
+    }
     async function getCalendar() {
+      const local = await repoCalendar();
+      if (local) { mark("تقویم (مخزن)", true); return { raw: local, fetchedAt: now() }; }
       const raw = []; let okAny = false; const errs = [];
       for (const [i, u] of D.CALENDAR_URLS.entries()) {
         try { const j = await viaProxies(u, "json"); if (!Array.isArray(j)) throw new Error("ساختار نامعتبر"); raw.push(...j); okAny = true; mark("تقویم " + (i ? "هفته بعد" : "این هفته"), true); }
@@ -1641,7 +1663,7 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
       }
       for (const a of D.ASSETS.filter((x) => x.proxy)) jobs.push(timed("کالا " + a.id + " — اجماع قیمت", "price", async () => { const p = await getPrice(a); return p.last + " از " + p.nSources + " منبع (پراکندگی " + p.spreadPct.toFixed(2) + "٪)"; }));
       jobs.push(timed("RSS (Federal Reserve) — مستقیم/پروکسی", "news", async () => { const it = await feedItems(D.FEEDS[0]); if (!it.length) throw new Error("بدون آیتم"); return it.length + " خبر"; }));
-      jobs.push(timed("تقویم Forex Factory", "calendar", async () => { const j = await viaProxies(D.CALENDAR_URLS[0], "json"); if (!Array.isArray(j)) throw new Error("ساختار نامعتبر"); return j.length + " رویداد"; }));
+      jobs.push(timed("تقویم Forex Factory", "calendar", async () => { const c = await getCalendar(); return c.raw.length + " رویداد"; }));
       jobs.push(timed("LBank — مشخصات", "lbank", async () => { const j = await req("https://api.lbkex.com/v2/accuracy.do"); if (!j || !Array.isArray(j.data)) throw new Error("ساختار نامعتبر"); return j.data.length + " نماد"; }));
       await Promise.all(jobs);
       return rows;
@@ -1981,7 +2003,7 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
   async function exportReport() {
     if (!state.lastScanAt) return toast("اول «اسکن بازار» را بزن");
     const report = {
-      app: "AI Trading Analyst", build: "v6-7", exportedAt: new Date().toISOString(), lastScanAt: new Date(state.lastScanAt).toISOString(), userAgent: navigator.userAgent,
+      app: "AI Trading Analyst", build: "v6-8", exportedAt: new Date().toISOString(), lastScanAt: new Date(state.lastScanAt).toISOString(), userAgent: navigator.userAgent,
       settings: state.settings, portfolio: portfolio(), signals: state.signals, prices: state.prices, edge: state.edge || {}, sources: client.status, doctor: state.doctor || null, backtest: state.backtest ? { note: state.backtest.note, metrics: state.backtest.metrics } : null,
       news: state.news ? { ...state.news, items: state.news.items.slice(0, 80) } : null, calendar: state.calendar,
       candlesNote: state.raw ? "[t,o,h,l,c,v] — فقط کندل‌های بسته‌شده" : "کندل‌ها بعد از بستن صفحه پاک می‌شوند؛ دوباره اسکن کن", candles: state.raw || null,
