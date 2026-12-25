@@ -113,6 +113,7 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
 .mname small.ltr{text-align:right}
 .news .ntitle{display:block;font-size:13px;line-height:1.55;unicode-bidi:plaintext;text-align:start}
 .nmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:11px;color:var(--mut)}
+.reportbtn{width:100%;margin-top:8px;border-radius:14px;padding:12px}
 
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Variable-font-face.css" media="print" onload="this.media='all'">
@@ -717,6 +718,11 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
   const JOBS = /(payrolls?|\bnfp\b|jobs report|jobless claims|unemployment|employment|اشتغال|بیکاری)/;
   const OILT = /(crude|\boil\b|brent|\bwti\b|opec|\beia\b|petroleum|نفت|اوپک)/;
 
+  // مقاله‌ی تحلیلی/توضیحی/قیمت‌نامه رویداد تازه نیست ⇒ بدون جهت
+  const NONEVENT = /(what happens next|need to know|\bexplain(ed|er)\b|\b\d+ days of\b|\btimeline\b|\bopinion\b|price today|price forecast|price prediction|week ahead|\brecap\b)/;
+  const DENIAL = /(rejects?|den(y|ies|ied)|dismiss(es|ed)?|accusations?)/;
+  const OIL_PRICE_DOWN = /(\b(oil|crude|brent|wti)( prices?| futures)? (gives? back|pares|erases|loses|falls|slides|drops|tumbles|sinks|declines|retreats)|(war|risk) premium (fades|evaporates))/;
+
   // هر قانون: همه‌ی شرط‌های all باید برقرار و unless نباید برقرار باشد
   const RULES = [
     { id: "fed_hawkish", fa: "سیاست پولی انقباضی", all: [/(rate hike|raises? (interest )?rates?|hawkish|higher for longer|tightening|افزایش نرخ بهره|سیاست انقباضی)/], imp: 4, hz: "ساعت تا روزها", fx: { crypto: -1, gold: -1, silver: -1 } },
@@ -730,8 +736,9 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
     { id: "usd_down", fa: "تضعیف دلار/کاهش بازده اوراق", all: [/(treasury yields? (fall|drop|slide|tumble)|yields? (fall|drop|slide|tumble)|dollar (weakens|slides|falls|slumps)|dxy (falls|drops))/], imp: 2, hz: "ساعت تا روزها", fx: { crypto: 1, gold: 1, silver: 1 } },
     { id: "oil_bearish", fa: "عرضه بیشتر/تقاضای ضعیف نفت", all: [OILT, /(inventor(y|ies) (build|rise|increase|jump)|stocks? (rise|build|increase)|(raises?|increases?|boosts?) (output|production)|output (increase|rise|hike)|supply glut|oversupply|demand (weak|falls?|drops?|slump)|production increase|ذخایر.*افزایش)/], imp: 3, hz: "ساعت تا هفته", fx: { oil: -1 } },
     { id: "oil_bullish", fa: "کاهش عرضه/تقاضای قوی نفت", all: [OILT, /(inventor(y|ies) (draw|fall|drop|decline)|stocks? (fall|draw|drop)|cuts? (output|production)|production cuts?|supply (disruption|cut|shortage)|outage|demand (rises|jumps|strong)|کاهش تولید|کاهش ذخایر)/], imp: 3, hz: "ساعت تا هفته", fx: { oil: 1 } },
+    { id: "oil_price_down", fa: "افت قیمت نفت", all: [OIL_PRICE_DOWN], imp: 2, hz: "ساعت تا روزها", fx: { oil: -1 } },
     { id: "geo_deesc", fa: "کاهش تنش ژئوپلیتیک", all: [GEO, /(ceasefire|de-escalat|truce|peace (deal|talks)|agreement reached|آتش.?بس|کاهش تنش|توافق)/], imp: 3, hz: "روزها", fx: { oil: -1, gold: -1, silver: -1, crypto: 1 } },
-    { id: "geo_esc", fa: "تشدید تنش ژئوپلیتیک", all: [GEO, /(attack|strike|missile|escalat|\bwar\b|retaliat|tension|threat|blockade|sanction|drone|حمله|تشدید|جنگ|تنش|تحریم)/], unless: /(ceasefire|de-escalat|truce|peace|آتش.?بس|کاهش تنش)/, imp: 3, impBoost: /(\bwar\b|missile|hormuz|attack|strike|حمله|هرمز)/, hz: "روزها", fx: { oil: 1, gold: 1, silver: 1, crypto: -1 } },
+    { id: "geo_esc", fa: "تشدید تنش ژئوپلیتیک", all: [GEO, /(\battack(s|ed)?\b|\bstrikes?\b|\bstruck\b|missile|drone|seiz(e|es|ed|ure)|blockade|\bclos(es|ed|ure)\b|escalat|retaliat|(new|fresh|imposes?) sanctions|explosion|حمله|تشدید|موشک)/], unless: /(ceasefire|de-escalat|truce|peace|rejects?|den(y|ies|ied)\b|accusations?|آتش.?بس|کاهش تنش)/, imp: 3, impBoost: /(\bwar\b|missile|hormuz|attack|strike|حمله|هرمز)/, hz: "روزها", fx: { oil: 1, gold: 1, silver: 1, crypto: -1 } },
     { id: "sanctions_oil", fa: "تحریم/محدودیت انرژی", all: [/(sanctions?|embargo|تحریم)/, /(oil|crude|energy|petroleum|نفت|انرژی)/], imp: 3, hz: "روزها تا هفته", fx: { oil: 1 } },
     { id: "crypto_bull", fa: "خبر مثبت رمزارزی", all: [CRYPTO_T, /(etf (inflows?|approval|approved)|record inflows?|institutional (buying|adoption|demand)|adopts?|approves?|all.time high|rallies|rally|surges?|treasury reserve|buys? (bitcoin|btc))/], unless: /(outflows?|\bban\b|hack|exploit|lawsuit|crackdown)/, imp: 3, hz: "ساعت تا روزها", fx: { crypto: 1 } },
     { id: "crypto_bear", fa: "خبر منفی رمزارزی", all: [CRYPTO_T, /(outflows?|\bbans?\b|crackdown|hack(ed|s)?|exploit|stolen|lawsuit|sues|charges|bankrupt|insolven|delist|collapse|plunge|crash|liquidations?|بن|هک)/], imp: 3, hz: "ساعت تا روزها", fx: { crypto: -1 } },
@@ -763,7 +770,10 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
   /** طبقه‌بندی یک خبر */
   M.classifyNews = (item) => {
     const text = (item.title + " " + (item.summary || "")).toLowerCase();
-    const hits = RULES.filter((r) => r.all.every((re) => re.test(text)) && !(r.unless && r.unless.test(text)));
+    const title = String(item.title || "").toLowerCase();
+    let hits = NONEVENT.test(title) || DENIAL.test(title) ? [] : RULES.filter((r) => r.all.every((re) => re.test(text)) && !(r.unless && r.unless.test(text)));
+    // اگر خود تیتر می‌گوید نفت افت کرده، «تشدید تنش» نباید آن را صعودی کند
+    if (hits.some((r) => r.id === "oil_price_down")) hits = hits.filter((r) => r.id !== "geo_esc" && r.id !== "oil_bullish");
     const classes = {}; let imp = 1; const topicClasses = new Set();
     for (const r of hits) {
       let ri = r.imp; if (r.impBoost && r.impBoost.test(text)) ri = Math.min(4, ri + 1);
@@ -787,6 +797,8 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
       for (const a of CLASS_ASSETS[cls] || []) {
         let w = 1;
         if (cls === "crypto" && anyMention) w = mention[a] ? 1 : 0.5;
+        // اثر ژئوپلیتیک بر رمزارز غیرمستقیم است ⇒ وزن کمتر
+        if (cls === "crypto" && hits.every((r) => !r.fx.crypto || r.id === "geo_esc" || r.id === "geo_deesc")) w *= 0.4;
         assetEffects[a] = dir * w * (headlineOnly ? 0.6 : 1);
       }
     }
@@ -1770,7 +1782,7 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
       <span class="mname"><b>${esc(SHORT(s.symbol))}</b><small class="ltr">${px ? fmt(px.last) : "—"}${ch !== null ? ` <em class="${clsOf(ch)}">${ch > 0 ? "+" : ""}${ch.toFixed(1)}%</em>` : ""}</small></span>
       ${Number.isFinite(score) ? meter(score, st.minTechScore) : "<span></span>"}
       <span class="verdict ${live ? (s.side === "Long" ? "buy" : "sell") : "wait"}">${word}</span></summary>
-      <div class="why">${Number.isFinite(score) ? `امتیاز تکنیکال <b class="ltr">${score.toFixed(0)}</b> • ` : ""}${why.map((w) => esc(String(w).replace(/\s*\(امتیاز [^)]*حداقل ±(\d+)\)/, " (حداقل ±$1)"))).join(" • ")}</div></details>`;
+      <div class="why">${Number.isFinite(score) ? `امتیاز تکنیکال <b class="ltr">${score.toFixed(0)}</b> • ` : ""}${why.map((w) => esc(String(w).replace(/\s*\(امتیاز [^)]*حداقل ±(\d+)\)/, " (حداقل ±$1)"))).join(" • ")}${why.some((w) => /خبر/.test(w)) && s.newsEffect ? `<ul>${s.newsEffect.filter((r) => String(r).startsWith("•")).map((r) => `<li dir="auto">${esc(r)}</li>`).join("")}</ul>` : ""}</div></details>`;
   }
   function board(list) {
     return `<div class="board"><div class="scale"><span></span><div><span>فروش</span><span>بی‌عملی</span><span>خرید</span></div><span></span></div>${list.map(marketRow).join("")}</div>`;
@@ -1793,6 +1805,7 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
       <h2>${esc(head)}</h2><p>${esc(sub)}</p>
       <button class="btn scanbtn" data-act="scan" data-scope="all">${state.lastScanAt ? "اسکن دوباره" : "اسکن بازار"}</button>
       <div class="herofoot"><button class="link" data-act="scan" data-scope="crypto">فقط رمزارزها</button><button class="link" data-act="scan" data-scope="commodities">فقط کالاها</button><span>${state.lastScanAt ? "آخرین اسکن " + ago(state.lastScanAt) : ""}</span></div>
+      ${state.lastScanAt ? '<button class="btn secondary reportbtn" data-act="report">دانلود گزارش اسکن</button>' : ""}
       ${stale ? '<div class="stale">نتیجه‌ها قدیمی‌اند؛ دوباره اسکن کن.</div>' : ""}
     </div>
     <div class="account"><div><small>موجودی</small><b class="ltr">${fmt(st.balance, 2)}</b><em>${esc(st.currency)}</em></div><div><small>ضرر مجاز هر معامله</small><b class="ltr">${perTrade.toFixed(2)}</b><em>${esc(st.currency)}</em></div><div><small>ریسک آزاد</small><b class="ltr">${free.toFixed(2)}</b><em>از ${maxOpen.toFixed(2)}</em></div></div>
@@ -1889,6 +1902,7 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
     // اگر بعضی تایم‌فریم‌ها رسیدند (شبکه زنده است) ناموفق‌ها یک بار دیگر امتحان می‌شوند
     if (cs.some((r) => r.status === "fulfilled") || asset.cls === "crypto") for (let i = 0; i < tfs.length; i++) if (cs[i].status !== "fulfilled") { [cs[i]] = await Promise.allSettled([client.getCandles(asset, tfs[i], 300)]); }
     tfs.forEach((tf, i) => { const r = cs[i]; if (r.status === "fulfilled") analyses[tf] = TA.technical.analyzeTF(r.value.candles, tf); else { analyses[tf] = { ok: false }; errs.push(tf + ": " + r.reason.message); } });
+    state.raw = state.raw || {}; state.raw[asset.id] = { errors: errs, tf: Object.fromEntries(tfs.map((tf, i) => [tf, cs[i].status === "fulfilled" ? { source: cs[i].value.source, candles: cs[i].value.candles.slice(-250).map((k) => [k.t, k.o, k.h, k.l, k.c, k.v]) } : null])) };
     let lbank = { verified: false };
     if (asset.lbank) { try { const l = await withDeadline(client.getLbankPrice(asset), 6000, "LBank timeout"); lbank = { verified: true, deviationPct: (Math.abs(p.value.last - l.last) / l.last) * 100, price: l.last }; } catch (e) { /* تأیید نشد */ } }
     return { asset, price: p.value, analyses, errs, lbank };
@@ -1962,6 +1976,23 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
       ${rows.length ? `<div class="info">${ok} از ${rows.length} مورد موفق</div>` : '<div class="empty">هنوز تست اجرا نشده</div>'}
       <div class="tablewrap"><table><thead><tr><th>منبع</th><th>وضعیت</th><th>تأخیر</th><th>نمونه / خطا</th></tr></thead><tbody>${rows.map((r) => `<tr><td style="direction:ltr;text-align:left">${esc(r.name)}</td><td><span class="pill ${r.ok ? "positive" : "negative"}">${r.ok ? "OK" : "خطا"}</span></td><td>${r.ms}ms</td><td style="direction:ltr;text-align:left">${esc(r.ok ? r.sample : r.error)}</td></tr>`).join("")}</tbody></table></div>
       <div class="info">اگر برای یک دارایی کالا همه‌ی منابع قرمز باشند، آن دارایی «بدون داده» می‌ماند و سیگنال صادر نمی‌شود (قیمت ساخته نمی‌شود).</div></div>`;
+  }
+  /** گزارش کامل آخرین اسکن برای بررسی بیرونی؛ کلید یا رمزی در برنامه وجود ندارد */
+  async function exportReport() {
+    if (!state.lastScanAt) return toast("اول «اسکن بازار» را بزن");
+    const report = {
+      app: "AI Trading Analyst", build: "v6-7", exportedAt: new Date().toISOString(), lastScanAt: new Date(state.lastScanAt).toISOString(), userAgent: navigator.userAgent,
+      settings: state.settings, portfolio: portfolio(), signals: state.signals, prices: state.prices, edge: state.edge || {}, sources: client.status, doctor: state.doctor || null, backtest: state.backtest ? { note: state.backtest.note, metrics: state.backtest.metrics } : null,
+      news: state.news ? { ...state.news, items: state.news.items.slice(0, 80) } : null, calendar: state.calendar,
+      candlesNote: state.raw ? "[t,o,h,l,c,v] — فقط کندل‌های بسته‌شده" : "کندل‌ها بعد از بستن صفحه پاک می‌شوند؛ دوباره اسکن کن", candles: state.raw || null,
+    };
+    const name = "scan-report-" + report.lastScanAt.slice(0, 16).replace(/[T:]/g, "-") + ".txt";
+    const file = new File([JSON.stringify(report)], name, { type: "text/plain" });
+    if (navigator.canShare && /iPhone|iPad|Android/.test(navigator.userAgent) && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    toast("گزارش ذخیره شد: " + name);
   }
   async function pushAlert(text) { state.alerts.unshift({ at: Date.now(), text }); state.alerts = state.alerts.slice(0, 30); await DB.kvSet("alerts", state.alerts); }
   async function makeAlerts(signals, now) {
@@ -2163,6 +2194,7 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
       try {
         if (d.act !== "more") sheet(false);
         switch (d.act) {
+          case "report": return exportReport();
           case "more": return sheet($("more").hidden);
           case "scan": return scan(d.scope);
           case "view": return show(d.view);
