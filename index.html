@@ -774,6 +774,11 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
     let hits = NONEVENT.test(title) || DENIAL.test(title) ? [] : RULES.filter((r) => r.all.every((re) => re.test(text)) && !(r.unless && r.unless.test(text)));
     // «تشدید تنش» باید در خود تیتر دیده شود، نه فقط جایی در متن خلاصه
     hits = hits.filter((r) => r.id !== "geo_esc" || (r.all.every((re) => re.test(title)) && !/(\blng\b|investment|oversupply|glut)/.test(title)));
+    // «برگشت خروجی‌ها» یا جذب سرمایه‌ی ETF خبر مثبت است، نه منفی
+    if (/(revers\w+ .{0,30}outflows?|etfs? (draws?|attracts?|pulls? in|adds?) )/.test(title)) {
+      hits = hits.filter((r) => r.id !== "crypto_bear" && r.id !== "crypto_bull");
+      hits.push(RULES.find((r) => r.id === "crypto_bull"));
+    }
     // بازیابی دارایی سرقتی خبر منفی نیست
     if (/(recover(s|ed|y)?\b.*(stolen|crypto)|(stolen|hacked).*recover)/.test(title)) hits = hits.filter((r) => r.id !== "crypto_bear");
     // اگر خود تیتر می‌گوید نفت افت کرده، «تشدید تنش» نباید آن را صعودی کند
@@ -2003,7 +2008,7 @@ button:disabled{opacity:.5}button:focus-visible,summary:focus-visible{outline:2p
   async function exportReport() {
     if (!state.lastScanAt) return toast("اول «اسکن بازار» را بزن");
     const report = {
-      app: "AI Trading Analyst", build: "v6-8", exportedAt: new Date().toISOString(), lastScanAt: new Date(state.lastScanAt).toISOString(), userAgent: navigator.userAgent,
+      app: "AI Trading Analyst", build: "v6-9", exportedAt: new Date().toISOString(), lastScanAt: new Date(state.lastScanAt).toISOString(), userAgent: navigator.userAgent,
       settings: state.settings, portfolio: portfolio(), signals: state.signals, prices: state.prices, edge: state.edge || {}, sources: client.status, doctor: state.doctor || null, backtest: state.backtest ? { note: state.backtest.note, metrics: state.backtest.metrics } : null,
       news: state.news ? { ...state.news, items: state.news.items.slice(0, 80) } : null, calendar: state.calendar,
       candlesNote: state.raw ? "[t,o,h,l,c,v] — فقط کندل‌های بسته‌شده" : "کندل‌ها بعد از بستن صفحه پاک می‌شوند؛ دوباره اسکن کن", candles: state.raw || null,
